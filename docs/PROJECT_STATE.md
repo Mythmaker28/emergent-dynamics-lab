@@ -1,5 +1,28 @@
 # Project State
 
+## Dated navigation addendum — 2026-12-15 interactive resumption
+
+This addendum records a documentation/design resumption requested by the owner in chat.
+It does not replace the historical decisions below or declare their experimental gates passed.
+
+- Live remote baseline inspected: main `3e0e13b71c976d6dcf9602310084c908b8885541` (2026-10-28).
+- Current reading guide: [REPRISE_2026_12_15.md](REPRISE_2026_12_15.md).
+- Last main-line scientific pilot record: [Route E report](individuation/ROUTE_E_PILOT_READINESS_00_REPORT.md).
+  Its disposition is `PILOT_DESIGN_RISK_OBSERVED`: 48/48 mechanically ineligible;
+  the union/focal tracer issue is a separate measurement-design limitation.
+- The bounded memory paper remains in PR #35 on a recovery branch, not main.
+  Local informational ownership is not established; its absence is not demonstrated.
+- New proposal: [MEMORY-RESTORATION-00](experiments/MEMORY_RESTORATION_00_PROTOCOL.md),
+  status `DRAFT_DESIGN_NOT_RUN`. It specifies attribution of apparent regional memory
+  recovery and instrumentation prerequisites, not a discovery or an executed experiment.
+- Active execution in this resumption: none. No historic pilot, confirmatory family, seed,
+  threshold, physical law, data file or publication status was changed.
+- Next technical task for this proposal: qualify complete checkpoint cloning and a passive
+  per-operation memory ledger on synthetic/development evidence before any scientific pilot.
+
+The earlier CURRENT/NEXT headings below are retained as historical records. Consult their
+specific dates and the linked reading guide before treating them as current project navigation.
+
 ## BRANCH ADDENDUM — INTERVENTIONAL-INDIVIDUALITY-00 STAGE-B DEVELOPMENTAL AUTOPSY (2026-07-19)
 
 The raw-only developmental autopsy is closed **AUDIT_INVALID**. Before raw access, two source-separated engine-free
