@@ -1,6 +1,6 @@
 # X2 + X3 · Recalcul indépendant de MR03 et relecture contradictoire du brouillon V3
 
-Contrôleur : Claude, 15/12/2026, 02:35–02:45 heure de Paris. Objet : tête de la PR 43 `6452c51`
+Contrôleur : Claude, 15/12/2026, 02:30–02:34 heure de Paris. Objet : tête de la PR 43 `6452c51`
 (rapport MR03 `0f50212`, brouillon V3 `50471d2`). **Rapport écrit et poussé avant toute action** (règle du checker).
 Aucun fichier de l'intégrateur modifié.
 
@@ -78,3 +78,56 @@ est donc un échec d'extrapolation de signe, pas d'un modèle mécanistique. Le 
 
 Les sections historiques (03G, 03M, post-V1) n'ont pas été recalculées. Les références, la compilation LaTeX et le contenu
 du ZIP ne sont pas vérifiés. Aucune comparaison ligne à ligne avec le texte Zenodo V2 n'a été faite ; RELEASE.md la signale comme manquante.
+
+---
+
+## X2 (suite) · MR01 et MR02 recalculés depuis les motifs bruts — VERDICT : CONFIRMÉ
+
+Script : [`x2_mr01_mr02.py`](x2_mr01_mr02.py), sortie : [`x2/mr01_mr02.json`](x2/mr01_mr02.json). « Avant » = bras intact à t = 0 (pas 844).
+
+| Affirmation | Recalcul | Verdict |
+|---|---|---|
+| MR01, rapide, écriture active : effacement total = 42,39 % et 42,13 % de l'écart avant | 42,39 / 42,13 % | ✔ |
+| MR01, rapide, effacement local : 41,99 / 41,72 % | 41,99 / 41,72 % | ✔ |
+| MR01, lent, écriture coupée, effacement local : 15,24 / 14,59 % | 15,24 / 14,59 % | ✔ |
+| MR01, tableau « Avant / Intact / local / total » (8 lignes) | identique au centième | ✔ |
+| MR02 : réduction à +16 de 99,58–99,62 % ; 0,385–0,417 % restants | 99,58–99,62 % ; 0,3847–0,4166 % | ✔ |
+| MR02 : +1 = 0,2157 / 0,2097 % restants | identique | ✔ |
+| MR02 : le témoin « effacement seul » est le bras `global` de MR01 | empreintes NPZ identiques aux 17 pas, 2 histoires, 2 mondes | ✔ |
+| MR02 : écriture coupée, champs nuls | vrai | ✔ |
+
+**Correction de ma formulation de M1.** Le retour d'environ 42 % ne concerne que le **canal rapide**. Dans le canal lent avec
+écriture active, l'écart avant effacement vaut −957,54 et −929,61. Après effacement global, il vaut +1 049,27 et +1 049,03 à +16 :
+**signe inversé** et amplitude de 110 à 113 % de l'initiale. M1 doit donc être énoncé canal par canal. Le message n'en est que plus net :
+ce qui « revient » après effacement est une réécriture dictée par les champs physiques actuels et la récence du forçage,
+pas une restauration de l'histoire stockée.
+
+## O1 · Observation post hoc : additivité presque exacte « trace passive + réécriture fraîche »
+
+**Post hoc**, calculée sur des données déjà publiées, 2 mondes × 2 canaux, sans gel préalable. Elle ne doit pas être présentée comme un test.
+
+À +16, en millionièmes de concentration :
+
+| Monde | Canal | Intact, écriture active | = Intact, écriture coupée | + Effacement global, écriture active | + Interaction |
+|---|---|---:|---:|---:|---:|
+| 101 | rapide | 1 706,10 | 932,96 | 773,75 | −0,61 |
+| 101 | lent | 51,20 | −997,30 | 1 049,27 | −0,77 |
+| 102 | rapide | 1 711,55 | 938,70 | 773,48 | −0,63 |
+| 102 | lent | 71,11 | −977,10 | 1 049,03 | −0,82 |
+
+Le terme d'interaction `intact_on − intact_off − global_on + global_off` (avec `global_off` = 0) vaut 0,036 à 0,084 % de
+chacune des deux composantes. Il est négatif dans les 4 cas. Les valeurs d'entrée sont arrondies au centième, d'où une
+précision de ±0,02 sur l'interaction.
+
+**INFÉRÉ.** Sur 16 pas, le contraste lu dans le système intact se comporte presque comme la superposition d'une trace ancienne
+qui évolue passivement (transport, oubli, lissage) et d'une réécriture fraîche déterminée par l'état physique. La mémoire stockée
+modifie à peine sa propre réécriture. Sa seule voie de retour passe par la production d'attractant c, et elle est faible à cet
+horizon. C'est pertinent pour le papier : un tel système n'a aucun mécanisme visible par lequel une trace endommagée
+guiderait sa propre réécriture, ce que demanderait une réparation autonome. Le statut de la réparation autonome reste
+**NON ÉTABLI**. Ce n'est pas démontré absent pour autant : autres horizons, autres régimes et autres paramètres ne sont pas testés.
+
+**Proposition d'expérience (pour l'intégrateur, à geler avant exécution).** MR04 : sur les 4 mondes 73125103–106, déjà vus seulement
+dans les bras de MR03, exécuter les bras `intact on`, `intact off` et `global on` de MR01, sans nouveau monde. Prédiction à geler :
+|interaction| ≤ 1 % de min(|intact_off|, |global_on|) à +16 dans les 8 cas monde × canal. Rapporter aussi l'évolution
+temporelle de l'interaction de +1 à +16, ainsi que les cas où |intact_on| est petit par compensation (canal lent).
+Coût estimé d'après MR03 : < 1 min de calcul.
