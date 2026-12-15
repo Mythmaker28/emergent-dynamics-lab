@@ -22,7 +22,7 @@ Le CSV de l'intégrateur n'est lu qu'**après** ce calcul, pour comparaison.
 | `rho` reproduit Nc à < 0,90 % près (nouveaux mondes) | 0,048–0,895 % (0,044–0,895 % sur les six) | ✔ |
 | `uv` : \|contraste\| à +16 < 0,00188 millionième | max 0,001873 | ✔ |
 | Égalité à +1 sous Nc (≤ 10⁻¹²) ; « au plus 4,45 × 10⁻¹⁴ » | max 4,44 × 10⁻¹⁴ | ✔ |
-| +2 : tous négatifs, −0,01558 à −0,01212 millionième | 12/12 négatifs, −0,015571 à −0,012122 | ✔ |
+| +2 : tous négatifs, −0,01558 à −0,01212 millionième | 12/12 négatifs, −0,015571 à −0,012122 | ✔ signes ; **erratum d'arrondi** : −0,015571 donne −0,01557, pas −0,01558 (correction ajoutée à 02:45, voir plus bas) |
 | +16 : tous positifs (prédiction gelée « négatif » échouée) | 12/12 positifs | ✔ échec confirmé |
 | 0 < N < B à +16 ; \|Nc\| < \|N\| ; `rho` de même signe que Nc et > `uv` | vrai dans 12/12 cas | ✔ prédictions tenues |
 | Premier passage positif après la phase négative entre +10 et +14 | 10–14 | ✔ |
@@ -131,3 +131,10 @@ dans les bras de MR03, exécuter les bras `intact on`, `intact off` et `global o
 |interaction| ≤ 1 % de min(|intact_off|, |global_on|) à +16 dans les 8 cas monde × canal. Rapporter aussi l'évolution
 temporelle de l'interaction de +1 à +16, ainsi que les cas où |intact_on| est petit par compensation (canal lent).
 Coût estimé d'après MR03 : < 1 min de calcul.
+
+## Correction du contrôleur (02:45)
+
+Dans le tableau X2 ci-dessus, j'avais d'abord marqué « ✔ » la borne −0,01558 à +2. Ma propre valeur, −0,015571 sur les six mondes, s'arrondit
+pourtant à **−0,01557**. Le manuscrit (`paired.tex`, section « Six paired backgrounds ») doit donc écrire −0,01557. ChatGPT l'avait relevé de son côté (`556d8ad`).
+Par stratum, son script `verify_mr03_patterns.py` donne −0,015571 à −0,013785 pour les mondes revus et −0,015559 à −0,012122 pour les nouveaux.
+Les deux calculs concordent.
