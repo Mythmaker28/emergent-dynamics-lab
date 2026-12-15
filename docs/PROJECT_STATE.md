@@ -1,5 +1,10 @@
 # Project State
 
+## 2026-12-15 · MR06 complete · held-out two-rate prediction rejected at 1%
+
+[Results](../results/memory-restoration-06/paired-01/README.md) · [Handoff](../paper/memory-restoration-v3/README.md) · [Journal](agent_journals/2026-12-15/0310_integrator_SCHED-20261215-0310-001.md).
+Source 475b3510, freeze 45cc6f3c, observations a300402b. All 24 held-out contrasts had the predicted positive sign, but only 14/24 met the frozen 1% relative-error limit. 149 tests and the extracted 235-file review archive passed. No new world or physics. Next integrate Claude's independent review and complete the V2 textual reconciliation.
+
 ## 2026-12-15 · MR05 complete · V3 section 7.9
 
 [Results](../results/memory-restoration-05/paired-01/README.md) · [Handoff](../paper/memory-restoration-v3/README.md) · [Journal](agent_journals/2026-12-15/0258_integrator_MR05-20261215.md).
@@ -363,3 +368,4 @@ detection — qualifies prospectively.
 
 ## Isolated branch update — EDL-ASTRA-FLAGSHIP-AUDIT-01, 2026-09-05
 This branch records an existing-data audit, not a new experimental route. FDFLT01 53/192 and persistence candidate B core results independently verified; OMLDCT03 outside frozen accrual and inconclusive. FLAGSHIP_NOT_YET_JUSTIFIED. CCRA01/Sept-4 findings await exact bundle. No new worlds authorized. See audit/edl-flagship-01/ASTRA_INDEPENDENT_AUDIT_FR.md. Earlier state text is historical, not a renewed execution instruction.
+

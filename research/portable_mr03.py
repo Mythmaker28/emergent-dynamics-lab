@@ -66,6 +66,7 @@ def prepare(dst):
     freezes = {
         "04": "1d70c56f33bc2bb816c00dd92ac6e191c353b611e36b451f3a5e5e5d9d400e05",
         "05": "2feebed173ee1aaf4572fd915f22d639b0a6ae9dfc61b0bda6398077e725bd51",
+        "06": "4a8e8031483b1e48eabcc05845c42391db009ea0cbbc61d2a4776685d1460b7e",
     }
     for suffix, digest in freezes.items():
         folder = "research/mr"+suffix

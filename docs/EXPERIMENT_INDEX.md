@@ -2,6 +2,7 @@
 
 | Experiment ID | Status | Substrate/mechanism | Runs | Artefacts | Interpretation |
 |---|---|---|---:|---|---|
+| MEMORY-RESTORATION-06 | PAIRED_01_COMPLETE_NEGATIVE_AT_1PCT | C1c held-out balanced schedules | 6 reused, 18 histories, 24 dependent tests | [freeze](../research/mr06/manifest.json), [results](../results/memory-restoration-06/paired-01/README.md) | Sign 24/24, frozen 1% accuracy 14/24. Two-rate fitted summary rejected at stated precision. |
 | MEMORY-RESTORATION-05 | PAIRED_01_COMPLETE | C1c shared 28-step endings | 6 reused, 24 histories | [freeze](../research/mr05/manifest.json), [results](../results/memory-restoration-05/paired-01/README.md) | Earlier order matters. Single geometric approximation fails at 1%. |
 | MEMORY-RESTORATION-04 | PAIRED_01_COMPLETE | C1c pre-existing memory × writing | 4 reused, 0 new | [freeze](../research/mr04/manifest.json), [results](../results/memory-restoration-04/paired-01/README.md) | Small net interaction and slow-channel cancellation, one schedule. |
 | MEMORY-RESTORATION-03 | PAIRED_01_COMPLETE | C1c external field and internal controls | 2 reused, 4 new | [freeze](../research/mr03/manifest.json), [results](../results/memory-restoration-03/paired-01/README.md) | Negative prediction at +16 failed. Small positive residual closely reproduced under matched internal concentrations. |
@@ -49,3 +50,4 @@ development null used the estimator's own strike phases and therefore could not 
 confounded intervention, contradicting the observability contract; (3) an E1 expected label that was wrong (a
 handoff that moves a component changes its causal delay, so A is right to call it DIFFERENT).
 Hold-outs QUARANTINED. One repair cycle authorized, on development data only.
+

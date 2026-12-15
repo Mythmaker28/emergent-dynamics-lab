@@ -2,6 +2,7 @@
 
 | RUN ID | Date | Agent / role | Scope | Experiment ID | Start HEAD | End HEAD | Status | Journal path |
 |---|---|---|---|---|---|---|---|---|
+| SCHED-20261215-0310-001 | 2026-12-15 | integrator | held-out schedules, V3 and archive | MEMORY-RESTORATION-06 | a354e43 | journal commit | COMPLETE_NEGATIVE_AT_1PCT, 6 reused | [journal](agent_journals/2026-12-15/0310_integrator_SCHED-20261215-0310-001.md) |
 | MR05-20261215 | 2026-12-15 | integrator | matched tails and V3 | MEMORY-RESTORATION-05 | 614da96 | journal commit | COMPLETE, 6 reused | [journal](agent_journals/2026-12-15/0258_integrator_MR05-20261215.md) |
 | MR05-READ | 2026-12-15 | reader | crossed schedules | MEMORY-RESTORATION-05 | 614da96 | 8efe61d | COMPLETE | [journal](agent_journals/2026-12-15/0259_reader_MR05-READ.md) |
 | MR04-20261215 | 2026-12-15 | integrator | paired interaction, portable replay, V3 | MEMORY-RESTORATION-04 | 6452c51 | journal commit | COMPLETE, 4 reused | [journal](agent_journals/2026-12-15/0231_integrator_MR04-20261215.md) |
@@ -54,3 +55,4 @@
 | EDL-ASTRA-FLAGSHIP-AUDIT-01 | 2026-09-05 | independent existing-data audit | FDFLT01 53/192 and B core verified; OMLDCT03 inconclusive; CCRA missing | FLAGSHIP_NOT_YET_JUSTIFIED | audit/edl-flagship-01/README.md |
 
 | EDL-ASTRA-FLAGSHIP-PAPER-01 | 2026-09-05 | primary + four internal review roles + September auditor | complete bounded B paper, existing-data reconstruction, source recovery/erratum | NO_NEW_WORLDS | bcf352e9 -> delivery commits on PR35 | FLAGSHIP_CLAIM_NOT_SUPPORTED_BUT_B_DELIVERED | paper/causal-persistence-ownership-01/README.md; docs/agent_journals/2026-09-05/flagship-paper-01.md |
+

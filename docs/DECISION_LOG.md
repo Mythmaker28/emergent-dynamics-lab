@@ -2495,3 +2495,8 @@ Keep the original numerical guards and archived bytes. Stage verified inputs in 
 ## 2026-12-15 · MR05
 
 Keep the failed 1% single-rate approximation and separate the post hoc two-rate construction from a future prediction. A common ending addresses last-side confounding but cannot exclude ordinary fading responses. [Evidence](../results/memory-restoration-05/paired-01/README.md).
+
+## 2026-12-15 · MR06
+
+Reject the fitted equal-share two-geometric-response summary at its frozen 1% precision. Retain the successful sign prediction in all 24 dependent cases and the failed precision in 10/24 cases. This is schedule extrapolation on six reused backgrounds, not validation on new worlds. It does not establish sequence recognition, two physical stores or autonomous restoration. Preserve all cases and exact replays. [Evidence](../results/memory-restoration-06/paired-01/README.md).
+

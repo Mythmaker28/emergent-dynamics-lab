@@ -27,7 +27,7 @@ def files():
         if src.startswith("edlab/") or src == "experiments/individuation/causal_confirm.py":
             p = PAPER / rec["path"]
             yield p
-    for part in ("mr00", "mr01", "mr02", "mr03", "mr04", "mr05"):
+    for part in ("mr00", "mr01", "mr02", "mr03", "mr04", "mr05", "mr06"):
         for p in sorted((ROOT/"research"/part).iterdir()):
             if p.suffix in (".py", ".md", ".json"):
                 yield p

@@ -304,3 +304,39 @@ difference was 0.0145--0.1072 millionths. The example neither explains
 the full data nor identifies two physical stores. Testing its predictions
 on a different schedule would be more informative than fitting further
 rates to these summaries.
+
+\subsection{An out-of-fit test of the two-rate construction}
+
+We next fixed the two rates separately for every world and channel and made
+predictions before computing three balanced six-block schedules. LLRRLR and
+LRLRLR share their final three unilateral blocks; LRLRLR and RLLRLR share
+their final four. All three then received the same four bilateral and eight
+unforced steps. Global erasure occurred at step 860. No physical field was
+matched at the fork. This test reuses the same six backgrounds and parameter
+set, so it tests extrapolation across schedules rather than worlds.
+
+Let $r_1,r_2$ be the two rates fitted above and retain the observed MR05 late
+contrast $L$. The constructed model predicts
+\[
+ P_{\mathrm{middle}}=\frac{L}{2}(r_1^3+r_2^3),\qquad
+ P_{\mathrm{early}}=\frac{L}{2}(r_1^4+r_2^4).
+\]
+We froze two requirements for every world, channel and comparison: the
+observed contrast must be positive and its relative error from $P$ no greater
+than 1\%. There was no pooled rescue rule.
+
+All 24 contrasts were positive. The accuracy requirement passed in 14 of 24
+cases and therefore failed overall. The middle comparison ranged from 62.71
+to 85.05 millionths of concentration, with relative errors from 0.0053\% to
+1.3005\%. The earlier comparison ranged from 42.03 to 56.70 millionths, with
+errors from 0.6307\% to 2.3860\%. The sign and approximate scale transferred,
+whereas the specified precision did not. All six worlds retained support.
+We replayed 1,152 non-sham transitions and 576 sham controls, and an
+independent decimal reader reconstructed all 24 endpoints from the stored
+nine-site patterns.
+
+This negative quantitative result rules out only this fitted equal-share,
+two-geometric-response summary at the stated precision and schedules. It
+does not establish sequence recognition, identify two physical stores, or
+show autonomous restoration. The tests remain aligned with the stimulated
+columns and reuse backgrounds that informed earlier stages.
