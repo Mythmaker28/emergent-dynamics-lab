@@ -2491,3 +2491,7 @@ decides on deposit. [Evidence](../results/memory-restoration-03/paired-01/README
 ## 2026-12-15 · MR04 and portability
 
 Keep the original numerical guards and archived bytes. Stage verified inputs in a separate directory for Git checkouts. Distinguish compression from measurements and limit diagnostic tolerance to the three writing summaries. Treat [MR04](../results/memory-restoration-04/paired-01/README.md) as a test of the short-window readout on reused backgrounds. Neither small net interaction nor reversal identifies a unique feedback path.
+
+## 2026-12-15 · MR05
+
+Keep the failed 1% single-rate approximation and separate the post hoc two-rate construction from a future prediction. A common ending addresses last-side confounding but cannot exclude ordinary fading responses. [Evidence](../results/memory-restoration-05/paired-01/README.md).

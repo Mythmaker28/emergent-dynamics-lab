@@ -63,7 +63,9 @@ the erasure-only contrast. The residual was negative at step two and positive
 at step sixteen in both channels, contradicting our endpoint prediction.
 Preserving density differences with matched internal concentrations closely
 reproduced this residual. Without field matching, the intact contrast closely
-approximated the sum of an unrefreshed trace and fresh writing. These
+approximated the sum of an unrefreshed trace and fresh writing. Exchanging
+earlier inputs still changed the response with 28 final input steps held
+fixed. A single geometric decay missed a specified 1\% accuracy target. These
 observations show how a contrast can return or reverse without establishing
 autonomous repair.
 \end{abstract}
@@ -978,6 +980,8 @@ time series. The code at \code{88c8fb1d} and design at \code{df20ebc2}
 preceded the MR03 runs. Observations were committed at \code{03e0eb7d}. The prior baselines are described in the
 MR00--MR02 reports. The four-background interaction check used code
 \code{1e2de0d7}, design \code{7bce2267} and observations \code{d9bbd7ac}.
+The final schedule comparison used code \code{8efe61da} and a design
+frozen at \code{85c06465} before the four new sequences were run.
 For a Git checkout, the supplied preparation tool verifies the canonical
 line endings of the frozen inputs in a separate directory. The V3 changelog lists the source material used for
 this revision and the limits of the version comparison.

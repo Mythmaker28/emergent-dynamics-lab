@@ -1,5 +1,10 @@
 # Project State
 
+## 2026-12-15 · MR05 complete · V3 section 7.9
+
+[Results](../results/memory-restoration-05/paired-01/README.md) · [Handoff](../paper/memory-restoration-v3/README.md) · [Journal](agent_journals/2026-12-15/0258_integrator_MR05-20261215.md).
+Source 8efe61da, freeze 85c06465, observations 46d0f309. Common-ending criterion passed, geometric approximation failed. Next test an out-of-sample schedule prediction without refitting. No new worlds.
+
 ## 2026-12-15 · MR04 completed · English V3 under review
 
 [MR04](../results/memory-restoration-04/paired-01/README.md) · [Handoff](../paper/memory-restoration-v3/README.md) · [Journal](agent_journals/2026-12-15/0231_integrator_MR04-20261215.md).

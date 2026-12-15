@@ -1,10 +1,16 @@
 # Version 3.0 · dossier de relecture
 
-**Relecture anglaise en cours, 25 pages.** La section 7 distingue les canaux et les dénominateurs. [MR04](../../results/memory-restoration-04/paired-01/README.md) montre comment un petit contraste intact peut masquer deux contributions opposées. La mise en ligne reste à la charge de l'auteur. Aucun DOI V3 n'a été attribué. Aucun changement de la version publiée.
+**Relecture anglaise en cours, 26 pages.** La section 7 distingue les canaux et les dénominateurs. [MR04](../../results/memory-restoration-04/paired-01/README.md) montre comment un petit contraste intact peut masquer deux contributions opposées. La mise en ligne reste à la charge de l'auteur. Aucun DOI V3 n'a été attribué. Aucun changement de la version publiée.
 
 [Manuscrit](manuscript/main.tex) · [Nouvelle section 7](manuscript/paired.tex) · [Résultats MR03](../../results/memory-restoration-03/paired-01/README.md) · [Métadonnées, changements et reproduction](RELEASE.md) · [Sources de la V2 publiée](https://doi.org/10.5281/zenodo.21948773)
 
 La nouvelle section étudie le retour d'un contraste entre deux histoires après effacement global. L'avantage local reste indéterminé dans l'étude antérieure. Le test supplémentaire sur six fonds physiques, dont quatre nouveaux, ne modifie aucun verdict historique. La prédiction d'un contraste négatif à +16 échoue dans les six mondes. Le contrôle de densité reproduit le faible résidu dans les conditions étudiées.
+
+## Dernier point de reprise · MR05, 03:06 Paris
+
+**0/10 passages planifiés consommés par les sessions interactives.** [MR05](../../results/memory-restoration-05/paired-01/README.md) a déjà testé la fin commune. Source 8efe61da, gel 85c06465, données 46d0f309. 138 tests, 2 304 transitions rejouées, 816 lignes vérifiées. Version anglaise de relecture 04, 212 fichiers, SHA-256 du ZIP `dad3c925bb4f8de4ee35b18dfd4fa1d8495661ef22db52ce2bde7ae55f55d7e1`. Reprendre les modules et résultats jusqu’à mr05 inclus.
+
+Au premier passage relire PR43 et PR44, vérifier la prédiction du modèle de récence et proposer un calendrier inédit sans réajuster les deux facteurs. Éviter de refaire les expériences closes. La consigne de Tommy autorise la suite logique en V4 si la V3 est jugée suffisamment aboutie (90/100 ou plus). Conserver le plafond de dix reprises, la V3 en brouillon et les bornes du lot. La comparaison V2 reste ouverte.
 
 ## Chaîne de vérification
 

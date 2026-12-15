@@ -2,6 +2,8 @@
 
 | RUN ID | Date | Agent / role | Scope | Experiment ID | Start HEAD | End HEAD | Status | Journal path |
 |---|---|---|---|---|---|---|---|---|
+| MR05-20261215 | 2026-12-15 | integrator | matched tails and V3 | MEMORY-RESTORATION-05 | 614da96 | journal commit | COMPLETE, 6 reused | [journal](agent_journals/2026-12-15/0258_integrator_MR05-20261215.md) |
+| MR05-READ | 2026-12-15 | reader | crossed schedules | MEMORY-RESTORATION-05 | 614da96 | 8efe61d | COMPLETE | [journal](agent_journals/2026-12-15/0259_reader_MR05-READ.md) |
 | MR04-20261215 | 2026-12-15 | integrator | paired interaction, portable replay, V3 | MEMORY-RESTORATION-04 | 6452c51 | journal commit | COMPLETE, 4 reused | [journal](agent_journals/2026-12-15/0231_integrator_MR04-20261215.md) |
 | MR04-READ | 2026-12-15 | reader | endpoint cross-check | MEMORY-RESTORATION-04 | 556d8ad | 1e2de0d | COMPLETE | [journal](agent_journals/2026-12-15/0242_reader_MR04-READ.md) |
 | MR03-READ | 2026-12-15 | reader | decimal reconstruction | MEMORY-RESTORATION-03 | 6452c51 | 556d8ad | COMPLETE | [journal](agent_journals/2026-12-15/0233_reader_MR03-READ.md) |

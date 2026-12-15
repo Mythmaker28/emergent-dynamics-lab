@@ -25,6 +25,7 @@ Version 3 adds a separate exploratory experiment on rewriting after global memor
 - The historical text, bibliography and five main figures were adapted from Tommy Lepesteur's August author source package, folder `paper/persistence-without-ownership-v2`. Local tar MD5 `69db2f451b1329744429de81357cecc8` differs from the Zenodo V2 tar MD5 `8a547eb521cfa470590eaf484523bf75`. The available August source is a working antecedent. The record's first page specifies an analyst-assigned mapping of intervention operators. That qualification has been made explicit in this version. A complete line-by-line reconciliation with the archived V2 text is pending. The separate September PR35 manuscript serves as a code provenance reference.
 - MR03 uses the source, frozen manifest, and observations at Git commits `88c8fb1d01b12a78469d7f2cd70cdd8062b0d5e6`, `df20ebc2e0e5b68a6f5c28fb1d6f99ab429b832d` and `03e0eb7db7a75f0d5babb07d9ddfb2d9d1be5abd`. All paired world outcomes, including the failed prediction, are included.
 - MR04 follows a suggestion by Claude after inspecting MR01. Against four previously seen MR03 backgrounds we froze the comparison of previously unseen intact paths at `7bce226779563e25920aeea4121a81f451ec62a9` after implementing `1e2de0d783a2192c04b1f2b368074a0d632693c4`. Observations are at `d9bbd7ac05e247b1420d5a3158a5cf3d776fc3dd`. The two channels per world are dependent.
+- MR05 compares early and late inputs on six reused backgrounds. Code `8efe61da`, freeze `85c06465`, observations `46d0f309`. Across 24 new histories the early effect survived a common 28-step ending. A geometric approximation missed its 1% criterion. The two-rate counterexample was constructed afterwards.
 - Historical text and figures are attributed to Tommy Lepesteur under CC BY 4.0 as in the earlier release. Code is distributed under the applicable repository terms. Confirm disclosures, licensing of new material, exact title, identifiers and source reconciliation before deposit. Use the existing concept's **New version** action. Do not assign the earlier DOI to the new files.
 
 ## Reproduce the new experiment from the extracted package
@@ -33,7 +34,7 @@ Use CPython 3.12.16 on Linux x86-64, NumPy 2.3.5, SciPy 1.17.0, Matplotlib 3.10.
 
 ```bash
 sha256sum -c SHA256SUMS
-python -m pytest -q research/mr00 research/mr01 research/test_write_sources_mr01.py research/mr02 research/mr03 research/test_verify_mr03_patterns.py research/test_portable_mr03.py research/mr04 research/test_verify_mr04.py research/test_report_mr04.py
+python -m pytest -q research/mr00 research/mr01 research/test_write_sources_mr01.py research/mr02 research/mr03 research/test_verify_mr03_patterns.py research/test_portable_mr03.py research/mr04 research/test_verify_mr04.py research/test_report_mr04.py research/mr05 research/test_verify_mr05.py research/test_report_mr05.py
 python -I -S research/verify_mr03_patterns.py
 python -m research.portable_mr03 replay mr02
 python -m research.portable_mr03 replay mr03
@@ -41,6 +42,9 @@ python -m research.report_mr03
 python -I -S research/verify_mr04.py
 python -m research.mr04.interaction replay
 python -m research.report_mr04
+python -I -S research/verify_mr05.py
+python -m research.report_mr05
+python -m research.mr05.order replay
 cd paper/memory-restoration-v3/manuscript
 python table.py
 pdflatex -no-shell-escape -halt-on-error main.tex
@@ -49,7 +53,7 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 pdflatex -no-shell-escape -halt-on-error main.tex
 ```
 
-The portable verification tools added at Git commit `556d8ade` are separate from the frozen modules. For an ordinary Git checkout, first use `python -I -S research/portable_mr03.py prepare /tmp/edl-review` and run the tests and replays in that new directory. Its 128 pinned MR00–03 inputs include 37 simulator files and 32 compressed files with both archive and decompressed hashes. Preparation accepts only exact bytes or a uniform CRLF conversion to the exact expected bytes. If MR04 is present, preparation also checks its separately frozen manifest and code and stages its data. MR04 replay is strict and requires the exact recorded environment. The standalone ZIP already contains the expected bytes. The PDF build requires the original source folder or the ZIP, as the test copy contains only the verification subset.
+The portable verification tools added at Git commit `556d8ade` are separate from the frozen modules. For an ordinary Git checkout, first use `python -I -S research/portable_mr03.py prepare /tmp/edl-review` and run the tests and replays in that new directory. Its 128 pinned MR00–03 inputs include 37 simulator files and 32 compressed files with both archive and decompressed hashes. Preparation accepts only exact bytes or a uniform CRLF conversion to the exact expected bytes. For MR04 and MR05 preparation also checks their separately frozen manifests and code and stages their data. Replay of either is strict and requires the exact recorded environment. The standalone ZIP already contains the expected bytes. The PDF build requires the original source folder or the ZIP, as the test copy contains only the verification subset.
 
 The portable checks regenerate each trajectory in MR02 and MR03. All measured concentrations, activation conditions, operations, state and ledger digests must match exactly. Only the three direct writing diagnostics N, attractant and mean uptake in writing-on comparisons allow the frozen error bound of 1e-12 + 1e-10 times the absolute reference. Recompression is reported separately. An explicit `--allow-python-patch` flag permits a different 3.12 patch level in the portable checks and records the real version. This leaves the original pilot guards intact. CPU features and zlib version accompany the output. The strict replay in the original environment remains available as `python -m research.mr03.audit results/memory-restoration-03/paired-01`.
 
