@@ -1,5 +1,10 @@
 # Project State
 
+## 2026-12-15 · V3 review candidate handed to author; bounded passes closed
+
+[Final French handoff](../paper/memory-restoration-v3/FINAL_HANDOFF_FR.md) · [Evidence](../paper/memory-restoration-v3/FINAL_DELIVERY.json) · [Journal](agent_journals/2026-12-15/1558_integrator_SCHED-20261215-1655-007.md). At passage 7/10 the exact archive recovered from private storage matches 251/251 Git blobs and internal hashes; 165 tests and four audits pass after fresh extraction. Claude's final closure at `907dc39effd43251292e181c1e47cb247ad702ce` agrees with a rerun of his X5 reader (8/8 commits, 115/115 numbers); the older JSON is stale. No scientific payload changed. Author review/explicit responsibility and code/data reuse terms remain deposit blockers. No V4 or new simulation; final next action belongs to Tommy.
+
+
 ## 2026-12-15 · V3 archive is deterministic and self-auditing
 
 [Archive audit](../paper/memory-restoration-v3/ARCHIVE_AUDIT.json) · [Release](../paper/memory-restoration-v3/RELEASE.md) · [Journal](agent_journals/2026-12-15/0811_integrator_SCHED-20261215-0811-006.md).

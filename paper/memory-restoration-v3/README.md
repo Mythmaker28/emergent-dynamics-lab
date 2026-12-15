@@ -1,5 +1,10 @@
 # Version 3.0 · dossier de relecture
 
+## Clôture · passage 7/10, 15 décembre 2026
+
+[Passation finale en français](FINAL_HANDOFF_FR.md) · [Preuves machine lisibles](FINAL_DELIVERY.json). Archive 10 récupérée depuis la copie privée et revérifiée (251/251 empreintes et blobs Git ; 165/165 tests en 17,07 s ; quatre audits). Le PDF et les sources sont inchangés. Claude a clôturé à `907dc39effd43251292e181c1e47cb247ad702ce`; son lecteur X5 repris ici confirme 8/8 commits et 115/115 nombres sur le vrai manuscrit (le JSON ancien conserve les 3/8 du précédent état). Note indépendante 79/100. **Aucune V4, dépôt ou fusion.** Fin anticipée des passages : seule action suivante, relecture/responsabilité de Tommy et licence des nouveaux scripts/données avant reconstruction de fichiers autorisables au dépôt. Aucun automatisme modifié.
+
+
 **Relecture anglaise en cours, 28 pages.** La section 7 distingue les canaux et les dénominateurs. [MR04](../../results/memory-restoration-04/paired-01/README.md) montre comment un petit contraste intact peut masquer deux contributions opposées. La mise en ligne reste à la charge de l'auteur. Aucun DOI V3 n'a été attribué. Aucun changement de la version publiée.
 
 [Manuscrit](manuscript/main.tex) · [Nouvelle section 7](manuscript/paired.tex) · [Audit V2–V3](V2_TO_V3_AUDIT.json) · [Source V2 déposée pour audit](provenance/v2-deposited/README.md) · [Audit affirmations–sources](CLAIM_AUDIT.json) · [Audit de livraison](RELEASE_AUDIT.json) · [Audit de l'archive](ARCHIVE_AUDIT.json) · [Métadonnées Zenodo candidates](ZENODO_METADATA.json) · [Carte de licences](LICENSE_OR_LICENSE_MAP.md) · [Résultats MR03](../../results/memory-restoration-03/paired-01/README.md) · [Changements et reproduction](RELEASE.md)
