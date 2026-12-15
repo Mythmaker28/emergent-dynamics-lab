@@ -2479,3 +2479,11 @@ Close this lot after the planned two endpoints and identical replay. The remaini
 difference in direct writing is associated with attractant. Isolating its effect requires a
 further intervention because it also drives transport. No campaign status changes.
 [Evidence](../results/memory-restoration-02/paired-01/README.md).
+
+## MR03 · 2026-12-15 · preserve the sign failure and the two sampling strata
+
+Keep the positive endpoint after the negative early response. Use same-world comparators
+and describe density sufficiency only under the paired conservative intervention. Start a
+V3 revision of the August preprint with a separate exploratory section. Preserve the historical
+decision, sample and interpretation. Verify provenance and disclosures before the author
+decides on deposit. [Evidence](../results/memory-restoration-03/paired-01/README.md).

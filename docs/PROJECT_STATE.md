@@ -1,5 +1,15 @@
 # Project State
 
+## 2026-12-15 · MR03 paired lot closed · V3 in author review
+
+[MR03 results](../results/memory-restoration-03/paired-01/README.md) · [V3 handoff](../paper/memory-restoration-v3/README.md)
+· [journal](agent_journals/2026-12-15/0204_integrator_MR03-20261215.md).
+Source 88c8fb1, freeze df20ebc, observations 03e0eb7, report 0f50212, draft 50471d2.
+Two reused and four new starts. Matching both external fields leaves 0.013–0.050% of the
+erasure-only contrast on fresh starts at +16. The predicted negative sign failed.
+Next action is an independent reconstruction using the archived patches.
+Historical campaigns remain closed. No submission or publication authorized.
+
 ## 2026-12-15 · MEMORY-RESTORATION-02 · paired lot closed on PR43
 
 Global memory erasure and one-time per-site nutrient averaging between LR and RL.
