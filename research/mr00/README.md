@@ -4,6 +4,21 @@
 
 La [PR 43](https://github.com/Mythmaker28/emergent-dynamics-lab/pull/43) part du sommet de la [PR 35](https://github.com/Mythmaker28/emergent-dynamics-lab/pull/35) à `298b670d961e4915753e2cfcba0b96738af63284`. La [PR 42](https://github.com/Mythmaker28/emergent-dynamics-lab/pull/42) ne fournit ici que le protocole original, octets inchangés à `53ebb83ac48d4bfa4be37d0f2c6de85703d28b1d`. Son statut de conception décrit le document à cette date. Aucun instrument Route E, seuil de renouvellement, moteur historique de campagne ou monde de l’étude 03G n’est utilisé pour l’inférence.
 
+## Depuis un clone Git
+
+La capsule historique impose des fins de ligne CRLF à certains fichiers. Un clone ordinaire peut donc échouer avant le premier test avec `PR35 source mismatch`. Pour vérifier l'ensemble MR00–03, créer une copie de calcul dans un dossier neuf, sans changer les réglages Git ni modifier la capsule. Le préparateur refuse les divergences autres qu'une conversion CRLF uniforme qui restitue exactement les octets attendus. Depuis l'archive V3 extraite avec les empreintes vérifiées, la préparation est facultative.
+
+```bash
+python -I -S research/portable_mr03.py prepare /tmp/edl-review
+cd /tmp/edl-review
+python -m pytest -q research/mr00 research/mr01 research/test_write_sources_mr01.py research/mr02 research/mr03 research/test_verify_mr03_patterns.py research/test_portable_mr03.py
+python -I -S research/verify_mr03_patterns.py
+python -m research.portable_mr03 replay mr02
+python -m research.portable_mr03 replay mr03
+```
+
+La commande `replay` conserve les empreintes des états, les mesures et les bilans stricts. Seules les trois composantes auxiliaires de l'écriture active sont comparées au critère gelé. Une recompression des mêmes données est enregistrée séparément. L'option explicite `--allow-python-patch` accepte un autre correctif de CPython 3.12 en conservant toutes les autres exigences numériques et en consignant la version réelle. Les pilotes gelés restent inchangés.
+
 ## Exécuter depuis la racine
 
 Session isolée sans débogueur ni couverture par traçage. Environnement vérifié sous Linux x86-64, CPython 3.12.16. Les versions et empreintes des fichiers sont figées dans le manifeste. Le pilote refuse un environnement numérique incompatible. L’égalité entre architectures reste non testée.

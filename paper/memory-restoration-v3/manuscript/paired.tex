@@ -38,6 +38,19 @@ same nine sites are required to stay occupied. The window does not follow a
 moving body. We ran 16 free updates after each intervention, recording every
 step with ordinary writing and separately with writing disabled in both copies.
 
+\subsection{A return in one channel and a reversal in the other}
+
+In worlds 101 and 102 (seed suffixes), the fast contrast just before
+erasure was 1825.31 and 1836.13 in millionths of concentration. With
+writing on, the corresponding values 16 steps after global erasure were
+773.75 and 773.48, or 42.39\% and 42.13\% of the starting contrast.
+The slow contrast changed from $-957.54$ and $-929.61$ to $+1049.27$
+and $+1049.03$. A large absolute amplitude can thus accompany a reversal.
+When we matched only the nutrient maps at erasure, the absolute contrast
+at $+16$ fell by 99.58--99.62\% across the two worlds and two channels
+relative to contemporaneous erasure alone. This comparison uses a
+different denominator from the pre-erasure ratios above.
+
 \subsection{Removing field differences once}
 
 At the fork we either left both external fields unchanged, or gave both
@@ -62,7 +75,7 @@ average the passive cohort partitions as well. Previous uptake is overwritten
 by the next update. These constructions test sufficiency in specified
 backgrounds. They do not partition a nonlinear response into additive causes.
 
-\subsection{A first-step prediction from the update order}
+\subsection{Checking the first update against the equations}
 
 Let $g$ denote the current amount consumed during a step and $N_{\rm in}$
 the nutrient field before consumption. Both writing gains are one.
@@ -96,7 +109,7 @@ the new joint interventions. A separate development trajectory
 (73125001) informed the directional prediction. The frozen manifest specified
 a numerical tie at $+1$ ($|D|\leq10^{-12}$) and a negative $D$ at $+16$
 under $Nc$. We observed the tie in every world and channel. At $+2$ all
-contrasts were negative, ranging from $-0.01558$ to $-0.01212$ in millionths
+contrasts were negative, ranging from $-0.01557$ to $-0.01212$ in millionths
 of concentration. \textbf{The prediction at $+16$ failed in every world.}
 The contrasts became positive. Descriptively, the first positive values after
 the negative phase occurred between steps 10 and 14 across the two channels.
@@ -158,7 +171,7 @@ forgetting can occur when the preceding contrast is negative. The accounting
 describes the realized trajectories and does not isolate a causal pathway by
 itself.
 
-\subsection{Integrity checks and scope}
+\subsection{Integrity checks and scope of the field comparisons}
 
 The experiment used a short development benchmark to set a 240-second
 and 32 MB ceiling. The observed run took 76.74 seconds. No seed was
@@ -170,12 +183,67 @@ every step. A separate scalar implementation predicted first-step uptake and
 memory. We checked concentration and extensive balances separately at every
 site against $10^{-12}+10^{-10}|\mathrm{reference}|$. The maximum absolute
 concentration residual was $5.21\times10^{-18}$ or less. All 2,688 non-sham
-transitions were replayed and compared using state and operation digests.
+transitions were replayed and compared using state and operation digests. A separate decimal reader reconstructed the
+contrast columns in all 408 time-series rows and all 72 numerical entries
+in Table~\ref{tab:mr03} from the archived local concentrations. This is a
+check of the same data. The three diagnostics used to decompose writing
+can vary slightly with vector instructions. A separate portability check
+applies the stated numerical tolerance to those diagnostics only, keeping
+state and ledger hashes exact. Recompression may change a file digest
+without changing the enclosed measurements.
 
-There are four new backgrounds. The two channels, the intervention arms,
-the time samples and the two histories within each world are dependent.
-A signed within-pair separation is insufficient to identify an unknown
-history in a new world. The common drive is engineered and the effect is
-small relative to the erasure-only control. The experiment demonstrates
-rewriting from a residual physical contrast under specified conditions.
-It supplies no test of autonomous error correction or of exclusive ownership.
+The four new backgrounds are the sampling units for the fresh comparison.
+Channels, arms, times and histories are dependent within each world.
+A paired contrast cannot identify an unknown history in a new world.
+The engineered drive rewrites a small contrast from residual physical
+differences. Autonomous repair and exclusive ownership remain open.
+
+\subsection{Can fresh writing cancel a surviving trace?}
+
+A post hoc observation in worlds 101 and 102 suggested a test on the other
+four backgrounds. Their erased trajectories were already known. We fixed
+the prediction before computing their intact trajectories. For this comparison
+we left the physical fields unchanged at the fork. Let $A$ denote intact
+memory with writing on, $T$ intact memory with writing off, $W$ global
+erasure with writing on, and $Z$ global erasure with writing off. Each
+symbol denotes the same signed contrast $D$ in its own evolving pair.
+We predicted that at $+16$, in both channels of every world,
+\[
+ I=A-T-W+Z,\qquad
+ q=\frac{|I|}{\min(|T|,|W|)}\leq 0.01 .
+\]
+Loss of support or a denominator at or below $10^{-12}$ precluded a pass.
+Dividing by the smaller component makes the comparison informative even
+when the intact contrast is close to zero.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{../../../results/memory-restoration-04/paired-01/rewrite.png}
+\caption{\textbf{The same operation has opposite consequences across channels.}
+Each line represents a paired background (103--106). Some lines overlap.
+In the fast channel the two contributions have the same sign. In the slow
+channel new writing opposes a persisting negative trace. The erased control
+without writing is zero throughout.}
+\label{fig:rewrite}
+\end{figure}
+
+All four worlds retained support. Across their eight dependent endpoints,
+$q$ ranged from 0.0787\% to 0.1399\%. As a spatial check we replaced each
+contrast by its nine-site vector of LR minus RL concentrations and each
+absolute value by a root mean square. This secondary ratio ranged from
+0.0782\% to 0.1405\%. The small interaction therefore also holds across the
+patch at this scale. Each erased trajectory matched its earlier record.
+We replayed 512 transitions and 256 sham controls.
+
+The slow channel in world 103 illustrates the cancellation
+(Figure~\ref{fig:rewrite}). In millionths, $T=-1029.03$, $W=1049.11$,
+$Z=0$ and $I=-0.81$, leaving $A=19.27$. Across worlds 103--106, the
+erased fast contrast reached 40.28--42.68\% of its pre-erasure value.
+The slow contrast reversed sign in all four. The fast response after
+erasure alone varied little across these backgrounds, consistent with a
+strong common drive. We tested one schedule.
+
+The near-additivity applies to this readout over this short interval. The
+trajectories can diverge physically. Memory affects consumption as well as
+attractant production, so a small net interaction cannot bound the individual
+feedback paths. These four reused worlds add no independent sampling units.

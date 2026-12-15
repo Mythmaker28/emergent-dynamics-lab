@@ -18,6 +18,7 @@ def files():
     for name in ("main.tex", "paired.tex", "table.py", "values.tex"):
         yield HERE / "manuscript" / name
     yield HERE / "package.py"
+    yield ROOT / "research/portable_mr03.json"
     yield ROOT / "docs/experiments/MEMORY_RESTORATION_00_PROTOCOL.md"
     yield PAPER / "INPUT_MANIFEST.json"
     yield PAPER / "SUPPLEMENT.md"
@@ -25,10 +26,8 @@ def files():
         src = rec["source_path"]
         if src.startswith("edlab/") or src == "experiments/individuation/causal_confirm.py":
             p = PAPER / rec["path"]
-            if hashlib.sha256(p.read_bytes()).hexdigest() != rec["sha256"]:
-                raise ValueError(p)
             yield p
-    for part in ("mr00", "mr01", "mr02", "mr03"):
+    for part in ("mr00", "mr01", "mr02", "mr03", "mr04"):
         for p in sorted((ROOT/"research"/part).iterdir()):
             if p.suffix in (".py", ".md", ".json"):
                 yield p
@@ -41,7 +40,15 @@ def files():
 
 
 def build(path):
-    entries = {p.relative_to(ROOT).as_posix():p.read_bytes() for p in files()}
+    sys.path.insert(0, str(ROOT/"research"))
+    from portable_mr03 import inputs
+    canonical, _ = inputs()
+    entries = {}
+    for p in files():
+        name = p.relative_to(ROOT).as_posix()
+        entries[name] = canonical[name] if name in canonical else p.read_bytes()
+    if not set(canonical).issubset(entries):
+        raise ValueError("review package missing pinned inputs")
     entries["README.md"] = (HERE / "RELEASE.md").read_bytes()
     entries["Lepesteur-V3-review.pdf"] = (HERE / "manuscript/main.pdf").read_bytes()
     entries["SHA256SUMS"] = "".join(hashlib.sha256(raw).hexdigest()+"  "+name+"\n"

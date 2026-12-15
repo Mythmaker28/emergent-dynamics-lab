@@ -52,20 +52,20 @@ The local representation did not meet the criterion for exclusive predictive
 advantage over competing environmental and body-based summaries. Whether such
 an advantage exists remains unresolved.
 
-In a separate exploratory experiment, we delivered equal nutrient doses in
-opposite spatial sequences and erased both explicit memory fields on the
-entire grid. We then matched nutrient and attractant maps between histories
-once and allowed the model to evolve. At 16 steps, the four new worlds retained
-0.013--0.050\% of the spatial contrast measured with erasure alone. The
-contrast was negative at step two but positive at step sixteen in both channels,
-contradicting our endpoint prediction. Preserving density differences while
-matching internal concentrations closely reproduced this small response.
-The mechanism has a direct check: on the first update after erasure, the
-difference in attractant at each matched site equals 0.02 times the entering
-density difference when the full attractant maps have been matched.
-With writing disabled both memories stayed zero. The results locate a route
-for physical differences to drive fresh writing. They leave autonomous repair
-and individual ownership open.
+In a separate exploratory experiment, two copies of each world received
+equal nutrient doses in opposite spatial sequences. We erased both memory
+fields everywhere. After 16 steps in two initial worlds, the fast channel
+recovered about 42\% of its pre-erasure spatial contrast. The slow channel
+changed sign. Matching nutrient maps once at erasure reduced the new
+contrast by over 99.5\% relative to erasure alone. In four additional worlds,
+matching nutrient and attractant maps together left 0.0131--0.0501\% of
+the erasure-only contrast. The residual was negative at step two and positive
+at step sixteen in both channels, contradicting our endpoint prediction.
+Preserving density differences with matched internal concentrations closely
+reproduced this residual. Without field matching, the intact contrast closely
+approximated the sum of an unrefreshed trace and fresh writing. These
+observations show how a contrast can return or reverse without establishing
+autonomous repair.
 \end{abstract}
 
 \vspace{0.4em}
@@ -956,8 +956,9 @@ The new interventions change how one can interpret a return of memory
 contrast. Density differences can regenerate differences in the attractant,
 which enters the same engineered writing rule. Almost all of the original
 erasure-only contrast disappears after matching the two external fields.
-A small residual reverses direction within the observation window. A single
-late measurement would miss this change and could invite an unwarranted
+A small residual reverses direction within the observation window. With the external maps left alone, the surviving trace and fresh writing
+reinforced each other in one channel and largely cancelled in the other.
+A single late measurement would miss this change and could invite an unwarranted
 claim of recovery. The causal function of a field, its location, and the
 source of a newly written pattern remain separate questions.
 
@@ -975,7 +976,10 @@ with engine files traced to \code{06fd9524}. The accompanying package
 contains the simulation subset, tests, manifests, checkpoint files and
 time series. The code at \code{88c8fb1d} and design at \code{df20ebc2}
 preceded the MR03 runs. Observations were committed at \code{03e0eb7d}. The prior baselines are described in the
-MR00--MR02 reports. The V3 changelog lists the source material used for
+MR00--MR02 reports. The four-background interaction check used code
+\code{1e2de0d7}, design \code{7bce2267} and observations \code{d9bbd7ac}.
+For a Git checkout, the supplied preparation tool verifies the canonical
+line endings of the frozen inputs in a separate directory. The V3 changelog lists the source material used for
 this revision and the limits of the version comparison.
 
 \section*{Declarations}
@@ -993,7 +997,9 @@ Tommy Lepesteur conceived the project and directed the research questions.
 Earlier versions describe the use of ChatGPT/Codex and Claude in development,
 analysis and editing. For this revision, ChatGPT/Codex implemented the
 paired experiments, ran simulations and tests, analyzed outputs and drafted
-the new text and visualization at the author's request. Author review
+the new text and figures at the author's request. Claude recalculated paired
+contrasts from archived data, checked portability and suggested the interaction
+test based on the first two worlds. Author review
 of these additions, the disclosures and the final text is pending.
 
 \paragraph{Acknowledgments.} The author thanks the developers and maintainers of

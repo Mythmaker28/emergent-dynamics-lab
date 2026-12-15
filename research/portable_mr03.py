@@ -62,6 +62,18 @@ def prepare(dst):
     # These are tools, outside the four pinned engine/experiment file sets.
     for p in (ROOT/"research").glob("*mr0*.py"):
         content.setdefault(p.relative_to(ROOT).as_posix(), p.read_bytes())
+    # MR04 has a separate freeze. Stage only its code, manifest and data.
+    base = ROOT / "research/mr04"
+    if (base/"manifest.json").is_file():
+        plan = canonical((base/"manifest.json").read_bytes(),
+                         "1d70c56f33bc2bb816c00dd92ac6e191c353b611e36b451f3a5e5e5d9d400e05",
+                         "manifest.json")
+        content["research/mr04/manifest.json"] = plan
+        for name, wanted in json.loads(plan)["code"]["mr04"].items():
+            content["research/mr04/"+name] = canonical((base/name).read_bytes(), wanted, name)
+        for p in (ROOT/"results/memory-restoration-04/paired-01").glob("*"):
+            if p.suffix in (".gz", ".csv", ".json", ".png"):
+                content[p.relative_to(ROOT).as_posix()] = p.read_bytes()
     dst.mkdir(parents=True, exist_ok=False)
     for name, raw in content.items():
         p = dst / name
