@@ -2,6 +2,7 @@
 
 | Experiment ID | Status | Substrate/mechanism | Runs | Artefacts | Interpretation |
 |---|---|---|---:|---|---|
+| MEMORY-RESTORATION-04 | PAIRED_01_COMPLETE | C1c pre-existing memory × writing | 4 reused, 0 new | [freeze](../research/mr04/manifest.json), [results](../results/memory-restoration-04/paired-01/README.md) | Small net interaction and slow-channel cancellation, one schedule. |
 | MEMORY-RESTORATION-03 | PAIRED_01_COMPLETE | C1c external field and internal controls | 2 reused, 4 new | [freeze](../research/mr03/manifest.json), [results](../results/memory-restoration-03/paired-01/README.md) | Negative prediction at +16 failed. Small positive residual closely reproduced under matched internal concentrations. |
 | MEMORY-RESTORATION-02 | PAIRED_01_COMPLETE | C1c global Mf erasure, one-shot N equalization | 2 reused pairs, 0 new original worlds | [freeze](../research/mr02/manifest.json), [results](../results/memory-restoration-02/paired-01/README.md) | +16 contrast reduced 99.58–99.62% relative to erasure only. Residual writer difference mostly associated with attractant. |
 | MEMORY-RESTORATION-01 | PAIRED_01_COMPLETE | C1c matched spatial pulse schedules on existing MR00 checkpoints | 2 paired starts, 0 new original worlds | [freeze](../research/mr01/manifest.json), [results](../results/memory-restoration-01/paired-01/README.md) | Fast contrast rewritten after global erasure. Slow contrast partly returns with writing off if exterior memory remains. No independent classification or autonomous repair claim. |

@@ -2487,3 +2487,7 @@ and describe density sufficiency only under the paired conservative intervention
 V3 revision of the August preprint with a separate exploratory section. Preserve the historical
 decision, sample and interpretation. Verify provenance and disclosures before the author
 decides on deposit. [Evidence](../results/memory-restoration-03/paired-01/README.md).
+
+## 2026-12-15 · MR04 and portability
+
+Keep the original numerical guards and archived bytes. Stage verified inputs in a separate directory for Git checkouts. Distinguish compression from measurements and limit diagnostic tolerance to the three writing summaries. Treat [MR04](../results/memory-restoration-04/paired-01/README.md) as a test of the short-window readout on reused backgrounds. Neither small net interaction nor reversal identifies a unique feedback path.

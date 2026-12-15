@@ -1,6 +1,6 @@
 # Version 3.0 · dossier de relecture
 
-**État initial avant les sept reprises.** La première version anglaise a été compilée et relue visuellement. La mise en ligne reste à la charge de l'auteur. Aucun DOI V3 n'a été attribué. Aucun changement de la version publiée.
+**Relecture anglaise en cours, 25 pages.** La section 7 distingue les canaux et les dénominateurs. [MR04](../../results/memory-restoration-04/paired-01/README.md) montre comment un petit contraste intact peut masquer deux contributions opposées. La mise en ligne reste à la charge de l'auteur. Aucun DOI V3 n'a été attribué. Aucun changement de la version publiée.
 
 [Manuscrit](manuscript/main.tex) · [Nouvelle section 7](manuscript/paired.tex) · [Résultats MR03](../../results/memory-restoration-03/paired-01/README.md) · [Métadonnées, changements et reproduction](RELEASE.md) · [Sources de la V2 publiée](https://doi.org/10.5281/zenodo.21948773)
 
@@ -15,6 +15,9 @@ La nouvelle section étudie le retour d'un contraste entre deux histoires après
 
 ## Reprises numérotées
 
-**0 sur 7** au dépôt initial. À chaque reprise, ajouter le numéro, la preuve et l'action suivante. La première vérification indépendante doit recalculer la lecture signée, l'effet de la double égalisation et les résultats des contrôles de densité depuis les motifs bruts. Poursuivre par les contre-exemples, une robustesse bornée si qualifiée, la critique scientifique, l'édition, le contrôle du paquet et la livraison finale. Respecter AGENTS et le verrou de chaque exécution planifiée. Conserver les mêmes six mondes. Aucune campagne historique, publication ou fusion.
+**0 sur 10 au 15 décembre à 02:52 Paris.** Le travail interactif a déjà couvert D1–D3, la lecture indépendante des 408 lignes et 72 cases, M1, M2, X3b et le test O1 de Claude. [Fichier commun de coordination](https://github.com/Mythmaker28/emergent-dynamics-lab/blob/claude/xcheck-paper-20261215/docs/coordination/NUIT_2026_12_15.md) et commentaires PR43 à relire à chaque passage. Claude tient la PR44, ChatGPT la PR43. Les dix passages programmés sont bornés de 03:07 à 12:07, heure de Paris. Vérifier la situation réelle à chaque reprise et le verrou AGENTS. Ne pas répéter le lot MR04 comme une nouvelle étude.
 
-En cas d'extraction ciblée, vérifier la branche réelle par SHA et conserver les chemins relatifs. Le module de verrouillage du dépôt est `edlab/runtime_lock.py`. Le code et les données des tests sont sous `research/mr00` à `research/mr03`, les modules `research/*mr0*.py`, `results/memory-restoration-*` et la capsule `paper/causal-persistence-ownership-01` avec son manifeste. Ne jamais substituer le moteur d'une autre branche.
+- MR04, code `1e2de0d7`, gel `7bce2267`, observations `d9bbd7ac`, intégration `6732e394`, précision X3b au commit de ce fichier. 0 monde nouveau, 4 réutilisés, 8/8 lectures sous le seuil. 512 transitions hors sham, 256 shams. Le test AVX-512 de Claude porte sur MR02 et MR03 seulement.
+- Archive de relecture 03, 189 fichiers, SHA-256 `43b4747d54d41996e1ba20eb54ec2b1805da80bd2924807446482fd26d0a8fac`. 119 tests réussis après extraction, relecture décimale, rejeu MR04 et empreintes vérifiées. Sources et instructions du paquet dans [RELEASE.md](RELEASE.md).
+- Prochaine action, construire un contre-exemple distinguant récence du dernier côté stimulé et ordre des phases. Avant une éventuelle robustesse, annoncer le gel sur PR43. Conserver les six graines existantes. Pas de nouvelle physique, campagne historique, publication ou fusion. Comparaison avec le PDF V2 déposé encore partielle. Ne pas confondre la source d’août avec le fichier publié.
+- Pour toute extraction ciblée, vérifier le SHA de la branche et les octets. Conserver les modules research/mr00 à mr04, research/*mr0*, les résultats correspondants, la capsule PR35 avec son manifeste et la V3. Le verrou est dans edlab/runtime_lock.py.

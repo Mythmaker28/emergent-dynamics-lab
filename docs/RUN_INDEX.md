@@ -2,6 +2,9 @@
 
 | RUN ID | Date | Agent / role | Scope | Experiment ID | Start HEAD | End HEAD | Status | Journal path |
 |---|---|---|---|---|---|---|---|---|
+| MR04-20261215 | 2026-12-15 | integrator | paired interaction, portable replay, V3 | MEMORY-RESTORATION-04 | 6452c51 | journal commit | COMPLETE, 4 reused | [journal](agent_journals/2026-12-15/0231_integrator_MR04-20261215.md) |
+| MR04-READ | 2026-12-15 | reader | endpoint cross-check | MEMORY-RESTORATION-04 | 556d8ad | 1e2de0d | COMPLETE | [journal](agent_journals/2026-12-15/0242_reader_MR04-READ.md) |
+| MR03-READ | 2026-12-15 | reader | decimal reconstruction | MEMORY-RESTORATION-03 | 6452c51 | 556d8ad | COMPLETE | [journal](agent_journals/2026-12-15/0233_reader_MR03-READ.md) |
 | MR03-20261215 | 2026-12-15 | integrator | matched fields, replay and V3 | MEMORY-RESTORATION-03 | 860c8cf | MR03 journal commit | COMPLETE, 2 reused and 4 new | [journal](agent_journals/2026-12-15/0204_integrator_MR03-20261215.md) |
 | MR03-PHYS | 2026-12-15 | physics | independent c budget | MEMORY-RESTORATION-03 | 860c8cf | 88c8fb1 | COMPLETE, 6 tests | [journal](agent_journals/2026-12-15/0205_physics_MR03-PHYS.md) |
 | MR03-REF | 2026-12-15 | provenance | V2 and source check | MEMORY-RESTORATION-03 | 860c8cf | 88c8fb1 | COMPLETE | [journal](agent_journals/2026-12-15/0205_provenance_MR03-REF.md) |

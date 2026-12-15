@@ -1,5 +1,11 @@
 # Project State
 
+## 2026-12-15 · MR04 completed · English V3 under review
+
+[MR04](../results/memory-restoration-04/paired-01/README.md) · [Handoff](../paper/memory-restoration-v3/README.md) · [Journal](agent_journals/2026-12-15/0231_integrator_MR04-20261215.md).
+Source 1e2de0d, freeze 7bce226, observations d9bbd7a, paper 6732e39 plus X3b clarification.
+Four reused backgrounds, eight dependent comparisons. Net interaction at lag 16 was 0.0787–0.1399% of the smaller component. MR03 raw-pattern check complete. Next, separate recency from order in a constructed control. No historical campaign reopened.
+
 ## 2026-12-15 · MR03 paired lot closed · V3 in author review
 
 [MR03 results](../results/memory-restoration-03/paired-01/README.md) · [V3 handoff](../paper/memory-restoration-v3/README.md)
