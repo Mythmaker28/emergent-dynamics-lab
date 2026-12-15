@@ -46,6 +46,7 @@ def metadata_checks(metadata: dict) -> dict[str, bool]:
         doi_tokens.update(re.findall(r"10\.5281/zenodo\.\d+", text))
     creators = metadata.get("creators", [])
     description = metadata.get("description", "")
+    upload_names = [item.get("filename") for item in metadata.get("files_to_upload", [])]
     return {
         "candidate_not_published": metadata.get("deposit_status") == "AUTHOR_REVIEW_CANDIDATE_NOT_PUBLISHED",
         "deposit_not_authorized": metadata.get("deposit_authorized") is False,
@@ -63,6 +64,10 @@ def metadata_checks(metadata: dict) -> dict[str, bool]:
         "mr03_range_preserved": "0.0131-0.0501%" in description,
         "mr06_denominators_preserved": "24 held-out schedule contrasts" in description and "only 14" in description,
         "mr06_signed_structure_preserved": "all 12 earlier-comparison signed errors were positive" in description,
+        "upload_names_stable": upload_names == [
+            "Lepesteur_Causal_Persistence_V3.pdf",
+            "Lepesteur_Causal_Persistence_V3_Source_Data.zip",
+        ],
     }
 
 
@@ -91,6 +96,8 @@ def audit(root: Path = ROOT) -> dict:
         "standalone_package_includes_provenance": 'HERE / "provenance/v2-deposited"' in package,
         "standalone_package_includes_metadata": 'HERE / "ZENODO_METADATA.json"' in package,
         "standalone_package_includes_license_map": 'HERE / "LICENSE_OR_LICENSE_MAP.md"' in package,
+        "standalone_pdf_name_stable": 'FINAL_PDF = "Lepesteur_Causal_Persistence_V3.pdf"' in package and "Lepesteur-V3-review.pdf" not in package,
+        "standalone_package_includes_archive_audit": 'ROOT / "research/audit_v3_archive.py"' in package,
     })
     blockers = [
         "CODE_REUSE_LICENSE_UNRESOLVED",

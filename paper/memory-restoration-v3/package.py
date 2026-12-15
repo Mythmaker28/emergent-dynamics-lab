@@ -8,6 +8,16 @@ import zipfile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 PAPER = ROOT / "paper/causal-persistence-ownership-01"
+FINAL_PDF = "Lepesteur_Causal_Persistence_V3.pdf"
+
+
+def manuscript_pdf_path():
+    """Use a fresh build when present, otherwise the PDF shipped in an extraction."""
+    candidates = (HERE / "manuscript/main.pdf", ROOT / FINAL_PDF)
+    for candidate in candidates:
+        if candidate.is_file():
+            return candidate
+    raise FileNotFoundError(f"manuscript PDF not found in: {', '.join(map(str, candidates))}")
 
 
 def files():
@@ -32,6 +42,8 @@ def files():
     yield ROOT / "research/test_audit_v3_claims.py"
     yield ROOT / "research/audit_v3_release.py"
     yield ROOT / "research/test_audit_v3_release.py"
+    yield ROOT / "research/audit_v3_archive.py"
+    yield ROOT / "research/test_audit_v3_archive.py"
     yield ROOT / "research/portable_mr03.json"
     yield ROOT / "docs/experiments/MEMORY_RESTORATION_00_PROTOCOL.md"
     yield PAPER / "INPUT_MANIFEST.json"
@@ -64,7 +76,7 @@ def build(path):
     if not set(canonical).issubset(entries):
         raise ValueError("review package missing pinned inputs")
     entries["README.md"] = (HERE / "RELEASE.md").read_bytes()
-    entries["Lepesteur-V3-review.pdf"] = (HERE / "manuscript/main.pdf").read_bytes()
+    entries[FINAL_PDF] = manuscript_pdf_path().read_bytes()
     entries["SHA256SUMS"] = "".join(hashlib.sha256(raw).hexdigest()+"  "+name+"\n"
                                      for name, raw in sorted(entries.items())).encode()
     with zipfile.ZipFile(path, "x") as z:

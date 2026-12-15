@@ -40,9 +40,11 @@ Use CPython 3.12.16 on Linux x86-64, NumPy 2.3.5, SciPy 1.17.0, Matplotlib 3.10.
 
 ```bash
 sha256sum -c SHA256SUMS
-python -m pytest -q research/mr00 research/mr01 research/test_write_sources_mr01.py research/mr02 research/mr03 research/test_verify_mr03_patterns.py research/test_portable_mr03.py research/mr04 research/test_verify_mr04.py research/test_report_mr04.py research/mr05 research/test_verify_mr05.py research/test_report_mr05.py research/mr06 research/test_verify_mr06.py research/test_report_mr06.py research/test_audit_v2_v3.py research/test_audit_v3_claims.py research/test_audit_v3_release.py
+python -m pytest -q research/mr00 research/mr01 research/test_write_sources_mr01.py research/mr02 research/mr03 research/test_verify_mr03_patterns.py research/test_portable_mr03.py research/mr04 research/test_verify_mr04.py research/test_report_mr04.py research/mr05 research/test_verify_mr05.py research/test_report_mr05.py research/mr06 research/test_verify_mr06.py research/test_report_mr06.py research/test_audit_v2_v3.py research/test_audit_v3_claims.py research/test_audit_v3_release.py research/test_audit_v3_archive.py
 python -m research.audit_v3_claims
 python -m research.audit_v3_release
+# Run from outside the extracted ZIP against the downloaded archive:
+python -m research.audit_v3_archive /path/to/Lepesteur_Causal_Persistence_V3_Source_Data.zip
 python -I -S research/verify_mr03_patterns.py
 python -m research.portable_mr03 replay mr02
 python -m research.portable_mr03 replay mr03
@@ -78,3 +80,5 @@ The MR04 reader independently recomputes eight endpoints. Its report checks all 
 `CLAIM_AUDIT.json` is a second, narrower release gate for the new material. Its standalone standard-library reader imports none of `research.mr0*`, derives 29 printed values, signed-error patterns and pass counts from the committed CSV files, requires their rounded manuscript anchors, and validates every included PNG header, dimensions and SHA-256 digest. Adversarial tests remove a manuscript value and a signed-error statement and must make the audit fail.
 
 `RELEASE_AUDIT.json` is the fail-closed metadata and provenance gate. It permits only the deposited V2 DOI, V1 DOI and concept DOI, rejects an invented V3 DOI or premature authorization, checks the exact deposited V2 source and licence-map bytes, and requires the code-licence blocker to remain visible. `PASS_WITH_DECLARED_BLOCKERS` means integrity passed; it does **not** mean the candidate is ready to deposit.
+
+`research.audit_v3_archive` checks the final ZIP as an object: unique sorted members, safe relative paths, fixed timestamps, no caches or build debris, exhaustive hashes, exact V2 provenance, the stable manuscript filename and a 250 MB upper bound. Its tests also build the package twice and require byte-identical ZIPs, then prove that traversal paths and a corrupt manifest are rejected.

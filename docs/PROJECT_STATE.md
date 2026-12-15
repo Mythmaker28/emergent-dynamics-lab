@@ -1,5 +1,16 @@
 # Project State
 
+## 2026-12-15 · V3 archive is deterministic and self-auditing
+
+[Archive audit](../paper/memory-restoration-v3/ARCHIVE_AUDIT.json) · [Release](../paper/memory-restoration-v3/RELEASE.md) · [Journal](agent_journals/2026-12-15/0811_integrator_SCHED-20261215-0811-006.md).
+The source/data ZIP now uses stable internal upload names and is checked for
+safe paths, unique sorted members, fixed timestamps, exhaustive hashes, exact
+V2 provenance and the 250 MB cap. A fresh extraction exposed one real fallback
+bug in the package builder; it was fixed and covered by a regression test.
+Archive 10 has 252 members, 10,781,095 bytes and SHA-256 `0a4c98bc...`.
+All 251 payload hashes, four audit gates and 165 tests pass after extraction.
+No simulation, world, parameter, physics or scientific result changed.
+
 ## 2026-12-15 · V3 continuity and delivery package made standalone
 
 [Provenance](../paper/memory-restoration-v3/provenance/v2-deposited/README.md) · [Release audit](../paper/memory-restoration-v3/RELEASE_AUDIT.json) · [Candidate metadata](../paper/memory-restoration-v3/ZENODO_METADATA.json) · [Journal](agent_journals/2026-12-15/0707_integrator_SCHED-20261215-0707-005.md).

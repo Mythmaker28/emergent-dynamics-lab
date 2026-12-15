@@ -2,11 +2,34 @@
 
 **Relecture anglaise en cours, 28 pages.** La section 7 distingue les canaux et les dénominateurs. [MR04](../../results/memory-restoration-04/paired-01/README.md) montre comment un petit contraste intact peut masquer deux contributions opposées. La mise en ligne reste à la charge de l'auteur. Aucun DOI V3 n'a été attribué. Aucun changement de la version publiée.
 
-[Manuscrit](manuscript/main.tex) · [Nouvelle section 7](manuscript/paired.tex) · [Audit V2–V3](V2_TO_V3_AUDIT.json) · [Source V2 déposée pour audit](provenance/v2-deposited/README.md) · [Audit affirmations–sources](CLAIM_AUDIT.json) · [Audit de livraison](RELEASE_AUDIT.json) · [Métadonnées Zenodo candidates](ZENODO_METADATA.json) · [Carte de licences](LICENSE_OR_LICENSE_MAP.md) · [Résultats MR03](../../results/memory-restoration-03/paired-01/README.md) · [Changements et reproduction](RELEASE.md)
+[Manuscrit](manuscript/main.tex) · [Nouvelle section 7](manuscript/paired.tex) · [Audit V2–V3](V2_TO_V3_AUDIT.json) · [Source V2 déposée pour audit](provenance/v2-deposited/README.md) · [Audit affirmations–sources](CLAIM_AUDIT.json) · [Audit de livraison](RELEASE_AUDIT.json) · [Audit de l'archive](ARCHIVE_AUDIT.json) · [Métadonnées Zenodo candidates](ZENODO_METADATA.json) · [Carte de licences](LICENSE_OR_LICENSE_MAP.md) · [Résultats MR03](../../results/memory-restoration-03/paired-01/README.md) · [Changements et reproduction](RELEASE.md)
 
 La nouvelle section étudie le retour d'un contraste entre deux histoires après effacement global. L'avantage local reste indéterminé dans l'étude antérieure. Le test supplémentaire sur six fonds physiques, dont quatre nouveaux, ne modifie aucun verdict historique. La prédiction d'un contraste négatif à +16 échoue dans les six mondes. Le contrôle de densité reproduit le faible résidu dans les conditions étudiées.
 
-## Dernier point de reprise · provenance et livraison autonomes, 07:22 Paris
+## Dernier point de reprise · archive déterministe et extraction autonome, 08:18 Paris
+
+**6/10 passages planifiés consommés.** Les deux noms candidats au dépôt sont
+stables (`Lepesteur_Causal_Persistence_V3.pdf` et
+`Lepesteur_Causal_Persistence_V3_Source_Data.zip`). Le nouvel audit standard
+library vérifie l'ordre et l'unicité des entrées ZIP, les chemins relatifs, les
+dates fixes, la compression, l'absence de caches, l'exhaustivité des empreintes,
+le PDF, la source V2 exacte et le plafond de 250 Mo. Deux constructions dans le
+même environnement sont identiques octet par octet ; des témoins corrompus avec
+traversée de chemin ou fausse empreinte échouent comme prévu.
+
+La première extraction a utilement échoué sur 1/164 tests : le reconstructeur
+cherchait le PDF dans le dossier de compilation absent du ZIP. Le correctif
+utilise le PDF final à la racine en secours et possède son propre test. Après
+reconstruction et nouvelle extraction, **165/165 tests**, les **251 empreintes**
+et les quatre audits passent. Archive 10 : **252 fichiers**, **10 781 095
+octets**, SHA-256
+`0a4c98bcb4ccfd7e42a6916c714836872f2606c4d91e9c328e3f74c7be6f6887`.
+PDF inchangé : 28 pages, 1 513 300 octets, SHA-256 `b265e766...`. Aucun monde,
+paramètre, mécanisme ou résultat scientifique nouveau. Prochaine action exacte :
+intégrer le deuxième audit indépendant de Claude lorsqu'il est disponible et
+résoudre la licence de réutilisation du code avant toute candidate de dépôt.
+
+## Point précédent · provenance et livraison autonomes, 07:22 Paris
 
 **5/10 passages planifiés consommés.** Le TeX exact de la V2 déposée est
 maintenant inclus comme entrée d'audit isolée, avec sa carte de licence et un

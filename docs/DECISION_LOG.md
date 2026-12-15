@@ -2529,3 +2529,15 @@ of the source archive remains blocked until Tommy establishes component reuse
 terms or selects a package boundary with explicit terms. This is a release
 qualification issue, not a scientific negative result.
 
+## 2026-12-15 · deterministic archive is a release gate
+
+Use stable, DOI-independent filenames for the V3 manuscript and source/data
+archive. Require unique lexically ordered relative ZIP paths, fixed member
+timestamps, exhaustive SHA-256 coverage, exact deposited-V2 provenance, no
+cache/build debris and less than 250 MB uncompressed. The archive builder must
+work both in the development tree and after fresh extraction by falling back
+to the final root PDF. Preserve the initial extracted-suite failure that found
+the missing fallback; accept the corrected candidate only after 165 tests and
+all 251 payload hashes pass from a new extraction. This gate concerns release
+integrity and does not alter any scientific claim or authorize deposit.
+
