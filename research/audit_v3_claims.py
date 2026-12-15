@@ -108,6 +108,16 @@ def audit(root: Path = ROOT) -> dict:
     r06 = [r for r in mr06 if r["lag"] == "16" and r["mode"] == "on" and r["arm"] == "global"]
     middle = [r for r in r06 if r["pair"] == "middle"]
     early = [r for r in r06 if r["pair"] == "early"]
+    signed_middle = [
+        100 * (_f(r, "observed") - _f(r, "predicted")) / _f(r, "predicted")
+        for r in middle
+    ]
+    signed_early = [
+        100 * (_f(r, "observed") - _f(r, "predicted")) / _f(r, "predicted")
+        for r in early
+    ]
+    failed06 = [r for r in r06 if not _bool(r["accuracy_pass"])]
+    first_three06 = [r for r in r06 if int(r["seed"]) <= 73125103]
 
     claims = [
         _claim("mr01_fast_return_percent", [round(x, 2) for x in fast_return], "42.39\\% and 42.13\\%", manuscript),
@@ -134,6 +144,11 @@ def audit(root: Path = ROOT) -> dict:
         _claim("mr06_early_millionths", _rng([1e6 * _f(r, "observed") for r in early], 2), "42.03 to 56.70 millionths", manuscript),
         _claim("mr06_middle_error_percent", _rng([100 * _f(r, "relative_error") for r in middle], 4), "0.0053\\% to\n1.3005\\%", manuscript),
         _claim("mr06_early_error_percent", _rng([100 * _f(r, "relative_error") for r in early], 4), "0.6307\\% to 2.3860\\%", manuscript),
+        _claim("mr06_early_signed_positive", sum(x > 0 for x in signed_early), "all 12 earlier-comparison signed errors were positive", manuscript),
+        _claim("mr06_early_signed_error_percent", _rng(signed_early, 4), "$+0.6307\\%$ to $+2.3860\\%$", manuscript),
+        _claim("mr06_middle_signed_error_percent", _rng(signed_middle, 4), "$-0.3412\\%$ to $+1.3005\\%$", manuscript),
+        _claim("mr06_failures_in_last_three_worlds", sum(int(r["seed"]) >= 73125104 for r in failed06), "Nine of the ten accuracy failures occurred in worlds 104--106", manuscript),
+        _claim("mr06_first_three_world_passes", sum(_bool(r["accuracy_pass"]) for r in first_three06), "worlds 101--103 passed 11 of 12 comparisons", manuscript),
     ]
 
     graphic_refs = re.findall(r"\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}", manuscript)

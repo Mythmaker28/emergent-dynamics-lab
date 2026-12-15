@@ -24,6 +24,13 @@ Le signe est correct dans **24/24** cas. La précision passe dans **14/24** cas.
 | `middle` | 62,71–85,05 millionièmes | 0,0053–1,3005 % |
 | `early` | 42,03–56,70 millionièmes | 0,6307–2,3860 % |
 
+En erreur signée `(observé − prédit) / prédit`, les 12 comparaisons `early`
+sont positives, de +0,6307 à +2,3860 %. Les comparaisons `middle` vont de
+−0,3412 à +1,3005 %. Neuf des dix échecs au seuil de 1 % se trouvent dans les
+mondes 104–106 ; les mondes 101–103 passent 11 comparaisons sur 12. Cette
+concentration est descriptive et n'identifie pas sa cause sur six fonds
+réutilisés.
+
 Les deux erreurs les plus faibles et les plus fortes ne sont pas choisies après coup. Les six CSV conservent les 1 632 lignes. Les JSON compressés conservent motifs, densités, termes et empreintes de chaque état. Les 1 152 transitions hors sham et 576 shams ont été rejoués exactement. Aucun site perdu, aucun monde remplacé. Durée 30,19 secondes, 660 433 octets avant le journal de durée.
 
 ## Interprétation bornée
