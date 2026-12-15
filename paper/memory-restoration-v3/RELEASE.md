@@ -11,6 +11,11 @@ Causal Persistence Through Material Turnover Without Evidence of Local Ownership
 
 **Previous version** [Version 2](https://doi.org/10.5281/zenodo.21948773) · [Concept record](https://doi.org/10.5281/zenodo.21403457)
 
+Machine-readable candidate metadata are in `ZENODO_METADATA.json`. The record
+is not authorized for upload from this branch. `LICENSE_OR_LICENSE_MAP.md`
+identifies an unresolved reuse licence for bundled repository code; resolve it
+before deposit.
+
 **Description**
 
 An engineered memory can remain predictive and causally active through material turnover. In the historical prospective experiment, 21 of 50 simulated worlds met the validity criteria. The local representation did not establish the specified exclusive advantage over competing summaries. That question remains open.
@@ -27,7 +32,7 @@ Version 3 adds a separate exploratory experiment on rewriting after global memor
 - MR04 follows a suggestion by Claude after inspecting MR01. Against four previously seen MR03 backgrounds we froze the comparison of previously unseen intact paths at `7bce226779563e25920aeea4121a81f451ec62a9` after implementing `1e2de0d783a2192c04b1f2b368074a0d632693c4`. Observations are at `d9bbd7ac05e247b1420d5a3158a5cf3d776fc3dd`. The two channels per world are dependent.
 - MR05 compares early and late inputs on six reused backgrounds. Code `8efe61da`, freeze `85c06465`, observations `46d0f309`. Across 24 new histories the early effect survived a common 28-step ending. A geometric approximation missed its 1% criterion. The two-rate counterexample was constructed afterwards.
 - MR06 tests that two-rate construction without refitting on the same six backgrounds. Code `475b3510`, freeze `45cc6f3c`, observations `a300402b`. All 24 held-out contrasts had the predicted positive sign, but only 14 met the frozen 1% relative-error limit. All 12 earlier-comparison signed errors were positive (+0.6307% to +2.3860%), and 9 of 10 accuracy failures occurred in worlds 104--106; these are descriptive patterns, not causal explanations. Complete failures and controls are retained.
-- Historical text and figures are attributed to Tommy Lepesteur under CC BY 4.0 as in the earlier release. Code is distributed under the applicable repository terms. Confirm disclosures, licensing of new material, exact title and identifiers before deposit. Source continuity has been audited against the deposited V2 package. Use the existing concept's **New version** action. Do not assign the earlier DOI to the new files.
+- Historical text and figures are attributed to Tommy Lepesteur under CC BY 4.0 as in the earlier release. The exact deposited V2 TeX and its deposited licence map are included under `provenance/v2-deposited/` for continuity audit only. No root repository licence exists at this checkpoint, so the reuse terms for bundled later code remain unresolved rather than being described as “applicable repository terms.” Resolve that point before deposit. Use the **New version** action from Version 2 record `10.5281/zenodo.21948773`; do not assign the V1 DOI, concept DOI or any invented DOI to the new files.
 
 ## Reproduce the new experiment from the extracted package
 
@@ -37,6 +42,7 @@ Use CPython 3.12.16 on Linux x86-64, NumPy 2.3.5, SciPy 1.17.0, Matplotlib 3.10.
 sha256sum -c SHA256SUMS
 python -m pytest -q research/mr00 research/mr01 research/test_write_sources_mr01.py research/mr02 research/mr03 research/test_verify_mr03_patterns.py research/test_portable_mr03.py research/mr04 research/test_verify_mr04.py research/test_report_mr04.py research/mr05 research/test_verify_mr05.py research/test_report_mr05.py research/mr06 research/test_verify_mr06.py research/test_report_mr06.py research/test_audit_v2_v3.py research/test_audit_v3_claims.py
 python -m research.audit_v3_claims
+python -m research.audit_v3_release
 python -I -S research/verify_mr03_patterns.py
 python -m research.portable_mr03 replay mr02
 python -m research.portable_mr03 replay mr03
@@ -50,8 +56,7 @@ python -m research.mr05.order replay
 python -I -S research/verify_mr06.py
 python -m research.report_mr06
 python -m research.mr06.holdout replay
-# After extracting the official V2 tar from DOI 10.5281/zenodo.21948773:
-python -m research.audit_v2_v3 --v2 /path/to/PERSISTENCE_WITHOUT_EVIDENCE_OF_LOCAL_OWNERSHIP_V2.tex --v3 paper/memory-restoration-v3/manuscript/main.tex
+python -m research.audit_v2_v3 --v3 paper/memory-restoration-v3/manuscript/main.tex
 cd paper/memory-restoration-v3/manuscript
 python table.py
 pdflatex -no-shell-escape -halt-on-error main.tex
@@ -68,6 +73,8 @@ The independent decimal check uses the raw nine-site patterns for 408 CSV rows a
 
 The MR04 reader independently recomputes eight endpoints. Its report checks all 136 rows and rebuilds Figure 7. MR05 and MR06 have independent decimal readers and exact transition replays. The last commands regenerate Figure 6, Table 2 and the paper with a full local TeX Live installation. PDF binary equality across TeX installations is not expected. MR00–MR02 reports include commands to rebuild older archives separately.
 
-`V2_TO_V3_AUDIT.json` records the successful continuity check against the deposited V2 source. The audit restored the exact selection-independence qualification, the conditional nature of the operator-to-availability mapping, the sufficiency wording, the environmental-trail precedent and its reference. It does not assert that every V2 sentence is unchanged. The V3 abstract, new section, scope, limitations, conclusion, availability and disclosure text are intentionally edited. The official V2 package remains the authority for Version 2.
+`V2_TO_V3_AUDIT.json` records the successful continuity check against the exact deposited V2 source, now included byte-for-byte in `provenance/v2-deposited/` with its source record and deposited licence map. The audit restored the exact selection-independence qualification, the conditional nature of the operator-to-availability mapping, the sufficiency wording, the environmental-trail precedent and its reference. It does not assert that every V2 sentence is unchanged. The V3 abstract, new section, scope, limitations, conclusion, availability and disclosure text are intentionally edited. The official V2 record remains the authority for Version 2; the included copy is only an audit input.
 
 `CLAIM_AUDIT.json` is a second, narrower release gate for the new material. Its standalone standard-library reader imports none of `research.mr0*`, derives 29 printed values, signed-error patterns and pass counts from the committed CSV files, requires their rounded manuscript anchors, and validates every included PNG header, dimensions and SHA-256 digest. Adversarial tests remove a manuscript value and a signed-error statement and must make the audit fail.
+
+`RELEASE_AUDIT.json` is the fail-closed metadata and provenance gate. It permits only the deposited V2 DOI, V1 DOI and concept DOI, rejects an invented V3 DOI or premature authorization, checks the exact deposited V2 source and licence-map bytes, and requires the code-licence blocker to remain visible. `PASS_WITH_DECLARED_BLOCKERS` means integrity passed; it does **not** mean the candidate is ready to deposit.

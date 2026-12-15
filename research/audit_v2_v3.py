@@ -8,6 +8,8 @@ import re
 from pathlib import Path
 
 
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_V2 = ROOT / "paper/memory-restoration-v3/provenance/v2-deposited/PERSISTENCE_WITHOUT_EVIDENCE_OF_LOCAL_OWNERSHIP_V2.tex"
 V2_TAR_MD5 = "8a547eb521cfa470590eaf484523bf75"
 V2_TEX_SHA256 = "1ef9e8be51eac3908ad2025bafa7cda466441c443c3d5ddb2c52f487cc5ff148"
 
@@ -112,7 +114,7 @@ def audit(v2_path: Path, v3_path: Path) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--v2", type=Path, required=True)
+    parser.add_argument("--v2", type=Path, default=DEFAULT_V2)
     parser.add_argument("--v3", type=Path, required=True)
     args = parser.parse_args()
     result = audit(args.v2, args.v3)

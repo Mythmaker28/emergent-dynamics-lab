@@ -1,10 +1,15 @@
 from research.audit_v2_v3 import (
+    DEFAULT_V2,
     FORBIDDEN_REGRESSIONS,
     REQUIRED_HISTORICAL_ANCHORS,
     REQUIRED_NUMBERS,
+    V2_TEX_SHA256,
+    audit,
     canonical,
     check_anchors,
 )
+
+from pathlib import Path
 
 
 def complete_text():
@@ -38,3 +43,19 @@ def test_weakened_selection_language_is_detected():
     text = complete_text() + " " + FORBIDDEN_REGRESSIONS["selection_risk_minimized"]
     result = check_anchors(complete_text(), text)
     assert result["forbidden"]["selection_risk_minimized"]
+
+
+def test_exact_deposited_v2_source_and_current_v3_pass():
+    v3 = DEFAULT_V2.parents[2] / "manuscript/main.tex"
+    result = audit(DEFAULT_V2, v3)
+    assert result["status"] == "PASS"
+    assert result["v2_source_sha256"] == V2_TEX_SHA256
+
+
+def test_changed_deposited_source_fails_hash_gate(tmp_path: Path):
+    changed = tmp_path / DEFAULT_V2.name
+    changed.write_bytes(DEFAULT_V2.read_bytes() + b"\n")
+    v3 = DEFAULT_V2.parents[2] / "manuscript/main.tex"
+    result = audit(changed, v3)
+    assert result["status"] == "FAIL"
+    assert result["v2_source_sha256"] != V2_TEX_SHA256

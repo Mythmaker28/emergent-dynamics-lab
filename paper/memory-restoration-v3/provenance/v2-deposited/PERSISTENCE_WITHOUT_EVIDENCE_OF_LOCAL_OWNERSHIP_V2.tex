@@ -1,0 +1,1063 @@
+% Causal Persistence Through Material Turnover Without Evidence of Local Ownership
+% Version 2.0 -- public preprint manuscript
+% Author: Tommy Lepesteur
+% Licence: CC BY 4.0
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage[hidelinks,breaklinks]{hyperref}
+\usepackage{cite}
+
+\captionsetup{font=small,labelfont=bf,justification=justified,singlelinecheck=false}
+\setlist{nosep,leftmargin=1.35em}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\setlength{\emergencystretch}{3em}
+\setlength{\tabcolsep}{4.5pt}
+\newcommand{\ci}[2]{[#1,\,#2]}
+
+\title{\bfseries Causal Persistence Through Material Turnover\\ Without Evidence of Local Ownership\\[0.35em]
+\large A Prospective Test of Engineered Memory in Simulated Droplets\\[0.45em]
+\normalsize\normalfont\itshape ``Without evidence of local ownership'' means that the preregistered criterion for\\
+exclusive target-local attribution was not met. It does not mean that local structure is absent:\\
+the target-local representation is predictive and its erasure is causal.}
+\author{Tommy Lepesteur\\[0.2em]
+\normalsize Independent Researcher, Rennes, France\\
+\normalsize ORCID \href{https://orcid.org/0009-0009-0577-9563}{0009-0009-0577-9563}}
+\date{Version 2.0 \quad\textbullet\quad \today\\[0.3em]
+\normalsize Preprint. Version 1.0: \href{https://doi.org/10.5281/zenodo.21403458}{doi:10.5281/zenodo.21403458}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+An engineered, experience-dependent state can be written into a simulated
+reaction--transport droplet, can survive the replacement of most of the matter
+that carries it, and can still change what the droplet does. Whether that is
+enough to call the state an \emph{individual memory} belonging to the droplet is
+a separate question, and it is the question this paper answers negatively --- in
+a precise, limited sense. We report a preregistered, single-execution
+prospective experiment on a frozen substrate (50 worlds, seeds 54001--54050;
+21 met the declared validity criteria; minimum required 18; the reserve family
+was never activated). After deep material turnover, the target's own graded
+history remained predictable from the target-local memory representation
+(held-out skill $0.3954$, 95\% interval $\ci{0.1753}{0.6156}$, within-world
+permutation $p = 0.0010$), and erasing that representation causally reduced the
+engineered feeding read-out ($0.1648$, $\ci{0.1443}{0.1854}$), with matched sham,
+neighbour, fixed-mask and channel-ablation controls. The preregistered criterion
+for \emph{exclusive target-local} attribution was not met: the target-local scope
+did not achieve a strictly positive lower bound over the target-masked
+environmental summary ($0.2072$, $\ci{-0.0221}{0.4364}$) or over the
+body/environment baseline ($0.1446$, $\ci{-0.0226}{0.3118}$), although it did
+over the nearest-neighbour and target-removed global scopes. The frozen decision
+tree therefore selected Outcome~B. We state the resulting boundary carefully.
+Persistence and causal efficacy \emph{co-occurred with} a failure to meet the
+preregistered exclusive-attribution criterion; they did not, by themselves,
+establish individual memory. This is an evidential insufficiency, not a
+demonstration that ownership is absent. Version 2.0 adds a cross-toolchain
+raw-only recomputation of the entire numerical corpus (9,972 compared leaves,
+maximum absolute difference $8.1\times10^{-15}$, all gates and the outcome code
+unchanged), reports the absolute predictive level of every access scope rather
+than gate booleans alone, documents the complete 50$\,\to\,$21 inclusion flow
+with its persisted exclusion reasons, and closes generation~1 with two post-V1
+results: a frozen downstream reader that did not establish access to a candidate
+temporal-order coordinate, and a static rank analysis showing that, under a
+stated analyst-assigned mapping of the registered operators onto local and
+environmental availability, the current operator set lacks the off-diagonal
+support required to distinguish four specified causal-ownership models, and that
+increasing sample size cannot repair that missing support.
+\end{abstract}
+
+\vspace{0.4em}
+\noindent\textbf{Keywords:} causal persistence; material turnover; ownership;
+organizational memory; artificial life; reaction--transport; preregistration;
+identifiability.
+
+\section{Introduction}
+
+A droplet that keeps behaving differently because of what happened to it
+yesterday is doing something interesting even if it is not alive. But
+``remembering'' is a word that hides at least four distinct claims, and
+experimental work on synthetic and minimal systems routinely slides between
+them\cite{bedau2000,godfreysmith2009,pradeu2016}. It is worth separating them
+before any measurement is reported:
+
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{Information.} Some quantity in the system now carries
+    information about the system's past experience.
+  \item \textbf{Causal expression.} That quantity makes a difference to what the
+    system does next; intervening on it changes behaviour.
+  \item \textbf{Attribution.} The information is held \emph{by the entity}, in
+    the sense that it is not equally available from the entity's surroundings,
+    its neighbours, or generic correlates of its body.
+  \item \textbf{Reconstruction and lineage.} The system actively rebuilds the
+    state when it is damaged, and transmits it to descendants\cite{godfreysmith2009}.
+\end{enumerate}
+
+Levels 1 and 2 are comparatively easy to demonstrate in an engineered system,
+because one can build a field that integrates experience and then couple it to a
+behavioural variable\cite{gardner2000,xiong2003}. Level 3 is the hard one, and it is the one that carries
+most of the intuitive content of the word ``memory''. Level 4 is a different
+research programme entirely.
+
+This paper reports what happens when levels 1 and 2 are established in a frozen
+simulated architecture and level 3 is then tested against a criterion fixed in
+advance. The short answer is that levels 1 and 2 hold after deep material
+replacement and level 3 does not follow from them. The longer answer, which is
+the point of the paper, is that this is a statement about what the evidence
+supports, not a statement about what the system is. We were unable to show that
+the information is exclusively target-local; we did not show that it is not.
+
+Two features of the design make the negative half of that result informative
+rather than vacuous. First, the lower rungs passed. Had the engineered state
+been destroyed by turnover, or been causally inert, attribution would have been
+untestable and the failure uninformative. Instead the state survived, remained
+predictive, and remained causally connected to feeding, so the attribution test
+was applied to a live signal. Second, the alternatives were declared in advance,
+were finite and explicit, and were evaluated with a rule fixed before execution.
+A failure against a preregistered, named comparator is a different object from a
+failure to find an effect.
+
+\subsection*{Related work}
+
+The problem of a memory that outlives the molecules carrying it is old: Crick
+posed it directly for synaptic memory\cite{crick1984}, and the standard answers
+in engineered systems are multistable switches, designed oscillators and
+attractor networks\cite{gardner2000,elowitz2000,xiong2003,hopfield1982} rather
+than the graded leaky integrator used here. What is newer, and what this paper is really about, is the
+attribution step. Krakauer and colleagues make attribution the definition:
+individuality is the information a system propagates from its own past into its
+own future that is \emph{not} attributable to its
+environment\cite{krakauer2020}. Our $L$ versus $E$, $G_{-}$ and $B$ comparison
+is an empirical, decoder-based instantiation of exactly that partition, and our
+negative result is, in that vocabulary, a failure to exclude the
+environment-determined case. We use held-out predictive skill rather than an
+information-theoretic estimator because the question ``is this information
+unique to $L$ or redundant with $E$?'' is formally a unique-versus-redundant
+information question\cite{bertschinger2014} whose estimators are not usable at
+$n = 21$ worlds with continuous, high-dimensional scopes; that is a design
+compromise, and it is one reason the attribution test is weaker than we would
+like. Organisational accounts of autonomy locate individuality in closure of
+constraints rather than in matter\cite{varela1974,maturana1980,moreno2015}, and
+physiological and evolutionary accounts of individuality differ about what has
+to be shown\cite{godfreysmith2009,pradeu2016}; the operational burden we impose
+here is what those positions look like when they are made testable in a system
+one can intervene on.
+
+Active droplets, coacervates and biomolecular condensates supply the physical
+motivation for a compartment that grows, exchanges material and remains
+distinct\cite{zwicker2017,nakashima2021,matsuo2021,donau2020,hanczyc2003,hyman2014,banani2017,brangwynne2009}.
+Persistence of a trace through molecular exchange has already been demonstrated
+in that setting: optogenetically induced protein condensates retain a spatial
+record of a transient stimulus for hours despite continuous monomer exchange with
+the dilute phase\cite{dine2018}, and recent theory treats explicitly
+history-dependent reaction feedback in chemically active droplets as a control
+parameter of their dynamics\cite{kovach2026}. One of those systems makes the
+attribution problem concrete rather than abstract: self-solidifying active
+droplets show memory-induced chirality in which the history is carried by
+persistent chemical trails the droplet leaves \emph{in its
+environment}\cite{feng2023}. History-dependent behaviour there is real and is
+not localised to the droplet, which is exactly why demonstrating such behaviour
+does not by itself license attributing the memory to the individual. The contribution here is therefore
+\emph{not} a first demonstration of memory-like persistence in a droplet, and we
+do not claim one. It is a prospective attribution test, which those studies do
+not attempt: whether an engineered state that remains predictive and causally
+active after quantified material turnover can be distinguished from correlated
+information carried by the body, the environment or a neighbour. The question is
+a measurement question --- what evidence would distinguish a causal state
+\emph{in} a compartment from a state \emph{owned by} that compartment? --- and
+answering it required a substrate whose write, read and erase operations we
+control exactly, which is why the state is engineered rather than modelled from
+any of these preparations.
+
+\subsection*{What Version 2.0 changes}
+
+Version 2.0 revises Version 1.0 in three ways. It corrects several formulations
+in which the original text can be read as asserting more than the data support
+--- in particular phrasings such as ``causal persistence and ownership are
+empirically dissociable'' and ``a passive local causal remnant and not individual
+memory''. It strengthens the reproducibility evidence by re-deriving the whole
+numerical corpus on a different operating system, interpreter and numerical
+stack. And it closes what we call generation~1 --- the programme that engineered a
+state, showed it survives turnover, and tested whether it is owned --- by
+adjudicating the work done since Version 1.0, admitting two results and
+excluding the rest. No new simulation was run, no seed was
+executed, no parameter was retuned, and no result was re-tuned or reinterpreted
+to fit the narrative.
+
+\section{Operational framework}
+\label{sec:framework}
+
+Because the whole argument depends on not confusing the four levels above, we
+fix operational definitions before describing the model. Each is a property of
+the frozen architecture, the frozen measurement scopes, and the frozen
+estimator; none is a claim about biology. The distinctions we are trying to keep
+apart are the ones that organisational and individuality accounts have long
+treated as separable\cite{varela1974,maturana1980,pradeu2016}.
+
+\paragraph{State.} A two-component intensive field $m = (m_1, m_2)$ carried by
+the droplet's material, written by a local experience signal and inherited by
+newly incorporated material.
+
+\paragraph{Information about past experience (level 1).} Held-out predictive
+skill for the target's own assigned history, computed from a frozen feature
+scope with the original world as the inferential unit, exceeding a within-world
+label-permutation null. This is decodability, nothing more.
+
+\paragraph{Causal expression.} A change in behaviour produced by a localised
+intervention on $m$ inside the target's body, measured against a matched sham
+intervention on an empty region, an intervention on a neighbour, and an ablation
+of the read-out coupling itself.
+
+\paragraph{Material turnover.} The fraction $M_i$ of a target's current material
+that was already present at the start of a neutral turnover phase. \emph{Deep}
+turnover requires $M_i \le 0.25$ simultaneously for all three tracked targets,
+with the targets alive, distinct and non-fusing throughout. Turnover is not one
+of the four levels; it is the precondition under which levels 1--3 are
+evaluated.
+
+\paragraph{Attribution.} Comparative held-out predictive skill for the target's
+own assigned history, computed from a small set of frozen, label-free feature
+scopes: the target's own memory ($L$), its nearest neighbour's memory ($N$), the
+environment with the target's memory masked out ($E$), a global summary with the
+target's memory removed ($G_{-}$), and a body/environment baseline carrying no
+memory label ($B$). Two further scopes, $P$ (the target's memory concatenated
+with its deterministically ordered neighbours' memories) and $G_f$ (the exact
+concatenation $L \parallel G_{-}$), were declared \emph{diagnostic} in advance
+and are never used as exclusion controls; $G_f$ contains $L$ byte-for-byte and
+therefore could not be a comparator that $L$ must beat. Attribution to the
+target is judged \emph{exclusive} only if $L$ beats every one of $N$, $E$,
+$G_{-}$ and $B$ with a strictly positive lower bound on the paired, world-level
+95\% interval, and $L$'s own interval excludes zero.
+
+\paragraph{Individual memory (operational).} The conjunction of three
+preregistered gates: own-history decodability above a within-world permutation
+null, causal expression, \emph{and} exclusive target-local attribution. This is
+a deliberately demanding operational stand-in, framed as a contrast between
+declared interventions rather than as a property read off a
+description\cite{rubin1974,pearl1995}; failing it does not settle the
+metaphysical question, and we do not treat it as if it did.
+
+\medskip
+\noindent Two exclusions are worth stating explicitly. Active reconstruction ---
+the system rebuilding a damaged state --- was never an observable in this design;
+new material inherits $m$ passively by construction. Reproduction, heredity and
+lineage were not tested here at all; they are the subject of a separate
+programme and no result from that programme appears in this paper.
+
+\section{Model and experimental architecture}
+\label{sec:model}
+
+\subsection{Substrate}
+
+The substrate is a reaction--transport system in the tradition of chemically
+patterning media\cite{turing1952,gierer1972}, and its droplets are intended as a
+computational analogue of active droplets, coacervates and condensates rather
+than a model of any particular preparation\cite{zwicker2017,nakashima2021,matsuo2021,donau2020,hanczyc2003,hyman2014,banani2017,brangwynne2009}.
+It is a $64 \times 64$ periodic lattice integrated with an explicit
+step of $\Delta t = 0.1$. The state comprises a scaffold density $\rho$, two
+extensive internal species $U, V$ (with concentrations $u = U/\rho$,
+$v = V/\rho$ and polarity $\sigma = (u-v)/(u+v+\varepsilon)$), a diffusible
+attractant $c$, a nutrient field $N$, passive material-tracer cohorts $C$ with
+$\sum_k C_k = \rho$ exactly, and the memory field $M_f$ with intensive
+components $m_k = M_{f,k}/\rho$.
+
+Cohesion is produced entirely by the scaffold: a chemotactic face flux with
+volume exclusion, using donor-upwind transport so that $U$, $V$, $C$ and $M_f$
+are advected by the same flux that moves $\rho$. The internal toggle never
+enters the cohesive terms. The complete update order is: transport; uptake and
+growth; homogeneous death; internal toggle; memory write; attractant and
+nutrient relaxation. Figure~\ref{fig:model}a gives the update order with the
+equations; the supplement states every parameter and initialisation.
+
+\subsection{Writing and reading experience}
+
+Experience enters through a single scalar drive,
+\begin{equation}
+  \Psi = \tanh\!\big[\, k_{\exp}(N - c) + k_{up}(\mathrm{uptake} - \overline{\mathrm{uptake}}) \,\big],
+\end{equation}
+where $\overline{\mathrm{uptake}}$ is the mean over living cells. Both memory
+components integrate that same drive and differ only in their forgetting rate:
+\begin{equation}
+  \frac{\mathrm{d} m_k}{\mathrm{d}t}
+  = \eta_w \Psi - \eta_{d,k} m_k + \eta_t\big(\langle m_k \rangle - m_k\big) + D_m \nabla^2 m_k,
+  \qquad k \in \{1,2\},
+\end{equation}
+with $\eta_{d,1} = 0.35$ (fast) and $\eta_{d,2} = 0.006$ (slow), followed by
+clipping to $[-1,1]$ inside the body. Two linear combinations are formed,
+$m_+ = m_1 + m_2$ and $m_- = m_1 - m_2$, and each enters the physics through a
+\emph{saturating} coupling: uptake is multiplied by
+$(1 + \lambda_+ \tanh m_+)$ with $\lambda_+ = 0.25$, and attractant production
+by $(1 + \lambda_- \tanh m_-)$ with $\lambda_- = 0.15$. The couplings are
+therefore linear in neither $m_1$ nor $m_2$; the same convention is used
+throughout the supplement.
+
+We want to be explicit about a possible misreading, because it matters for how
+much dimensionality this architecture can be claimed to have. There are two
+\emph{fields} and two \emph{read-out channels}, but there is only one written
+signal. $m_1$ and $m_2$ are two low-pass filters of the same $\Psi$ with
+different time constants. Their sum behaves as a dose-like coordinate and their
+difference as an order-like coordinate --- approximations, not identities --- but
+the two channels are not independently addressable memory dimensions, and no result in this paper should
+be read as establishing two independent dimensions of memory
+(Figure~\ref{fig:model}b). It is also worth being clear about the kind of memory
+this is. It is a graded leaky integrator, not a multistable attractor of the sort
+that stores discrete items and restores them after
+perturbation\cite{hopfield1982}; the internal toggle in the substrate is
+bistable, but it is not the channel that carries the written history.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_model_and_memory_channels.png}
+\caption{\textbf{Frozen substrate and memory channels.}
+\textbf{(a)} The six sub-steps of one update, in the order in which they are
+applied. Bold factors mark the two points where memory enters the physics.
+New material inherits the local intensive $u$, $v$ and $m$ at the growth step;
+death is homogeneous, so intensive concentrations are invariant under turnover.
+\textbf{(b)} Both memory components integrate the same scalar experience drive
+$\Psi$ and differ only in their forgetting rate. The dose and order channels are
+two saturating read-outs of linear combinations of that single drive; they are
+not two independently written memory dimensions. Schematic: no data are plotted. Source: frozen model
+code at commit \code{9cb996bb}.}
+\label{fig:model}
+\end{figure}
+
+\subsection{Interventions available in this architecture}
+
+Four operator classes exist in the frozen code and are used below: local memory
+erasure inside a declared region; a matched sham that applies the same operation
+to an empty region; ablation of the read-out coupling ($\lambda_+ = 0$, or
+$\lambda_+ = \lambda_- = 0$); and a standardised uniform nutrient probe with a
+fixed horizon. Which counterfactuals this operator set can and cannot realise
+becomes a result in its own right in Section~\ref{sec:identifiability}.
+
+\subsection{Committed spatial states}
+
+\emph{No spatial state was saved for any world of the primary experiment.} The
+03G raw schema stores scalar and feature-vector reductions plus three target
+centroids, by design. Consequently no morphological panel of a 03G or CONFIRM-02
+world exists or can be produced without executing the engine again, which was not
+authorised. We state this as a documentary limitation rather than generating an
+illustrative trajectory that would look like data.
+
+The repository does contain two spatial-state files from other families: the base
+scaffold configuration on the full lattice, and the C1c memory channels for two
+contrasting recorded histories of a development world. They are rendered in
+supplementary Figure~S1 without re-running the engine. They are illustrative of
+the substrate, they come from a development family of a different experiment
+whose own committed verdict was negative, and they are not evidence for any claim
+in this paper. They are placed in the supplement for that reason.
+
+\subsection{Prospective design}
+
+The primary experiment wrote three simultaneous, spatially local nutrient
+histories with independently drawn amplitudes into three geometrically separated
+targets in each world, allowed the world to settle to a common neutral state,
+measured the causal battery at rest, then ran a neutral turnover phase with no
+drive and no probe while tracking each target bijectively and accounting for its
+material. \emph{The memory-writing dynamics remained active throughout that
+phase.} ``Neutral'' denotes the absence of an externally assigned history drive
+and of an assay probe; it does not mean the memory field was frozen. What
+persists is therefore a state that has passed through the full inheritance,
+decay, diffusion and endogenous-writing dynamics, not a quantity held fixed while
+matter was exchanged around it. Bodies are identified by connected-component
+labelling\cite{rosenfeld1966} and followed by a bijective overlap tracker with
+explicit merge, split, loss and ambiguity classes, in the spirit of
+link-based particle tracking\cite{jaqaman2008}. At the first step at which all three targets were simultaneously
+alive, distinct, non-fusing and below the declared retention threshold, the
+frozen feature scopes were extracted and the causal battery was repeated.
+
+The family, the minimum number of valid worlds, the feasibility-only reserve,
+the scopes and their dimensions, the estimator, the uncertainty rule, the
+permutation procedure and the decision tree were fixed and hash-bound before a
+single seed was executed\cite{nosek2018}. The estimator is ridge
+regression\cite{hoerl1970} evaluated by leave-one-original-world-out
+prediction, which is the grouping required when rows within a world are not
+independent\cite{roberts2017,kaufman2012}; uncertainty is taken over fixed
+world-level fold scores, by Student-$t$ intervals and by a bootstrap of those
+fixed scores without refitting\cite{efron1979}; and the own-history gate is a
+within-world label permutation test\cite{ernst2004}. The reserve activation rule could read only
+feasibility fields --- seed, eligibility, whether deep turnover was reached,
+whether each assay was valid --- and never a label, a feature, an effect, a
+gate or an outcome.
+
+\section{Results}
+\label{sec:results}
+
+We report four evidence families. They are not interchangeable replications and
+their effect sizes are never pooled. The empirical values below were either recomputed from the committed raw records
+or traced to committed certificates, as specified in Section~\ref{sec:repro}.
+
+\subsection{Corrected historical context (V4.1)}
+
+An earlier analysis line established that a low-dimensional cumulative-history
+coordinate remained readable after turnover. After correcting for
+original-world grouping, that evidence rests on three original worlds and twelve
+histories (36 recorded rows; 36 survivals; zero recorded identity switches). At
+the deep checkpoint the mean retained original-material fraction was
+$M = 0.1902$, with 34 of 36 rows at $M \le 0.25$. The world-grouped held-out
+$R^2$ for the cumulative-dose coordinate was $0.6947$ (per world: $0.7454$,
+$0.4141$, $0.9246$); for the temporal-order coordinate it was $-1.1183$.
+
+The point estimate for the dose coordinate remains positive. The former
+certification of that estimate above $0.50$ has been withdrawn and is not
+reinstated: three original worlds cannot carry a strong claim, the per-world
+spread is wide, and the full event continuity of that historical family is not
+reconstructable from the summaries that were saved. The order coordinate is not
+established at depth, and a negative predictive score does not establish that no
+decoder could recover order. Figure~\ref{fig:design}c shows the depth series.
+
+\subsection{Local intervention without fusion at rest (CONFIRM-02)}
+
+A separate prospective family (32 seeds; 23 eligible worlds; 23 valid) tested
+whether a local intervention on a target's memory changes that target's feeding
+in droplets that remain physically distinct. All seven declared gates passed.
+Erasing the target's own memory changed integrated feeding by $0.2236$
+($\ci{0.1872}{0.2601}$ over world means; certified world bootstrap
+$\ci{0.1926}{0.2583}$, median $0.2233$). The fixed-mask read-out, which does not
+depend on the tracker, gave $\ci{0.1799}{0.2344}$ (median $0.2066$), converging
+with the tracked read-out. The controls were flat: neighbour erasure
+$-6.5\times10^{-6}$ ($\ci{-1.7\times10^{-5}}{4.0\times10^{-6}}$), sham
+$-6.8\times10^{-9}$, read-out ablation exactly $0$
+(Figure~\ref{fig:causal}a). The sham applies the erasure operation to empty
+space and is therefore null by construction; it verifies the operation rather
+than testing specificity. The neighbour and fixed-mask contrasts are the
+informative controls.
+
+This family exists because an earlier causal confirmation was invalidated: it
+allowed physical percolation between droplets and a non-bijective tracker
+collision, which inflated an apparent individual effect. That incident is part
+of the record. CONFIRM-02 froze a geometry-selected probe, a bijective tracker,
+whole-world censoring and explicit merge/split/loss/ambiguity event classes, and
+the effect survived. This shows that a target-specific effect is present in a
+design that excludes fusion by construction; it does not reconstruct what
+produced the earlier inflated estimate. It does not retest turnover, and it is
+not an ownership test.
+
+\subsection{The prospective turnover experiment (03G)}
+
+\subsubsection{Execution and inclusion}
+
+Seeds 54001--54050 were executed exactly once under a single-use authorisation
+bound to the seal, manifest, runner, analyser, environment lock and family
+hash. Twenty-one worlds met the declared validity criteria, above the declared
+minimum of 18, so the feasibility-only reserve family (54051--54096) was never
+activated.
+
+The complete inclusion flow is persisted per world and is shown in
+Figure~\ref{fig:design}a. Of 50 executed worlds, 17 were excluded before any
+history was written, because fewer than three geometrically eligible targets
+existed in the settled world (verbatim reason
+\code{fewer\_\allowbreak{}than\_\allowbreak{}three\_\allowbreak{}geometrically\_\allowbreak{}eligible\_\allowbreak{}targets}). Of the remaining
+33, twelve were censored during the neutral turnover phase by a tracking event
+(11 \code{SPLIT}, 1 \code{LOST}); the turnover phase carries no drive and no
+probe, and censoring reads only geometry and tracking, never a label, effect or
+outcome. All 21 worlds that reached the deep snapshot also passed the deep
+assay-validity check, so no world was lost at that final step. Among the valid
+worlds the mean per-world retained original-material fraction at the deep
+snapshot was $0.2146$, against a per-target threshold of $0.25$, and the deep
+snapshot was reached between steps 709 and 927.
+
+We flag one property of this design honestly. The 17 pre-history exclusions are
+outcome-independent. The 12 turnover-phase censorings are not: they occur after
+history assignment. The censoring rule is operationally blind to labels,
+features, effects, gates and outcomes, and the turnover phase applies no
+differential treatment across targets. But the memory-writing dynamics remain
+active through that phase, so an assigned history may influence subsequent state
+and hence geometry, and a rule that is blind to labels can still select
+informatively through that path. \emph{Selection independence is therefore not
+established.} The estimand is conditional on the 21 worlds in which three targets
+survived neutral turnover intact, and we report it as such rather than as a
+population quantity. No worst-case selection bound was preregistered or
+computed.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_design_turnover_inclusion.png}
+\caption{\textbf{Design, material accounting and historical depth series.}
+\textbf{(a)} The complete inclusion flow of the primary experiment, with the
+exact exclusion reason persisted for every excluded world.
+\textbf{(b)} Retained original-material fraction $M$, averaged over the three
+tracked targets, for every world that produced a turnover trajectory. Blue
+trajectories reached the declared deep snapshot; grey trajectories were censored
+by a tracking event before reaching it. Sample unit: original world; $n=33$
+trajectories.
+\textbf{(c)} Corrected historical V4.1 context: world-grouped held-out $R^2$ at
+four turnover depths, plotted against the mean retained original material. Three
+original worlds, twelve histories. The dose coordinate stays positive across
+depths; the order coordinate does not.}
+\label{fig:design}
+\end{figure}
+
+\subsubsection{Level 1 --- the engineered state remains predictive after deep turnover}
+
+Using the target-local memory scope, held-out predictive skill for the target's
+own assigned cumulative dose was $0.3954$ ($\ci{0.1753}{0.6156}$; bootstrap of
+the fixed original-world fold scores $\ci{0.2041}{0.6010}$, median $0.3906$).
+Against 1{,}000 within-world label permutations with unchanged folds the
+permutation $p$ was $0.0010$ --- the smallest value attainable with 1{,}000
+permutations, meaning no permutation reached the observed skill --- and the null
+95th percentile was $0.1483$. The
+first preregistered gate was met.
+
+\subsubsection{Level 2 --- the engineered state remains causally active after deep turnover}
+
+At the deep snapshot, erasing the target's own memory reduced integrated
+feeding by $0.1648$ ($\ci{0.1443}{0.1854}$), essentially unchanged against the
+matched sham ($0.1648$, $\ci{0.1443}{0.1854}$) and against neighbour erasure
+($0.1648$, $\ci{0.1443}{0.1854}$). The fixed-mask read-out gave $0.1422$
+($\ci{0.1246}{0.1597}$), directionally consistent with the tracked read-out.
+Ablating the dose read-out coupling while leaving the order coupling in place
+reduced the effect to $0.0181$ ($\ci{0.0132}{0.0231}$), that is to 11.0\% of the
+intact effect, well below the declared collapse threshold of 50\%
+(Figure~\ref{fig:causal}b). The second preregistered gate was met.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig4_causal_effects.png}
+\caption{\textbf{Causal effect of the engineered state, at rest and after deep
+turnover.} Bars are means over original worlds; error bars are the 95\%
+intervals of the frozen estimator. Sample unit: original world.
+\textbf{(a)} CONFIRM-02 at rest, 23 valid non-fusing worlds. The controls are
+flat at the $10^{-6}$ level or below, and the read-out ablation is exactly zero.
+\textbf{(b)} 03G after deep turnover, 21 valid worlds. The effect persists,
+survives the sham and neighbour contrasts, is reproduced by a tracker-independent
+fixed-mask read-out, and collapses when the dose read-out coupling is ablated.
+The two panels come from different protocols and different families; their
+effect sizes are shown side by side for orientation and are never pooled.}
+\label{fig:causal}
+\end{figure}
+
+\subsubsection{Level 3 --- exclusive target-local attribution was not established}
+
+Figure~\ref{fig:scopes}a reports what each access scope could predict on its
+own, which Version 1.0 did not show. The target-local scope had the largest mean held-out skill among the frozen
+scopes ($0.3954$, $\ci{0.1753}{0.6156}$). The nearest-neighbour scope
+($-0.1350$, $\ci{-0.2911}{0.0212}$) and the target-removed global summary
+($-0.0940$, $\ci{-0.5371}{0.3490}$) did not establish positive predictive skill
+under this estimator. But the
+body/environment baseline ($0.2508$, $\ci{0.0106}{0.4910}$) and the
+target-masked environmental summary ($0.1883$, $\ci{-0.1338}{0.5104}$) were not
+negligible.
+
+The preregistered criterion is a paired, world-level comparison with a strictly
+positive lower bound. It was met against the nearest neighbour ($0.5304$,
+$\ci{0.2363}{0.8245}$) and against the target-removed global summary ($0.4895$,
+$\ci{0.0797}{0.8993}$). It was not met against the target-masked environment
+($0.2072$, $\ci{-0.0221}{0.4364}$) or against the body/environment baseline
+($0.1446$, $\ci{-0.0226}{0.3118}$) --- in both cases the mean advantage is
+positive and the lower bound falls just below zero (Figure~\ref{fig:scopes}b).
+Because the criterion is a conjunction over all four comparators, the
+exclusive-attribution gate was not met.
+
+Two readings must be resisted here. The failure does \emph{not} establish that
+$L$ and $E$, or $L$ and $B$, are equivalent: no equivalence margin was
+preregistered, so no equivalence test is available\cite{schuirmann1987,lakens2017},
+the intervals are wide, and their point estimates are positive.
+Symmetrically, the separately declared distributed-environment gate also failed
+--- neither $E$ nor $G_{-}$ met its own positive-skill requirement --- so the
+result does not show that the environment holds the information either. What is
+established is narrower and exact: with 21 worlds, these frozen scopes and this
+estimator, the evidence did not separate the target-local representation from
+two correlated alternatives.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig5_attribution_scopes.png}
+\caption{\textbf{Attribution scopes after deep turnover.} Sample unit: original
+world; $n=21$; 03G certificate at commit \code{9cb996bb}.
+\textbf{(a)} Absolute held-out predictive skill of each frozen access scope for
+the target's own assigned history, with 95\% intervals; scope dimension in
+parentheses. Shaded rows are the two scopes declared diagnostic in advance and
+never used as exclusion controls ($G_f$ contains $L$ byte-for-byte and therefore
+cannot be a comparator $L$ must beat).
+\textbf{(b)} The preregistered exclusive-attribution criterion: the paired,
+world-level advantage of $L$ over each of the four exclusion controls. The
+criterion requires a strictly positive lower bound against all four. It was met
+against $N$ and $G_{-}$ and not met against $E$ and $B$.}
+\label{fig:scopes}
+\end{figure}
+
+\subsubsection{Frozen outcome}
+
+The executable decision tree, fixed before execution, evaluated
+$\texttt{G\_OWN\_PERM} = \mathrm{true}$, $\texttt{G\_CAUSAL} = \mathrm{true}$,
+$\texttt{G\_LOCAL\_EXCLUSION} = \mathrm{false}$ and
+$\texttt{DISTRIBUTED\_ENV} = \mathrm{false}$, and selected exactly one of six
+predeclared leaves: Outcome~B, ``causal feeding effect without ownership''. The
+primary support rule, $\texttt{G\_OWN\_PERM} \wedge
+\texttt{G\_LOCAL\_EXCLUSION} \wedge \texttt{G\_CAUSAL}$, was therefore not
+satisfied; a feeding effect alone could never select Outcome~A.
+
+\subsection{Computational reproduction of the same raw data (03M)}
+
+An independent reimplementation of the frozen analysis, which imports no engine
+module and initialises no seed, reconstructed the canonical certificate from the
+same 50 raw records: 9{,}357 compared leaves, 9{,}283 numeric leaves, maximum
+absolute numeric difference exactly $0$, the same gate vector and the same
+outcome code.
+
+This is a strong statement about the analysis and a weak one about the science.
+It shows that the reported numbers follow from the committed bytes under an
+independently written estimator. It is not an independent experimental
+replication, not a second prospective execution, and not a new population of
+worlds. We use the term \emph{raw-only reproduction} throughout and never
+``replication''.
+
+\section{Post-V1 closure}
+\label{sec:postv1}
+
+Two post-V1 programmes are admitted into this paper. Both are negative or
+limiting, both are reported at their exact scope, and neither changes any 03G
+number.
+
+\subsection{A frozen downstream reader did not establish access to the order coordinate}
+
+A preregistered, sealed, single-execution experiment asked whether the
+temporal-order channel produces a detectable downstream response through a
+one-update mass-specific internal face-flux probe. Forty-eight source worlds
+(seeds 58001--58048) were declared; 35 produced a complete block of four
+histories $\times$ two source conditions $\times$ three ramp arms.
+
+The primary order contrast was $5.087\times10^{-8}$ with a 95\% interval of
+$\ci{-3.875\times10^{-9}}{1.056\times10^{-7}}$ and 21 of 35 world signs positive
+against a preregistered directional requirement of
+$\lceil 0.75\,n_{\mathrm{complete}} \rceil = 27$. The interval intersects the
+raw-derived numerical null $\pm 8.976\times10^{-12}$ and neither direction
+converged, so the frozen classifier returned
+\code{NO\_\allowbreak{}ACCESS\_\allowbreak{}ESTABLISHED} (Figure~\ref{fig:postv1}).
+
+The permitted statement is exactly this: \emph{the frozen downstream reader did
+not establish access to the candidate order coordinate under its prospective
+gate}. It is not a demonstration that order is absent, that the effect is zero,
+or that the two quantities are equivalent. No equivalence margin was
+preregistered --- two tentative margins present in an early design draft were
+withdrawn before sealing and before any outcome existed --- so an interval
+spanning zero cannot be converted into an absence
+claim\cite{schuirmann1987,lakens2017}.
+
+Three qualifications belong with the result. First, the direct source
+calibration arm was strongly positive ($2.833\times10^{-4}$,
+$\ci{1.974\times10^{-4}}{3.692\times10^{-4}}$, 34 of 35 worlds positive),
+confirming that the order manipulation genuinely altered the constitutive
+source step; it is an upstream closed-form quantity, not an independent
+demonstration that the downstream probe could recover an effect of known size at
+the $10^{-8}$ scale. Second, the 13 incomplete worlds carry no outcome value at
+all in their raw records and were excluded, never imputed as zero; but they
+represent 27\% attrition occurring after history assignment, the per-history
+balance of that attrition is not recoverable from what was saved, and no
+worst-case sensitivity bound of the kind that would make the estimand robust to
+selection was computed\cite{manski1990}. Third, the directional threshold fraction
+(0.75) was fixed in advance while its denominator was the observed number of
+complete worlds, so ``27 of 35'' is a correctly applied derived threshold rather
+than a preregistered constant. The lineage's own terminal artifact records that
+the raw stores are insufficient to determine \emph{why} the null occurred; that
+question cannot be answered without a new execution.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig6_postv1_downstream_reader.png}
+\caption{\textbf{Post-V1 downstream order reader.} Sample unit: source world.
+\textbf{(a)} The primary downstream order contrast and the direct source
+calibration on a symmetric logarithmic axis, with 95\% Student-$t$ intervals.
+The calibration arm confirms that the manipulation altered the source step; the
+primary contrast is four orders of magnitude smaller and its interval spans
+zero.
+\textbf{(b)} The preregistered directional convergence gate. Of the 35 complete
+worlds, 21 had a positive sign against a requirement of 27. Thirteen of the 48
+declared worlds were incomplete; they carry no outcome value and were excluded
+rather than imputed. Values recomputed for this version directly from the 48
+committed raw shards at \code{8da33041}.}
+\label{fig:postv1}
+\end{figure}
+
+\subsection{Under the stated availability mapping, the current operator set does not
+distinguish the four specified ownership models}
+\label{sec:identifiability}
+
+A separate, purely static analysis asked a question that the experiments cannot
+answer by running better: given the twelve intervention operators that actually
+exist in this frozen architecture, which causal-ownership models could ever be
+told apart?
+
+Write a saturated availability model in which a response depends on whether the
+local carrier is available ($a_L$) and whether the environmental/common channel
+is available ($a_E$),
+\begin{equation}
+  Y(a_L, a_E) = \beta_0 + \beta_L a_L + \beta_E a_E + \beta_{LE}\, a_L a_E + \epsilon .
+\end{equation}
+Identifying the four coefficients --- and therefore separating local-only,
+environment-only, redundant-OR and synergistic-AND
+ownership\cite{vanderweele2007} --- requires the intervention design to reach
+all four cells with positive support, giving rank 4. The question is the
+familiar one of whether the available inputs make the internal structure
+distinguishable from the available inputs\cite{hermann1977,pearl1995}.
+
+\emph{The mapping from the registered operators onto the availability cells is an
+analytical assignment recorded in the operator registry. It was not mechanically
+derived from the operator implementations, and everything below is conditional on
+it.} With that stated, the committed operator registry reaches only the intact joint cell
+$(a_L, a_E) = (1,1)$; under a charitable reading that treats the global
+coefficient ablations as a clean joint-off cell, it additionally reaches
+$(0,0)$. The design rank is therefore 1, or at best 2, against the required 4. In
+causal-inference vocabulary this is a positivity violation: the operator set has
+no support at the off-diagonal availability cells.
+On the reachable support the local-only, environment-only, redundant and
+synergistic models induce \emph{identical} predictions, forming a single
+indistinguishability class.
+
+The permitted statement is: \emph{under the frozen architecture, the twelve
+committed intervention operators do not supply the orthogonal access
+counterfactuals required to identify the causal-ownership taxonomy, so those
+four ownership models are not distinguishable with the operators that currently
+exist.} This is a statement about the instrument, not about the worlds. It does
+not show that ownership is absent, it is not a universal impossibility result,
+and it does not retroactively invalidate or reinterpret 03G. It is also not a
+re-analysis of the predictive-attribution gate: predictive superiority of $L$
+over frozen scopes and causal allocation between orthogonal access channels are
+different objects, and confusing them would be an error.
+
+A remedial architecture programme designed a two-port instrument intended to
+manufacture the missing counterfactuals. Its first implementation stage failed
+to qualify the environmental port on three independent binding checks and issued
+an architectural stop. That stop is an engineering result about a proposed
+measuring instrument, established on hand-built deterministic fixtures with zero
+simulated worlds and zero seeds. It produces no scientific statement about the
+droplets, it is not a replication of the identifiability analysis, and it is
+listed in this paper only so that the closure of generation~1 is complete.
+
+\section{Reproducibility of the reported numbers}
+\label{sec:repro}
+
+Every empirical number in this manuscript was regenerated for Version 2.0 by
+executing the committed analysis package unmodified, reading all inputs from git
+objects, with an import blocker over the simulation engine modules and no seed
+initialisation. Two exceptions are stated for accuracy. The four CONFIRM-02
+certified-bootstrap intervals are read verbatim from the committed CONFIRM-02
+certificate rather than recomputed, so their zero cross-platform difference is
+guaranteed by construction and is not independent evidence. The 03G inclusion
+descriptives are extracted from the 50 committed raw records by a script written
+for this version, not by the committed analysis package.
+
+The recomputation ran on a different platform from the original execution:
+CPython 3.11 on Linux with NumPy 2.4 and SciPy 1.17, against the original
+CPython 3.12 on Windows with NumPy 2.2 and SciPy 1.15. The frozen 03G protocol
+had explicitly declined to claim byte-identical reproduction on Linux. Across
+the three recomputed evidence families, 9{,}972 leaves were compared, of which
+9{,}657 were numeric. The maximum absolute difference was
+$8.10\times10^{-15}$ and the maximum relative difference $2.99\times10^{-13}$;
+the CONFIRM-02 payload agreed bit-for-bit. There were \emph{zero} non-numeric
+mismatches, meaning every gate boolean, every world identifier, every
+disposition string and the outcome code were identical. Table~\ref{tab:repro}
+summarises this.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Cross-toolchain raw-only recomputation of the full V1 numerical corpus.
+No engine module was imported and no seed was initialised.}
+\label{tab:repro}
+\begin{tabular}{lrrrrr}
+\toprule
+Evidence family & Leaves & Numeric & Max.\ abs.\ diff. & Max.\ rel.\ diff. & Non-numeric mismatches \\
+\midrule
+V4.1 corrected context & 76 & 69 & $5.33\times10^{-15}$ & $4.11\times10^{-14}$ & 0 \\
+CONFIRM-02 & 205 & 191 & $0$ & $0$ & 0 \\
+03G prospective turnover & 9{,}691 & 9{,}397 & $8.10\times10^{-15}$ & $2.99\times10^{-13}$ & 0 \\
+\midrule
+Total & 9{,}972 & 9{,}657 & $8.10\times10^{-15}$ & $2.99\times10^{-13}$ & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The post-V1 downstream reader statistics were additionally recomputed from the
+48 committed raw shards by direct arithmetic, without importing that project's
+own reproducer: the world counts, the mean, both interval bounds, the standard
+deviation, the sign counts, the derived threshold and every calibration
+statistic matched the committed certificate exactly, and no incomplete shard was
+found to carry an outcome value.
+
+We are precise about what this establishes. It establishes that the published
+numbers are a deterministic function of the committed raw bytes, robust to
+operating system, interpreter and numerical library versions. It does not
+establish that a second execution of the experiment would produce the same
+numbers, and it is not an independent experimental replication.
+
+\section{Discussion}
+
+\subsection{What the experiments establish}
+
+Within this architecture, an engineered experience-dependent state survived the
+replacement of roughly four fifths of the material carrying it, remained
+predictive of the target's own assigned history, and remained causally connected
+to the engineered feeding read-out under sham, neighbour, fixed-mask and
+channel-ablation controls. That combination --- information plus causal
+expression, both surviving turnover --- is the substantive positive result.
+
+The mechanism behind it is not mysterious and we do not dress it up. The memory
+field is intensive; death is homogeneous; new material inherits the local
+intensive value at the growth step. Persistence through turnover is therefore
+built into the architecture rather than achieved by it. What the experiment
+tests is whether that inherited quantity remains predictive of the target's own
+assigned history and causally efficacious after enough replacement, and it does
+--- while continuing to be written, decayed and diffused throughout the turnover
+phase rather than held fixed.
+
+\subsection{What the experiments do not establish, and why the distinction matters}
+
+The attribution gate failed. The correct description of that failure is
+evidential: persistence and causal efficacy were not sufficient, in this
+architecture and under this criterion, to establish that the graded history is
+held exclusively by the target-local representation. The alternative scopes that
+survived the comparison are correlated with the target by construction --- a
+body/environment baseline of a droplet that has been feeding differently for
+hundreds of steps is not independent of that droplet's history --- so the result
+is at least as much a statement about the discriminating power of the design as
+about the system.
+
+We therefore do not claim that causal persistence and ownership are
+\emph{dissociable}, which would assert that the two have been shown to come
+apart. We claim that in this experiment causal persistence \emph{co-occurred
+with} a failure to meet the preregistered exclusive-attribution criterion. The
+methodological content is a sufficiency result: demonstrating that an engineered
+state survives turnover and remains causally active is not, by itself,
+sufficient evidence that the state is individually owned. That is a useful standard to impose on
+claims about minimal memory, and it is imposed here on our own system first.
+
+Two distinct things follow, and they must not be merged. First, about the
+predictive-attribution gate: it failed narrowly, with wide intervals, on 21
+worlds, and its binding comparison $L - B$ has a positive mean with a lower bound
+$0.023$ below zero. Whether more worlds would resolve it is untested; nothing
+here rules out a power explanation. Second, and about a different object:
+Section~\ref{sec:identifiability} shows that the \emph{causal} ownership
+taxonomy is not resolvable by collecting more worlds under the current operator
+set, because the required orthogonal access counterfactuals do not exist in it
+--- a violation of positivity for the off-diagonal availability cells. That
+statement holds under the stated analyst-assigned operator-to-availability
+mapping; increasing sample size cannot repair missing support, but a different
+mapping, or a mechanically derived one, could change which cells count as
+reached. Predictive superiority over frozen scopes and causal
+allocation between access channels are different quantities, and the second
+statement does not explain the first. Of the two, the identifiability result is
+the more useful thing generation~1 produced for whatever comes next, because it
+tells the successor programme what to build rather than how much to collect.
+
+\subsection{Dimensionality, stated carefully}
+
+It is tempting to describe this system as having a two-dimensional memory,
+because two fields exist and two behavioural channels are coupled. We separate
+five distinct notions and report only what is supported:
+storage dimensionality (two fields, but written by one scalar drive);
+decodable dimensionality (the cumulative-dose coordinate is decodable after
+turnover; the order coordinate was not established at depth);
+causal-response dimensionality (ablating the dose coupling leaves $0.0181$,
+$\ci{0.0132}{0.0231}$, or 11.0\% of the intact effect --- strong dependence on
+$\lambda_+$, but in a coupled non-linear system this does not license an
+additive partition of the effect between the two channels);
+turnover-surviving dimensionality (established for dose only); and
+individual-history information (established for dose, under the frozen scopes).
+On the evidence assembled here the memory that is demonstrably
+turnover-surviving and causally expressed is predominantly a single
+low-dimensional cumulative-history coordinate. That is a statement about what
+was demonstrated, not a proof that the architecture stores nothing else; the
+downstream-reader null in particular does not license the stronger reading.
+
+\subsection{Relation to Version 1.0}
+
+Version 2.0 changes no number and no gate. It reports absolute scope levels that
+Version 1.0 summarised only as comparisons; it documents the full inclusion flow
+with persisted exclusion reasons; it adds the cross-toolchain reproduction; it
+adds the two post-V1 results; and it replaces several formulations that could be
+read as ownership-absence claims with proportionate statements of evidential
+insufficiency. The complete claim-by-claim mapping, including the Version 1.0
+wording in each case, is given in the changelog accompanying this package.
+
+\subsection{How far this might generalise}
+
+We claim nothing beyond this lattice. But the mechanism that makes the positive
+half of the result work is not exotic: an intensive quantity is copied locally
+into new material and is read through a direct channel. Any system with those two
+properties --- engineered or natural --- should be expected to show causal
+persistence through turnover without that fact saying anything about ownership,
+and should therefore be required to pass an explicit attribution test before the
+word ``memory'' is used in its individual sense. Conversely, systems that
+maintain a state \emph{against} turnover by active reconstruction rather than
+passive copying are outside what this experiment speaks to, and are precisely
+where the interesting difference should lie.
+
+\subsection{Out of scope}
+
+Reproduction, heredity, lineage, propagules, endogenous division and
+organizational reconstruction are not tested, claimed or discussed as results
+here. A separate programme now addresses reconstruction and lineage; none of its
+results appear in this paper, and none is used to support, rescue or reinterpret
+anything reported above.
+
+\section{Limitations}
+
+\begin{enumerate}[label=\textbf{L\arabic*.}]
+  \item \textbf{One architecture, one execution.} All prospective results come
+    from a single frozen substrate and a single authorised execution of each
+    family. Generality across substrates is not claimed and the families are
+    never pooled.
+  \item \textbf{Conditional estimand.} The 03G estimates are conditional on the
+    21 worlds in which three targets remained alive, distinct and non-fusing
+    through neutral turnover. Seventeen exclusions preceded any history; twelve
+    followed it under an outcome-blind censoring rule. No sensitivity bound for
+    post-history attrition was preregistered or computed.
+  \item \textbf{Finite scopes.} $E$ and $G_{-}$ are low-dimensional summaries.
+    They cannot exclude every fine, non-radial or high-frequency distributed
+    encoding, so the failure of the distributed-environment gate is not evidence
+    that the environment is uninformative.
+  \item \textbf{No equivalence testing anywhere.} No equivalence margin was
+    preregistered for any comparison in this paper. Intervals that cross zero
+    are failures to demonstrate a difference, never demonstrations of no
+    difference.
+  \item \textbf{Read-out coupled by design.} The behavioural read-out is coupled
+    to the memory field by construction. The causal result is therefore about
+    the engineered coupling, not about emergent agency or distal behaviour.
+  \item \textbf{Passive inheritance.} New material inherits the intensive memory
+    by construction. No active reconstruction mechanism exists in this
+    architecture and none was tested.
+  \item \textbf{Historical family only partly reconstructable.} The V4.1 event
+    continuity and earlier fusion handling cannot be fully reconstructed from
+    the summaries that were saved; the corresponding claims are held at
+    ``supported with qualification''.
+  \item \textbf{No committed spatial state for the primary experiment.} No
+    morphological panel of a 03G or CONFIRM-02 world can be produced without
+    re-executing the engine.
+  \item \textbf{Under-instrumented attribution.} Under the stated
+    analyst-assigned mapping of the registered operators onto local and
+    environmental availability, the current operator set lacks the off-diagonal
+    support required to distinguish the four specified causal-ownership models;
+    increasing sample size cannot repair that missing support. The mapping itself
+    is recorded analytically in the operator registry and was not mechanically
+    derived from the operator implementations, so the argument is conditional on
+    it.
+  \item \textbf{Mechanism of the downstream null unrecoverable.} The persisted
+    raw stores of the downstream reader family are, by that lineage's own
+    terminal audit, insufficient to determine why the null occurred.
+  \item \textbf{Finite-sample uncertainty.} Student-$t$ intervals over 21 fixed
+    world-level fold scores are finite-sample summaries and do not make the
+    estimator distribution-free. The paired bootstrap resamples those fixed
+    scores without refitting the model; it is a sensitivity check, not a
+    model-refitting bootstrap.
+  \item \textbf{Turnover is simulated, not molecular.} The passive cohort tracer
+    measures material replacement inside the simulator. It is not molecular
+    exchange in a wet system, and the paper's use of ``material turnover'' should
+    be read accordingly.
+  \item \textbf{Preprint status.} This manuscript has not been externally peer
+    reviewed.
+\end{enumerate}
+
+\section{Conclusion}
+
+An engineered experience-dependent state in a frozen simulated droplet remained
+predictive of the target's own history and causally active on the engineered
+feeding read-out after deep material replacement. Under a criterion fixed before
+execution, those two positive properties did not establish that the information
+is held exclusively by the target-local representation, and the frozen decision
+tree selected the corresponding predeclared outcome.
+
+The right conclusion is a boundary, not a verdict. Persistence and causal
+efficacy are not sufficient evidence for individual memory under the operational
+conjunction used here; the retained state is compatible with passive
+inheritance; exclusive ownership remains unresolved. Two distinct limitations bear on that, and they should not be merged. The
+predictive-attribution gate did not separate the target-local representation from
+two correlated alternatives on 21 worlds, and whether more worlds would resolve
+that is untested. Separately, the rank analysis concerns which causal-ownership
+models the registered intervention set can distinguish; under the stated
+analyst-assigned availability mapping it lacks the off-diagonal support required
+to distinguish the four specified models, and increasing sample size cannot
+repair that missing support. The second does not explain the first. Any future
+claim of individuality in a system of this kind should be required to survive
+not only turnover and intervention, but explicit competition with named
+alternative informational owners --- and should first demonstrate that its
+instrument can tell those alternatives apart.
+
+\section*{Data and code availability}
+
+The simulation code, the raw world records, the execution ledgers and the
+historical certificates are in the public repository
+\url{https://github.com/Mythmaker28/emergent-dynamics-lab} at the canonical
+commits listed below. The Version 2.0 manuscript sources, figures,
+reconciliation payloads, provenance registry, claim ledger and regeneration
+scripts are not yet reachable at that address: the Version 2.0 branch has not
+been pushed. They are archived alongside this manuscript. The canonical
+commits are: the prospective turnover result and its 50 raw world records,
+\code{9cb996bb891f\allowbreak{}9a618e593f2f\allowbreak{}5c302f302104\allowbreak{}58de}; the raw-only reproduction,
+\code{a8d6446fade6\allowbreak{}dbeb984e269f\allowbreak{}ab27ddd5ebf7\allowbreak{}5286}; the analysis and figure
+package, \code{d4a146a24158\allowbreak{}8c0debd3a0cc\allowbreak{}6133bc6f6bb8\allowbreak{}824c}; the CONFIRM-02
+result, \code{830c2d006f52\allowbreak{}78295e965887\allowbreak{}f8ccedee34d4\allowbreak{}7e67}; the corrected V4.1
+reconciliation, \code{847d51ef78d0\allowbreak{}d55d30f05df2\allowbreak{}75c4d9a7af0c\allowbreak{}558f} (which lives on
+its own branch and is not an ancestor of the default branch, although the raw
+data it reads are); the immutable public
+Version 1.0 package, \code{06fd9524f5c7\allowbreak{}ffb329ee850a\allowbreak{}10bd9959f2f0\allowbreak{}bde5}; the
+post-V1 downstream reader terminal artifact,
+\code{8da33041ed0d\allowbreak{}3c8d26b9c61b\allowbreak{}3aa691302279\allowbreak{}5ed1}; and the static identifiability
+analysis, \code{a7d6adbb83db\allowbreak{}d0f0219d21c0\allowbreak{}ba5af4fb57f2\allowbreak{}ef4c}. Every commit,
+path, git object name and SHA-256 used by this version is listed in
+\code{V2\_\allowbreak{}PROVENANCE\_\allowbreak{}REGISTRY.json}. Every gated statistic and every effect estimate
+reported in the Results is bound to a cell of
+\code{V2\_\allowbreak{}NUMERICAL\_\allowbreak{}RECONCILIATION.csv}; descriptive counts, reconciliation
+diagnostics and model parameters are traceable respectively to
+\code{data/v2\_\allowbreak{}03g\_\allowbreak{}descriptives.json},
+\code{data/V2\_\allowbreak{}NUMERICAL\_\allowbreak{}RECONCILIATION.json} and the frozen configuration
+recorded in the supplement.
+
+Version 1.0 is archived at \url{https://doi.org/10.5281/zenodo.21403458}
+(concept DOI \url{https://doi.org/10.5281/zenodo.21403457}) and its two archived
+PDFs are byte-identical to the files committed at \code{06fd9524}, verified by
+MD5. No archive record for Version 2.0 exists at the time of writing and no
+identifier for it is asserted.
+
+Manuscript, supplement and figures are released under CC BY 4.0; code is
+released under Apache-2.0.
+
+\section*{Declarations}
+
+\paragraph{Funding.} This research received no external funding.
+
+\paragraph{Competing interests.} The author declares no competing interests.
+
+\paragraph{Ethics approval and consent.} Not applicable. This study involved
+only computer simulations, with no human participants, animals, clinical data or
+personally identifiable information.
+
+\paragraph{Author contributions.} T.L.: conceptualization, methodology,
+software, validation, formal analysis, investigation, data curation,
+visualization, writing --- original draft, writing --- review and editing,
+project administration.
+
+\paragraph{Use of generative AI.} Generative AI systems, including OpenAI
+ChatGPT/Codex and Anthropic Claude, were used under the author's direction for
+programming assistance, statistical auditing, reproducibility engineering,
+manuscript drafting and language editing. AI systems are not authors. The author
+defined the scientific questions and claim boundaries. For Version 1.0 the
+author reviewed the generated material and verified the reported results against
+the committed code and data. For Version 2.0, the evidence inventory, raw-only
+recomputation, figures and text were produced under the same direction; the
+author reviewed the final manuscript, the claim ledger, the numerical
+reconciliation and the documented audit trail, and assumes full responsibility
+for the published content.
+
+\paragraph{Acknowledgments.} The author thanks the developers and maintainers of
+the open-source scientific software used in this work.
+
+\bibliographystyle{plain}
+\bibliography{../references}
+
+\end{document}

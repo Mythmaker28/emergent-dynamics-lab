@@ -2,7 +2,7 @@
 
 **Relecture anglaise en cours, 28 pages.** La section 7 distingue les canaux et les dénominateurs. [MR04](../../results/memory-restoration-04/paired-01/README.md) montre comment un petit contraste intact peut masquer deux contributions opposées. La mise en ligne reste à la charge de l'auteur. Aucun DOI V3 n'a été attribué. Aucun changement de la version publiée.
 
-[Manuscrit](manuscript/main.tex) · [Nouvelle section 7](manuscript/paired.tex) · [Audit V2–V3](V2_TO_V3_AUDIT.json) · [Audit affirmations–sources](CLAIM_AUDIT.json) · [Résultats MR03](../../results/memory-restoration-03/paired-01/README.md) · [Métadonnées, changements et reproduction](RELEASE.md) · [Sources de la V2 publiée](https://doi.org/10.5281/zenodo.21948773)
+[Manuscrit](manuscript/main.tex) · [Nouvelle section 7](manuscript/paired.tex) · [Audit V2–V3](V2_TO_V3_AUDIT.json) · [Source V2 déposée pour audit](provenance/v2-deposited/README.md) · [Audit affirmations–sources](CLAIM_AUDIT.json) · [Métadonnées Zenodo candidates](ZENODO_METADATA.json) · [Carte de licences](LICENSE_OR_LICENSE_MAP.md) · [Résultats MR03](../../results/memory-restoration-03/paired-01/README.md) · [Changements et reproduction](RELEASE.md)
 
 La nouvelle section étudie le retour d'un contraste entre deux histoires après effacement global. L'avantage local reste indéterminé dans l'étude antérieure. Le test supplémentaire sur six fonds physiques, dont quatre nouveaux, ne modifie aucun verdict historique. La prédiction d'un contraste négatif à +16 échoue dans les six mondes. Le contrôle de densité reproduit le faible résidu dans les conditions étudiées.
 
