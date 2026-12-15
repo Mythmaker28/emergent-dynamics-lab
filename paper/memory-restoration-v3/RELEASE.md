@@ -75,6 +75,12 @@ The independent decimal check uses the raw nine-site patterns for 408 CSV rows a
 
 The MR04 reader independently recomputes eight endpoints. Its report checks all 136 rows and rebuilds Figure 7. MR05 and MR06 have independent decimal readers and exact transition replays. The last commands regenerate Figure 6, Table 2 and the paper with a full local TeX Live installation. PDF binary equality across TeX installations is not expected. MR00–MR02 reports include commands to rebuild older archives separately.
 
+The candidate PDF in this package was compiled with Tectonic and retains all
+text and vector content after Ghostscript 10.05.1 `/ebook` optimization of
+embedded raster images. That delivery optimization is not a scientific
+transformation; a freshly compiled PDF may therefore be larger and
+binary-different while the source, figures and audited claims remain identical.
+
 `V2_TO_V3_AUDIT.json` records the successful continuity check against the exact deposited V2 source, now included byte-for-byte in `provenance/v2-deposited/` with its source record and deposited licence map. The audit restored the exact selection-independence qualification, the conditional nature of the operator-to-availability mapping, the sufficiency wording, the environmental-trail precedent and its reference. It does not assert that every V2 sentence is unchanged. The V3 abstract, new section, scope, limitations, conclusion, availability and disclosure text are intentionally edited. The official V2 record remains the authority for Version 2; the included copy is only an audit input.
 
 `CLAIM_AUDIT.json` is a second, narrower release gate for the new material. Its standalone standard-library reader imports none of `research.mr0*`, derives 29 printed values, signed-error patterns and pass counts from the committed CSV files, requires their rounded manuscript anchors, and validates every included PNG header, dimensions and SHA-256 digest. Adversarial tests remove a manuscript value and a signed-error statement and must make the audit fail.

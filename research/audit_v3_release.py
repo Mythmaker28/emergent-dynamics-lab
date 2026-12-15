@@ -91,6 +91,7 @@ def audit(root: Path = ROOT) -> dict:
         "manuscript_v2_doi_exact": "10.5281/zenodo.21948773" in manuscript,
         "manuscript_cc_by": "% Licence: CC BY 4.0" in manuscript,
         "manuscript_declares_code_license_limit": "Those terms must be\nresolved before public deposit" in manuscript,
+        "manuscript_discloses_independent_review_scope": "recalculated MR01--MR06 endpoints" in manuscript and "using separately\nwritten readers" in manuscript,
         "release_does_not_hide_license_blocker": "reuse terms for bundled later code remain unresolved" in release,
         "license_map_names_absent_root_license": "no root `LICENSE`, `COPYING` or `CITATION.cff` exists" in license_map,
         "standalone_package_includes_provenance": 'HERE / "provenance/v2-deposited"' in package,

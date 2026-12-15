@@ -21,13 +21,22 @@ La première extraction a utilement échoué sur 1/164 tests : le reconstructeur
 cherchait le PDF dans le dossier de compilation absent du ZIP. Le correctif
 utilise le PDF final à la racine en secours et possède son propre test. Après
 reconstruction et nouvelle extraction, **165/165 tests**, les **251 empreintes**
-et les quatre audits passent. Archive 10 : **252 fichiers**, **10 781 095
+et les quatre audits passent. Après intégration de la deuxième relecture
+indépendante de Claude au commit
+[`e90910c4`](https://github.com/Mythmaker28/emergent-dynamics-lab/blob/e90910c4801d639753d19f13213a33754593564d/research/xcheck/X5_V2_V3_CONTINUITY.md),
+les cinq commits historiques omis, les deux registres V2, le hors-champ complet
+et le rôle du contrôleur ont été restaurés ou précisés. Son lecteur retrouve
+115/115 nombres V2 et les réserves centrales ; aucun désaccord numérique.
+L'audit interne couvre maintenant 20 frontières. La responsabilité finale de
+l'auteur reste volontairement en attente et bloque le dépôt. Note indépendante :
+**79/100**. Archive 10 finale : **252 fichiers**, **10 228 880
 octets**, SHA-256
-`0a4c98bcb4ccfd7e42a6916c714836872f2606c4d91e9c328e3f74c7be6f6887`.
-PDF inchangé : 28 pages, 1 513 300 octets, SHA-256 `b265e766...`. Aucun monde,
+`e30b5d8c22c9e692af5304bc1296f866ba9b9927653fc2a72ab8b71d36255d4e`.
+PDF final optimisé : 28 pages, 922 171 octets, SHA-256 `76e65546...`.
+Aucun monde,
 paramètre, mécanisme ou résultat scientifique nouveau. Prochaine action exacte :
-intégrer le deuxième audit indépendant de Claude lorsqu'il est disponible et
-résoudre la licence de réutilisation du code avant toute candidate de dépôt.
+résoudre la licence de réutilisation du code, puis obtenir la relecture et la
+prise de responsabilité explicites de Tommy avant toute candidate de dépôt.
 
 ## Point précédent · provenance et livraison autonomes, 07:22 Paris
 

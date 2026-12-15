@@ -38,6 +38,16 @@ REQUIRED_HISTORICAL_ANCHORS = {
     "no_equivalence": "Intervals that cross zero are failures to demonstrate a difference",
     "raw_only_not_replication": "it is not an independent experimental replication",
     "preprint_status": "This manuscript has not been externally peer reviewed",
+    "historical_commit_raw_only": "a8d6446fade6dbeb984e269fab27ddd5ebf75286",
+    "historical_commit_figures": "d4a146a241588c0debd3a0cc6133bc6f6bb8824c",
+    "historical_commit_confirm02": "830c2d006f5278295e965887f8ccedee34d47e67",
+    "historical_commit_v41": "847d51ef78d0d55d30f05df275c4d9a7af0c558f",
+    "historical_commit_identifiability": "a7d6adbb83dbd0f0219d21c0ba5af4fb57f2ef4c",
+    "historical_provenance_registry": "V2_PROVENANCE_REGISTRY.json",
+    "historical_numerical_reconciliation": "V2_NUMERICAL_RECONCILIATION.csv",
+    "historical_scope_propagules": "propagules",
+    "historical_scope_division": "endogenous division",
+    "historical_scope_reconstruction": "organizational reconstruction",
 }
 
 REQUIRED_NUMBERS = {
@@ -62,6 +72,7 @@ def canonical(text: str) -> str:
     """Normalize TeX for prose and number checks without changing meaning."""
     text = re.sub(r"%.*", "", text)
     text = text.replace("\\allowbreak{}", "")
+    text = text.replace("\\_", "_")
     text = text.replace("\\\\", " ")
     text = text.replace("\\,", "")
     text = re.sub(r"\\(?:emph|textbf|textit|code|ci)\{([^{}]*)\}", r"\1", text)
@@ -116,9 +127,14 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--v2", type=Path, default=DEFAULT_V2)
     parser.add_argument("--v3", type=Path, required=True)
+    parser.add_argument("--write", type=Path)
     args = parser.parse_args()
     result = audit(args.v2, args.v3)
-    print(json.dumps(result, indent=2, sort_keys=True))
+    payload = json.dumps(result, indent=2, sort_keys=True) + "\n"
+    if args.write:
+        args.write.write_text(payload, encoding="utf-8")
+    else:
+        print(payload, end="")
     raise SystemExit(result["status"] != "PASS")
 
 

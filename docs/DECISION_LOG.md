@@ -2541,3 +2541,15 @@ the missing fallback; accept the corrected candidate only after 165 tests and
 all 251 payload hashes pass from a new extraction. This gate concerns release
 integrity and does not alter any scientific claim or authorize deposit.
 
+## 2026-12-15 · independent X5 continuity findings
+
+Accept Claude's independent continuity report at commit `e90910c4` after direct
+comparison with the exact V2 source: 115/115 distinct historical numbers and
+the central caveats are present, while five of eight canonical historical
+commits, `V2_PROVENANCE_REGISTRY.json`,
+`V2_NUMERICAL_RECONCILIATION.csv`, three explicit out-of-scope mechanisms and
+part of the controller disclosure were omitted. Restore those traceability and
+scope details and protect them with the local continuity gate. Do not resolve
+the separate author-responsibility finding by text generation: the author review
+statement stays pending until Tommy actually reviews and accepts responsibility.
+

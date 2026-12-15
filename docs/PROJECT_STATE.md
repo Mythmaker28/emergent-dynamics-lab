@@ -7,7 +7,12 @@ The source/data ZIP now uses stable internal upload names and is checked for
 safe paths, unique sorted members, fixed timestamps, exhaustive hashes, exact
 V2 provenance and the 250 MB cap. A fresh extraction exposed one real fallback
 bug in the package builder; it was fixed and covered by a regression test.
-Archive 10 has 252 members, 10,781,095 bytes and SHA-256 `0a4c98bc...`.
+Claude's independent continuity reader at commit `e90910c4` found all 115 V2
+numbers and the central caveats, but identified five missing historical commit
+citations, two missing V2 registries, an abbreviated scope boundary and an
+incomplete disclosure. Those points are corrected and protected by 20
+continuity anchors; there is no numerical disagreement. Archive 10 has 252
+members, 10,228,880 bytes and SHA-256 `e30b5d8c...`.
 All 251 payload hashes, four audit gates and 165 tests pass after extraction.
 No simulation, world, parameter, physics or scientific result changed.
 

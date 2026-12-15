@@ -2,7 +2,7 @@
 
 | RUN ID | Date | Agent / role | Scope | Experiment ID | Start HEAD | End HEAD | Status | Journal path |
 |---|---|---|---|---|---|---|---|---|
-| SCHED-20261215-0811-006 | 2026-12-15 | integrator | deterministic archive and extracted-package regression | MEMORY-RESTORATION-V3-AUDIT | de3c469 | INTEGRATION_SHA + checkpoint | COMPLETE_AFTER_CAUGHT_REGRESSION, no simulation | [journal](agent_journals/2026-12-15/0811_integrator_SCHED-20261215-0811-006.md) |
+| SCHED-20261215-0811-006 | 2026-12-15 | integrator | deterministic archive, extracted regression and X5 continuity review | MEMORY-RESTORATION-V3-AUDIT | de3c469 | 4336be65 + checkpoint | COMPLETE_AFTER_CAUGHT_REGRESSION, no simulation | [journal](agent_journals/2026-12-15/0811_integrator_SCHED-20261215-0811-006.md) |
 | SCHED-20261215-0707-005 | 2026-12-15 | integrator | standalone V2 continuity, metadata and licence audit | MEMORY-RESTORATION-V3-AUDIT | 04ce25e | 1c6e0d65 + checkpoint | COMPLETE_WITH_DECLARED_BLOCKERS, no simulation | [journal](agent_journals/2026-12-15/0707_integrator_SCHED-20261215-0707-005.md) |
 | SCHED-20261215-0611-004 | 2026-12-15 | integrator | independent MR05--06 arbitration and exact replays | MEMORY-RESTORATION-V3-AUDIT | 135c767 | a9400b02 + checkpoint | COMPLETE, reused data only | [journal](agent_journals/2026-12-15/0611_integrator_SCHED-20261215-0611-004.md) |
 | SCHED-20261215-0509-003 | 2026-12-15 | integrator | V3 claim-to-source and figure audit | MEMORY-RESTORATION-V3-AUDIT | 2c8ae24 | 635320ee + checkpoint | COMPLETE, no simulation | [journal](agent_journals/2026-12-15/0509_integrator_SCHED-20261215-0509-003.md) |
