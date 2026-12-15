@@ -6,9 +6,30 @@
 
 La nouvelle section étudie le retour d'un contraste entre deux histoires après effacement global. L'avantage local reste indéterminé dans l'étude antérieure. Le test supplémentaire sur six fonds physiques, dont quatre nouveaux, ne modifie aucun verdict historique. La prédiction d'un contraste négatif à +16 échoue dans les six mondes. Le contrôle de densité reproduit le faible résidu dans les conditions étudiées.
 
-## Dernier point de reprise · audit affirmations–sources, 05:20 Paris
+## Dernier point de reprise · arbitrage MR06 indépendant, 06:20 Paris
 
-**3/10 passages planifiés consommés.** 
+**4/10 passages planifiés consommés.** Le rapport indépendant de Claude au
+commit [`f172a886`](https://github.com/Mythmaker28/emergent-dynamics-lab/blob/f172a88601e1a91723b07048f6dc78023e87f3e7/research/xcheck/REVIEW_MR05_MR06.md)
+a été recalculé depuis les CSV engagés, sans utiliser son lecteur. Les valeurs
+concordent : les 12 erreurs signées du contraste ancien sont positives
+(+0,6307 à +2,3860 %), le contraste intermédiaire va de -0,3412 à +1,3005 %,
+et 9 des 10 échecs au seuil de 1 % se trouvent dans les mondes 104--106. Cette
+concentration est décrite sans explication causale. Le manuscrit précise aussi
+que les deux taux de MR05 sont exactement identifiés par deux résumés ; MR06
+est leur premier test hors ajustement. L'audit autonome couvre désormais 29
+affirmations et deux tests adversariaux. MR05 et MR06 ont été rejoués
+exactement. Prochaine action exacte : vérifier les identifiants, licences,
+liens et métadonnées de dépôt, puis intégrer le prochain retour indépendant.
+
+Archive de relecture 08 : 241 fichiers, 10 741 420 octets, SHA-256
+`77bd970b9ce4da78444ece722fc419648e1842620fcdf4ee8e7a079836593827`.
+Après extraction neuve, les 240 empreintes, les 29 affirmations, les sept
+figures et 156 tests passent. PDF : 28 pages, 1 512 753 octets. Aucun monde,
+paramètre ou mécanisme nouveau.
+
+## Point précédent · audit affirmations–sources, 05:20 Paris
+
+**3/10 passages planifiés consommés.**
 `research/audit_v3_claims.py` recalcule désormais 24 affirmations de la V3
 depuis les CSV engagés de MR01--MR06 sans importer les modules MR. Il vérifie
 aussi les sept PNG effectivement inclus. Le fichier `CLAIM_AUDIT.json` passe ;

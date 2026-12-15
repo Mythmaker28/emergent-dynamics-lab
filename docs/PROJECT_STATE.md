@@ -1,5 +1,16 @@
 # Project State
 
+## 2026-12-15 · independent MR05--06 arbitration integrated
+
+[MR06](../results/memory-restoration-06/paired-01/README.md) · [Claim audit](../paper/memory-restoration-v3/CLAIM_AUDIT.json) · [Journal](agent_journals/2026-12-15/0611_integrator_SCHED-20261215-0611-004.md).
+Claude's raw-pattern review at commit `f172a886` independently confirms MR05
+and MR06. A separate recalculation from the committed CSVs confirms that all
+12 earlier-comparison signed errors are positive (+0.6307% to +2.3860%),
+whereas middle errors span -0.3412% to +1.3005%. Nine of ten frozen accuracy
+failures occur in worlds 104--106; no cause is inferred from six reused
+backgrounds. The manuscript and 29-claim gate now preserve this structure.
+MR05 and MR06 exact replays pass. No new simulation, world or physics.
+
 ## 2026-12-15 · V3 claim-to-source and figure gate complete
 
 [Claim audit](../paper/memory-restoration-v3/CLAIM_AUDIT.json) · [Release](../paper/memory-restoration-v3/RELEASE.md) · [Journal](agent_journals/2026-12-15/0509_integrator_SCHED-20261215-0509-003.md).

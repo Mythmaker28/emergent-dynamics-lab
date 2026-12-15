@@ -2,6 +2,7 @@
 
 | RUN ID | Date | Agent / role | Scope | Experiment ID | Start HEAD | End HEAD | Status | Journal path |
 |---|---|---|---|---|---|---|---|---|
+| SCHED-20261215-0611-004 | 2026-12-15 | integrator | independent MR05--06 arbitration and exact replays | MEMORY-RESTORATION-V3-AUDIT | 135c767 | a9400b02 + checkpoint | COMPLETE, reused data only | [journal](agent_journals/2026-12-15/0611_integrator_SCHED-20261215-0611-004.md) |
 | SCHED-20261215-0509-003 | 2026-12-15 | integrator | V3 claim-to-source and figure audit | MEMORY-RESTORATION-V3-AUDIT | 2c8ae24 | 635320ee + checkpoint | COMPLETE, no simulation | [journal](agent_journals/2026-12-15/0509_integrator_SCHED-20261215-0509-003.md) |
 | SCHED-20261215-0404-002 | 2026-12-15 | integrator | deposited V2 continuity and V3 archive | MEMORY-RESTORATION-V3-AUDIT | 9e49c3a | fdff61ae + checkpoint | COMPLETE, no simulation | [journal](agent_journals/2026-12-15/0404_integrator_SCHED-20261215-0404-002.md) |
 | SCHED-20261215-0310-001 | 2026-12-15 | integrator | held-out schedules, V3 and archive | MEMORY-RESTORATION-06 | a354e43 | faa55977 + checkpoint | COMPLETE_NEGATIVE_AT_1PCT, 6 reused | [journal](agent_journals/2026-12-15/0310_integrator_SCHED-20261215-0310-001.md) |

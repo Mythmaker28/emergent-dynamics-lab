@@ -2504,3 +2504,15 @@ Reject the fitted equal-share two-geometric-response summary at its frozen 1% pr
 
 Use the exact Zenodo V2 archive, not the differing August antecedent, as the textual authority for historical claims in V3. Preserve the explicit selection-independence failure, the sufficiency boundary, the analyst-assigned and conditional availability mapping, the environmental-trail precedent and all historical numerical groups. Permit changes only where V3 clearly marks its new exploratory section, scope, limitations, availability and disclosure. [Audit](../paper/memory-restoration-v3/V2_TO_V3_AUDIT.json).
 
+## 2026-12-15 · independent MR06 signed-error arbitration
+
+Accept the independent MR05--06 recalculation at Claude commit `f172a886`
+after a separate direct recalculation from the six committed MR06 CSVs.
+Report signed as well as absolute error: all 12 earlier-comparison errors are
+positive (+0.6307% to +2.3860%), while middle errors range from -0.3412% to
++1.3005%. Describe the concentration of 9/10 failures in worlds 104--106 but
+do not explain it causally from six reused backgrounds. State that two fitted
+rates from two MR05 summaries are exactly identified and MR06 is the first
+out-of-fit test. This strengthens the negative quantitative interpretation;
+it does not authorize new worlds or a physical-store claim.
+
