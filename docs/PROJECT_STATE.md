@@ -1,5 +1,16 @@
 # Project State
 
+## 2026-12-15 · V3 continuity and delivery package made standalone
+
+[Provenance](../paper/memory-restoration-v3/provenance/v2-deposited/README.md) · [Release audit](../paper/memory-restoration-v3/RELEASE_AUDIT.json) · [Candidate metadata](../paper/memory-restoration-v3/ZENODO_METADATA.json) · [Journal](agent_journals/2026-12-15/0707_integrator_SCHED-20261215-0707-005.md).
+The exact deposited V2 manuscript source and licence map are now packaged as
+isolated continuity inputs. The V2--V3 audit runs without a second download.
+The metadata gate permits only the known V2, V1 and concept DOIs and records no
+V3 DOI or upload authorization. Integrity passes with two explicit blockers:
+author approval and unresolved reuse terms for later bundled code because no
+root repository licence exists. Review archive 09 passes 249 hashes and 161
+tests after extraction. No simulation, world, parameter or physics change.
+
 ## 2026-12-15 · independent MR05--06 arbitration integrated
 
 [MR06](../results/memory-restoration-06/paired-01/README.md) · [Claim audit](../paper/memory-restoration-v3/CLAIM_AUDIT.json) · [Journal](agent_journals/2026-12-15/0611_integrator_SCHED-20261215-0611-004.md).

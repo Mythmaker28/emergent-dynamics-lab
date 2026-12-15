@@ -2,11 +2,33 @@
 
 **Relecture anglaise en cours, 28 pages.** La section 7 distingue les canaux et les dénominateurs. [MR04](../../results/memory-restoration-04/paired-01/README.md) montre comment un petit contraste intact peut masquer deux contributions opposées. La mise en ligne reste à la charge de l'auteur. Aucun DOI V3 n'a été attribué. Aucun changement de la version publiée.
 
-[Manuscrit](manuscript/main.tex) · [Nouvelle section 7](manuscript/paired.tex) · [Audit V2–V3](V2_TO_V3_AUDIT.json) · [Source V2 déposée pour audit](provenance/v2-deposited/README.md) · [Audit affirmations–sources](CLAIM_AUDIT.json) · [Métadonnées Zenodo candidates](ZENODO_METADATA.json) · [Carte de licences](LICENSE_OR_LICENSE_MAP.md) · [Résultats MR03](../../results/memory-restoration-03/paired-01/README.md) · [Changements et reproduction](RELEASE.md)
+[Manuscrit](manuscript/main.tex) · [Nouvelle section 7](manuscript/paired.tex) · [Audit V2–V3](V2_TO_V3_AUDIT.json) · [Source V2 déposée pour audit](provenance/v2-deposited/README.md) · [Audit affirmations–sources](CLAIM_AUDIT.json) · [Audit de livraison](RELEASE_AUDIT.json) · [Métadonnées Zenodo candidates](ZENODO_METADATA.json) · [Carte de licences](LICENSE_OR_LICENSE_MAP.md) · [Résultats MR03](../../results/memory-restoration-03/paired-01/README.md) · [Changements et reproduction](RELEASE.md)
 
 La nouvelle section étudie le retour d'un contraste entre deux histoires après effacement global. L'avantage local reste indéterminé dans l'étude antérieure. Le test supplémentaire sur six fonds physiques, dont quatre nouveaux, ne modifie aucun verdict historique. La prédiction d'un contraste négatif à +16 échoue dans les six mondes. Le contrôle de densité reproduit le faible résidu dans les conditions étudiées.
 
-## Dernier point de reprise · arbitrage MR06 indépendant, 06:20 Paris
+## Dernier point de reprise · provenance et livraison autonomes, 07:22 Paris
+
+**5/10 passages planifiés consommés.** Le TeX exact de la V2 déposée est
+maintenant inclus comme entrée d'audit isolée, avec sa carte de licence et un
+registre de provenance. Son SHA-256 `1ef9e8be...` est inchangé ; PR35 reste une
+lignée de provenance du moteur distincte. L'audit V2--V3 est donc exécutable
+sans téléchargement externe. `ZENODO_METADATA.json` ne contient que les trois
+DOI connus (V2, V1 et concept), n'autorise aucun dépôt et ne fabrique pas de DOI
+V3. `RELEASE_AUDIT.json` passe avec deux blocages déclarés : approbation finale
+de Tommy non enregistrée et absence de licence de réutilisation explicite pour
+le code récent inclus. Le manuscrit signale désormais ce dernier point.
+
+Archive de relecture 09 : 250 fichiers, 10 777 199 octets, SHA-256
+`942c6d774296b8ac2a59c1e90155e9860233b7efc67a85aecf4fe0f030be53c8`.
+Après extraction neuve, les 249 empreintes, les audits de continuité,
+d'affirmations et de livraison, les sept figures et 161 tests passent. PDF :
+28 pages, 1 513 300 octets, SHA-256
+`b265e7668d13b8594d2c991290677932e272228f20717ea356edec8b0925f3fe`.
+Aucun monde, paramètre ou mécanisme nouveau. Prochaine action exacte : intégrer
+l'audit V2--V3 indépendant de Claude s'il est disponible, puis résoudre ou
+borner explicitement la licence du code avant toute candidate de dépôt.
+
+## Point précédent · arbitrage MR06 indépendant, 06:20 Paris
 
 **4/10 passages planifiés consommés.** Le rapport indépendant de Claude au
 commit [`f172a886`](https://github.com/Mythmaker28/emergent-dynamics-lab/blob/f172a88601e1a91723b07048f6dc78023e87f3e7/research/xcheck/REVIEW_MR05_MR06.md)

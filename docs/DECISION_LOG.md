@@ -2516,3 +2516,16 @@ rates from two MR05 summaries are exactly identified and MR06 is the first
 out-of-fit test. This strengthens the negative quantitative interpretation;
 it does not authorize new worlds or a physical-store claim.
 
+## 2026-12-15 · standalone V2 authority and fail-closed release metadata
+
+Include the exact deposited V2 manuscript source and deposited licence map as
+isolated audit inputs in the V3 review package. Their hashes must match the
+public V2 archive; the official Zenodo record remains the authority. Keep PR35
+commit `298b670d` separate as C1c code provenance. Permit only the known V2,
+V1 and concept DOI strings in candidate metadata; record no V3 DOI and no
+deposit authorization. Do not describe later bundled code as covered by
+“applicable repository terms”: the PR43 tree has no root licence. Publication
+of the source archive remains blocked until Tommy establishes component reuse
+terms or selects a package boundary with explicit terms. This is a release
+qualification issue, not a scientific negative result.
+
