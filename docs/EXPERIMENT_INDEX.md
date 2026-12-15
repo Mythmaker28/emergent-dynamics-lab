@@ -2,6 +2,7 @@
 
 | Experiment ID | Status | Substrate/mechanism | Runs | Artefacts | Interpretation |
 |---|---|---|---:|---|---|
+| MEMORY-RESTORATION-02 | PAIRED_01_COMPLETE | C1c global Mf erasure, one-shot N equalization | 2 reused pairs, 0 new original worlds | [freeze](../research/mr02/manifest.json), [results](../results/memory-restoration-02/paired-01/README.md) | +16 contrast reduced 99.58–99.62% relative to erasure only. Residual writer difference mostly associated with attractant. |
 | MEMORY-RESTORATION-01 | PAIRED_01_COMPLETE | C1c matched spatial pulse schedules on existing MR00 checkpoints | 2 paired starts, 0 new original worlds | [freeze](../research/mr01/manifest.json), [results](../results/memory-restoration-01/paired-01/README.md) | Fast contrast rewritten after global erasure. Slow contrast partly returns with writing off if exterior memory remains. No independent classification or autonomous repair claim. |
 | MEMORY-RESTORATION-00 | QUALIFIED_FOR_THIS_LOT · PILOT_01_COMPLETE | C1c memory, fixed 3×3 erasure | 2/2 new original worlds, 0 incidents | [freeze](../research/mr00/manifest.json), [results](../results/memory-restoration-00/pilot-01/README.md) | Similar fast-channel error reductions hide different mechanisms. No historical-reconstruction claim. |
 | HIST-EXP01-9992e6c | AUDITED_NOT_RERUN | Historical Particle Life CORE | 8 archived | local Git object `9992e6c`; historical CSV/results | Code/tests/artefacts independently audited; historical simulation not independently rerun |

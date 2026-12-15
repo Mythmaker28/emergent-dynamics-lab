@@ -1,5 +1,18 @@
 # Project State
 
+## 2026-12-15 · MEMORY-RESTORATION-02 · paired lot closed on PR43
+
+Global memory erasure and one-time per-site nutrient averaging between LR and RL.
+At +16, 0.385–0.417% of the matched erasure-only contrast remains with writing on.
+The first residual is predicted from attractant and mean uptake. N differences arise again
+after differential consumption. Both channels remain zero with writing off.
+Two reused MR01 pairs, no new starts, no historical reruns.
+[Results and commands](../results/memory-restoration-02/paired-01/README.md) · [manifest](../research/mr02/manifest.json)
+· [journal](agent_journals/2026-12-15/0149_integrator_MR02-20261215.md).
+Source f7adbd5, freeze 5749546, observations 2f79939.
+Next design action is a matched N plus attractant equalization compared with N alone.
+No causal claim about attractant from accounting alone.
+
 ## 2026-12-15 · MEMORY-RESTORATION-01 · paired lot closed on PR43
 
 Two already seen MR00 starts, opposite spatial pulse schedules, local/global erasure and synthetic crossed controls.

@@ -2,6 +2,8 @@
 
 | RUN ID | Date | Agent / role | Scope | Experiment ID | Start HEAD | End HEAD | Status | Journal path |
 |---|---|---|---|---|---|---|---|---|
+| MR02-20261215 | 2026-12-15 | integrator | nutrient intervention and replay | MEMORY-RESTORATION-02 | 775c304 | PR43 MR02 journal commit | COMPLETE, 2 reused pairs | [journal](agent_journals/2026-12-15/0149_integrator_MR02-20261215.md) |
+| MR02-ORACLE | 2026-12-15 | oracle | independent first update | MEMORY-RESTORATION-02 | 775c304 | f7adbd5 | COMPLETE, 7 tests | [journal](agent_journals/2026-12-15/0149_oracle_MR02-ORACLE.md) |
 | MR01-20261215 | 2026-12-15 | integrator | paired schedule assay and replay | MEMORY-RESTORATION-01 | c3b61d1 | PR43 MR01 journal commit | COMPLETE, 2 reused starts | [journal](agent_journals/2026-12-15/0116_integrator_MR01-20261215.md) |
 | MR01-PHYS | 2026-12-15 | physics reviewer | cross and readout critique | MEMORY-RESTORATION-01 | c3b61d1 | bef8d47 | COMPLETE, static | [journal](agent_journals/2026-12-15/0117_physics_MR01-PHYS.md) |
 | MR00-20261215 | 2026-12-15 | integrator | passive ledger, controls, pilot and replay | MEMORY-RESTORATION-00 | 298b670 | PR43 journal commit | COMPLETE, 2/2 | [journal](agent_journals/2026-12-15/0053_integrator_MR00-20261215.md) |

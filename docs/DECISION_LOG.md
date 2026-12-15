@@ -2469,3 +2469,13 @@ Reserve mechanistic attribution of N for a prospective intervention. A first acc
 direct contribution is explicitly post hoc. Preserve sign reversals and the reader's between-world
 overlap. No inference of history-independent decoding, autonomous repair or campaign reactivation.
 [Evidence](../results/memory-restoration-01/paired-01/README.md).
+
+## MR02 · 2026-12-15 · distinguish one-time nutrient alignment from continued forcing
+
+Use the paired per-site mean to remove the LR/RL nutrient difference at the global erase
+fork. This preserves the paired sum and common map while allowing later differential uptake.
+Use the concurrent erasure-only contrast as denominator. Keep the two reused starts separate.
+Close this lot after the planned two endpoints and identical replay. The remaining small
+difference in direct writing is associated with attractant. Isolating its effect requires a
+further intervention because it also drives transport. No campaign status changes.
+[Evidence](../results/memory-restoration-02/paired-01/README.md).
