@@ -1,0 +1,128 @@
+{
+  "accounting": "For both arms compute signed additive contributions to paired contrast per step via the native ledger. Split direct writer difference on observed trajectories into entering N, negative attractant and negative mean uptake with the symmetric tanh secant from MR01. Report first-step and cumulative contributions. These are not additional causal interventions.",
+  "benchmark": {
+    "plan_sha256": "467b8064574ab850c48aefa8883f4a80e8a3f41f451e32a5ebe5635a8ab1e98d",
+    "raw_bytes": 15963452,
+    "seconds": 3.2093353500004014
+  },
+  "bindings": {
+    "mr00": {
+      "73125101": "7728c6e62bfb5edc6caaebfc06aa63bac1343d8819a2bf9f84c2616c848f5efc",
+      "73125102": "f560f754e364cd2998ebc3b249d4c5aae7bbe9a092e429aa0800714dab64ea8f"
+    },
+    "mr01": {
+      "73125101-off.json.gz": "0e289951a298edbe6aa8e77b39b9c907db8854fe23f16d3ae875ec1ead97ecdc",
+      "73125101-on.json.gz": "ab5e244c118e0105d3c39d0c74c822dd82d21b838be7130dc3db801518739045",
+      "73125101.json": "adcb6078e050d8a007b3666f04f8bfa34bfe4439b3c246e0f00fef57eb7b310a",
+      "73125102-off.json.gz": "2dd70b5367463f507019c4ce33a02eaa44898c4c8211d81a8777114d5891896d",
+      "73125102-on.json.gz": "aaf426a69cb7af08c817d159f14df1f1b6224beae260e110d93359fc1ef3d68d",
+      "73125102.json": "3653e892e3a9f02e17e29e88bf9f90700d2f7ed25bef926c404f30dd9855c0ba"
+    }
+  },
+  "cadence": 1,
+  "checks": "Check all field values and budgets with abs(error) <= 1e-12 + 1e-10*abs(reference). Byte comparisons for sham, continuation, unobserved, and MR01 global controls. Full support requires all 9 cells alive at every time in each arm. Any loss retained, disallow recovery interpretation. Stop on first technical failure or time/storage cap. Record failed and pending IDs. No reroll, replacement or change to the design.",
+  "code": {
+    "mr00": {
+      "__init__.py": "a7c5e7e08f88740f96500815449bf5027e2029783ccabfa45bd1401c1a6cccbd",
+      "audit.py": "826e48e5336ead2986c7e4d0eb8ba856c413b29a4c25bde3a12f3a4d6802c69c",
+      "checkpoint.py": "21b25eea39be2ae57afa42a2624b100e68cade9057a94ed3f61bf3487180a0ae",
+      "comparison.py": "ac3e887089a46b7da35fd0ac4deca8f47d0c70cd33bc630049c94b62d01640ec",
+      "ledger.py": "e3c7578c9f95c845d51ff3fd80c498aec9f6f458eac6b90b3f0619b26b08b362",
+      "pilot.py": "11a8201c715339dd672b141191c9133f24a0c66e0a3cfae89b4866ffbf4f79ce",
+      "source.py": "1aefbffc0526ef36f500ba64a2e0656c34cc300f02868464e0597e90f496e420",
+      "test_checkpoint.py": "cc2c4b9d67a3f10622b39e39c97bda932edf04fbae52a6576edd8e26e9ea0a6f",
+      "test_comparison.py": "7fe89d94906842198f47fccbc90d78a939964f88502a7dc8100374da33466355",
+      "test_physics.py": "5efe3c2e6eb9bbcddef88febac7e99a2af91dcb68b76ec6c1b1c9916d7216bf9",
+      "test_pilot.py": "4f62813fa71ebe30bef0c27649e1aec8d1043aa9628296c1de91fac5fd20168f"
+    },
+    "mr01": {
+      "__init__.py": "8a5efcddc1532b97e5853f6c51bac07fa6a6ea0d8e7be1c771b8a913a990db69",
+      "audit.py": "b623a2ca50da253042f2e7fb1b68a0cfd7ee5f02a8ae5e335df7581719e390b3",
+      "design.py": "2130a876b3025d28c354ceb85b8642583a0ffa32acd8f50f72284cedb9862ead",
+      "pilot.py": "9823ba6c58c7a363d4404a562ec6f7208cde92f4dec377223846d0e96be0cac3",
+      "test_design.py": "a0a6f798d18ed14ed0a1d996d6cfb486cb681dd4c4c899ea2a197f3f646481b1"
+    },
+    "mr02": {
+      "__init__.py": "666fdb9414a89aac982d3db13b0114e62018d4c33f92795eb9c6f3da13a5232a",
+      "audit.py": "0116f1bd35e5eb8b8246e8be3e9098e5d3491d47d05e6f4d6f2472727a8b36be",
+      "intervention.py": "f22cd8183abb5128723ad8bcc5011f1f43c25122b9779e839630b0fd50697973",
+      "oracle.py": "5a16751647b16de2134d587fcf7487de5a0c90a9ef3bfe82198bbaf493b77f52",
+      "pilot.py": "32ab936449dbb1834055262c379eef87845b61cea1466b93e953c986645b1f3d",
+      "test_intervention.py": "8f4800f7708efdefb9dd0aae6211119d91bcba38bcd75137c7dadaf00a85dddd",
+      "test_oracle.py": "3eb68a22aa2ac41af4e6851f37d9c6b1952c7f5e537ff60b266c4061b5ac39f9"
+    },
+    "secant": "b4fb8e37b8a5863c51eb54b7498f3c7363bce4bad75994c01cd069a7b33849b7"
+  },
+  "dev": "Only seed 73125001 and synthetic controls. 59 targeted tests passed including 14 new ones. DEV 3-step paired benchmark followed by audit: 32 states and 24 transitions. +1 pooled contrast about 2.01e-7 vs 1.16e-4. No pooled pilot outcomes seen.",
+  "drive": "Reconstruct t=844 exactly per MR01 from t=800. Same toroidal 3x3 with two equal-dose left/right vs right/left histories (16+16), 4 common bilateral pulses and 8 unforced steps. No new drive. Require identity of all untreated MR01 global-erase NPZ hashes, patch series and ledger digests.",
+  "environment": {
+    "capsule": "6b68184185d6225a1cfbae7d175fcf06609e17d0d81ebd38b4af8475513a2884",
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "memory": {
+      "D_m": 0.01,
+      "eta_d1": 0.35,
+      "eta_d2": 0.006,
+      "eta_t": 0.01,
+      "eta_w": 0.015,
+      "k_exp": 1.0,
+      "k_up": 1.0,
+      "lam_minus": 0.15,
+      "lam_plus": 0.25,
+      "n_comp": 2
+    },
+    "numpy": "2.3.5",
+    "physics": {
+      "D_N": 0.5,
+      "D_c": 0.68,
+      "D_int": 0.008,
+      "D_rho": 0.07778,
+      "F": 0.02421,
+      "K": 0.5,
+      "N0": 1.0,
+      "a": 2.0,
+      "beta": 0.1,
+      "c_sat": 1.0,
+      "chi0": 9.5,
+      "delta": 0.06909,
+      "dt": 0.1,
+      "g0": 0.06154,
+      "k": 0.02588,
+      "rho_max": 1.0,
+      "s": 0.2,
+      "size": 64,
+      "tau": 0.2
+    },
+    "python": "3.12.16",
+    "source": "06fd9524f5c7ffb329ee850a10bd9959f2f0bde5",
+    "tracer": {
+      "n_spatial": 4,
+      "n_temporal": 8,
+      "tau_feed": 200
+    }
+  },
+  "estimate": "Conservative 2 x 16/3 x 3.21 s = 34.3 s, 2 x 16/3 x 15.97 MB = 171 MB. Per execution, 6 MB reserved. Exact replay for verification only.",
+  "experiment": "MEMORY-RESTORATION-02 / paired-01",
+  "max_bytes": 250000000,
+  "max_seconds": 120,
+  "modes": "Primary eta_w=0.015 both histories. Repeat with eta_w=0 as exact zero control. Every sham must match its same-mode untreated state and ledger byte for byte. No pooling of worlds, modes or channels.",
+  "mr02_source_tree": "5dee995868d56b491b1999e2c27ad8721396be14",
+  "outcomes": "Use MR01 score on nine concentrations only, mean right column minus mean left column. Report paired LR minus RL separately, signed pooled minus untreated and pooled / untreated at +1 and +16. Suppression = 1 minus ratio, only when comparator above numerical tie and no support loss. Do not normalize by pre-erasure contrast. Also retain patch and whole-grid RMS of paired field differences, absolute values, occupancy and masses. Numerical ties never imply exact absence.",
+  "outputs": "results/memory-restoration-02/paired-01. Two per-world summaries, four gzipped series of paired patches, contrasts, budgets and SHA-256. MR02-states.zip stores full states and residuals with sham deduplicated after equality. Rebuildable from source and prior checkpoints.",
+  "parent_commit": "775c3044c6284b45c9c6ac3f4e2bf7c777e6bc23",
+  "predictions": [
+    "After global erasure m1=m2 at the first update, zero in writing-off arms throughout. After pooling the initial paired writer has no direct N contrast. The remaining first-step concentration is predicted cellwise using independent scalar face fluxes and 0.0015*tanh(Nbar-c-mean_live(g)) on live cells with writing on.",
+    "N will differ again after one native step via unequal absorption. Test the paired N update through +16. Check the post-consumption, diffusion and replenishment identity and preserve signs.",
+    "For each observed background and both channels expect a positive, much smaller LR-RL contrast after pooling than untreated at +1 and +16. Directional prediction 0 < pooled < untreated with absolute ties at 1e-12. Report all magnitudes and any reversals. No significance, classification or repair threshold."
+  ],
+  "question": "After global Mf erasure, how much of the LR minus RL memory contrast survives a single pairwise, cellwise N equalization at the fork, after one and sixteen native updates?",
+  "scope": "No new worlds. Reused MR00 checkpoints and MR01 schedules, 2 already seen pairs. The no-treatment paths and post hoc MR01 direct writer decomposition were seen. The pooled paths on those two starts are new. No inference to other starts, doses or orders.",
+  "seeds": [
+    73125101,
+    73125102
+  ],
+  "source_commit": "f7adbd5a865dbc4d3fff84a1a5ae34dc620a676d",
+  "status_at_freeze": "EXPLORATORY_NOT_RUN",
+  "steps": 16,
+  "treatments": "At t=844 clear both Mf channels globally in all arms. Untouched refers only to N. Sham computes the identical proposed nutrient map but writes back each original. Pooled replaces each N once by (N_LR + N_RL)/2 at the same lattice site over all 4096 cells. Other fields, including c, are left intact. No repeated equalization or clamp. Whole-pair nutrient conservation at each coordinate, not per-history conservation. This is a joint intervention, not the uniform N0 reset used by the earlier feeding assay."
+}
