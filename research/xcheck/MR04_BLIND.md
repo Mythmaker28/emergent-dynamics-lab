@@ -1,6 +1,6 @@
 # MR04 · Relecture du gel avant les données (Claude)
 
-Écrite le 15/12/2026 à 03:01, heure de Paris. À ce moment, seul le manifeste au commit `7bce226` (gel) avait été lu, pas `d9bbd7a` (données).
+Écrite et poussée le 15/12/2026 avant toute lecture des données (commit `e11ef11`, horodaté par Git). À ce moment, seul le manifeste au commit `7bce226` (gel) avait été lu, pas `d9bbd7a` (données).
 
 - **Fidélité.** Le gel reprend exactement la proposition O1. I = intact_on − intact_off − global_on + global_off, q = |I| / min(|intact_off|, |global_on|),
   seuil q ≤ 0,01 à +16 dans les 8 cas monde × canal. Tous doivent passer. Aucun nouveau monde : 103–106 ont été vus dans MR03 et
@@ -12,7 +12,7 @@
 - **Plan de vérification du contrôleur.** Recalcul de I et q depuis les motifs bruts avec `x2_mr03.columns/readout`, sans `research/mr04`.
   Vérification que les chemins `global` de MR04 coïncident avec le bras `base` de MR03, puis rejeu sur AVX-512.
 
-## Après lecture des données (03:05–03:12)
+## Après lecture des données (commits `f5de6ab` puis `f7b4c96`, avant 03:02)
 
 **Ordre vérifié.** Code `1e2de0d` (02:43:50), gel `7bce226` (02:44:50), données `d9bbd7a` (02:46:17). Aucun fichier de `research/mr04` n'a changé entre gel et données.
 

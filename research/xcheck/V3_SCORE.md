@@ -1,4 +1,4 @@
-# Note du contrôleur pour la V3 (brouillon `614da96`), 15/12/2026 à 03:15
+# Note du contrôleur pour la V3 (brouillon `614da96`), 15/12/2026 vers 03:00
 
 Demande de Tommy : passer à une V4 seulement si la V3 dépasse 90/100. Grille propre au contrôleur, pour un **preprint Zenodo**,
 pas un article de revue. Notation sévère : un point n'est accordé que si je l'ai vérifié moi-même.
