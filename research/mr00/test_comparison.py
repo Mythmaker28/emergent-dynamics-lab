@@ -109,3 +109,20 @@ def test_false_convergence_and_inventory():
         assert frames[-1]["region_mse"] < frames[0]["region_mse"]
         assert result["status"] == ("writing_enabled" if write else "empty_damage_site")
         assert abs(result["amplitude"]["damaged"]["parts"]["write"] - .5 * write) < 1e-12
+
+
+def test_uptake_clipping_limits_copied_quantity():
+    state = cc.seed_world(73125001)
+    state.rho.fill(.5)
+    state.C[:] = 0.
+    state.C[0] = state.rho
+    state.U.fill(0.)
+    state.V.fill(0.)
+    state.Mf[0].fill(.25)
+    state.Mf[1].fill(-.25)
+    engine = cc.MultiChannelMemoryEngine(replace(cc.C.SPEC, g0=80.), cc.MEM_INTACT, cc.C.TRACER)
+    after, r = observe(engine, state)
+    np.testing.assert_array_equal(after.uptake, 1.)
+    np.testing.assert_array_equal(r["uptake_clip"], -1.)
+    np.testing.assert_array_equal(r["copy_clip"][0], -.5)
+    np.testing.assert_array_equal(r["copy"][0], .5)

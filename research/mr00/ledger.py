@@ -28,7 +28,7 @@ def _capture(engine, state):
         if event != "line":
             return sample
         line = frame.f_lineno
-        if line not in (56, 77, 86, 105, 111, 115):
+        if line not in (56, 77, 80, 86, 105, 111, 115):
             return sample
         v = frame.f_locals
         if line == 56 and "gm" in v:  # loop back, after each face
@@ -36,6 +36,9 @@ def _capture(engine, state):
             taps["face_" + axis] = v["gm"].copy()
             taps["flux_" + axis] = v["fl"].copy()
             taps["m_start"] = v["fM"].copy()
+        elif line == 80:
+            for name in ("U", "V", "g"):
+                taps[name + "_before_uptake_clip"] = v[name].copy()
         elif line in (77, 86, 105):
             stage = {77: "transport", 86: "growth", 105: "input"}[line]
             for key in ("Mf", "rho"):
@@ -88,6 +91,8 @@ def _parts(engine, state, r):
     p = {
         "incoming": incoming, "outgoing": outgoing, "transport": incoming - outgoing,
         "copy": r["uptake"] * r["m_transport"],
+        "uptake_clip": r["uptake"] - r["g_before_uptake_clip"],
+        "copy_clip": (r["uptake"] - r["g_before_uptake_clip"]) * r["m_transport"],
         "removal": -dt * engine.spec.k * r["Mf_growth"],
         "floor": (rho - np.maximum(rho, EPS)) * m,
         "write": np.broadcast_to(w * mp.eta_w * r["psi"], m.shape).copy(),
@@ -141,6 +146,15 @@ def _residuals(engine, st, after, r):
         dm += np.roll(face, 1, axis) - face
     test("divergence", r["transport"], dt * dm)
     test("rho_transport", st.rho + dt * drho, r["rho_transport"])
+    rt = r["rho_transport"]
+    u, v = (r[name + "_before_uptake_clip"] / np.maximum(rt, EPS) for name in ("U", "V"))
+    sigma = (u - v) / (u + v + EPS)
+    raw = dt * sp.g0 * rt * st.N * np.maximum(0., 1 - rt / sp.rho_max)
+    raw *= (1 + sp.beta * sigma) * (1 + mp.lam_plus * np.tanh(r["m_transport"].sum(axis=0)))
+    test("uptake_rate", raw, r["g_before_uptake_clip"])
+    test("uptake_projection", np.clip(raw, 0., np.maximum(st.N, 0.)), r["uptake"])
+    test("uptake_clip", raw + r["uptake_clip"], after.uptake)
+    test("copy_clip", raw * r["m_transport"] + r["copy_clip"], r["copy"])
     test("uptake", r["uptake"], after.uptake)
     test("nutrient", st.N - after.uptake, r["N_spent"])
     test("rho_growth", r["rho_transport"] + after.uptake, r["rho_growth"])
