@@ -2448,3 +2448,108 @@ WRITE B as a scoped methods-paper nucleus; HOLD synthesis C pending source audit
 ## EDL-ASTRA-FLAGSHIP-PAPER-01 — 2026-09-05: deliver bounded B
 
 The supplied September bundle is hash-verified and its eight commits/28 findings adjudicated. CCRA01 is a retrospective ordinal reanalysis, not an identified common mechanism or a source of extra B worlds. Deliver B as a complete computational assay case study; do not pool incompatible FDFLT/TBRT/CCRA architectures. Preserve the positive conditional erasure effect and the unmet local-access criterion, with uncertainty/RNG/material/mask limitations explicit. No new simulation campaign was executed. Four internal reviewer roles close reproducible objections against the final claim set; novelty remains specialized (indicative13/20). Correct the integrator's prior cost error from36 at760 to38 at789 by charging only actual forks. Publication/merge remains unauthorized. Exact next action: Tommy reviews the manuscript and decides whether to pursue a specialist submission.
+
+## MR00 · 2026-12-15 · retain separate accounts of both moving fields
+
+The owner commissioned an isolated development and exploratory pilot on PR35's verified C1c source.
+Admit this observer for the tested deterministic boundary and two-world lot only. Close the frozen
+inventory at 2/2. Keep the intact reference trajectory, signed projected changes on both branches,
+centered contrast, support and absolute field arrays alongside MSE. In these data nearly equal
+MSE reductions conceal markedly different projected amplitudes and causes of convergence.
+Do not classify historical restoration from this assay. Any such test requires a prospective
+paired-history design. [Evidence](../results/memory-restoration-00/pilot-01/README.md).
+No change to the original paper, previous STOPs or campaign permissions.
+
+## MR01 · 2026-12-15 · distinguish residual non-memory state from exterior Mf
+
+Close paired-01 on the two reused starts. Global erasure with writing enabled re-expresses
+a fast-channel contrast close to the locally erased contrast. With writing disabled,
+the slow-channel local contrast follows retained exterior traces under both synthetic backgrounds.
+Reserve mechanistic attribution of N for a prospective intervention. A first accounting of its
+direct contribution is explicitly post hoc. Preserve sign reversals and the reader's between-world
+overlap. No inference of history-independent decoding, autonomous repair or campaign reactivation.
+[Evidence](../results/memory-restoration-01/paired-01/README.md).
+
+## MR02 · 2026-12-15 · distinguish one-time nutrient alignment from continued forcing
+
+Use the paired per-site mean to remove the LR/RL nutrient difference at the global erase
+fork. This preserves the paired sum and common map while allowing later differential uptake.
+Use the concurrent erasure-only contrast as denominator. Keep the two reused starts separate.
+Close this lot after the planned two endpoints and identical replay. The remaining small
+difference in direct writing is associated with attractant. Isolating its effect requires a
+further intervention because it also drives transport. No campaign status changes.
+[Evidence](../results/memory-restoration-02/paired-01/README.md).
+
+## MR03 · 2026-12-15 · preserve the sign failure and the two sampling strata
+
+Keep the positive endpoint after the negative early response. Use same-world comparators
+and describe density sufficiency only under the paired conservative intervention. Start a
+V3 revision of the August preprint with a separate exploratory section. Preserve the historical
+decision, sample and interpretation. Verify provenance and disclosures before the author
+decides on deposit. [Evidence](../results/memory-restoration-03/paired-01/README.md).
+
+## 2026-12-15 · MR04 and portability
+
+Keep the original numerical guards and archived bytes. Stage verified inputs in a separate directory for Git checkouts. Distinguish compression from measurements and limit diagnostic tolerance to the three writing summaries. Treat [MR04](../results/memory-restoration-04/paired-01/README.md) as a test of the short-window readout on reused backgrounds. Neither small net interaction nor reversal identifies a unique feedback path.
+
+## 2026-12-15 · MR05
+
+Keep the failed 1% single-rate approximation and separate the post hoc two-rate construction from a future prediction. A common ending addresses last-side confounding but cannot exclude ordinary fading responses. [Evidence](../results/memory-restoration-05/paired-01/README.md).
+
+## 2026-12-15 · MR06
+
+Reject the fitted equal-share two-geometric-response summary at its frozen 1% precision. Retain the successful sign prediction in all 24 dependent cases and the failed precision in 10/24 cases. This is schedule extrapolation on six reused backgrounds, not validation on new worlds. It does not establish sequence recognition, two physical stores or autonomous restoration. Preserve all cases and exact replays. [Evidence](../results/memory-restoration-06/paired-01/README.md).
+
+## 2026-12-15 · deposited V2 continuity
+
+Use the exact Zenodo V2 archive, not the differing August antecedent, as the textual authority for historical claims in V3. Preserve the explicit selection-independence failure, the sufficiency boundary, the analyst-assigned and conditional availability mapping, the environmental-trail precedent and all historical numerical groups. Permit changes only where V3 clearly marks its new exploratory section, scope, limitations, availability and disclosure. [Audit](../paper/memory-restoration-v3/V2_TO_V3_AUDIT.json).
+
+## 2026-12-15 · independent MR06 signed-error arbitration
+
+Accept the independent MR05--06 recalculation at Claude commit `f172a886`
+after a separate direct recalculation from the six committed MR06 CSVs.
+Report signed as well as absolute error: all 12 earlier-comparison errors are
+positive (+0.6307% to +2.3860%), while middle errors range from -0.3412% to
++1.3005%. Describe the concentration of 9/10 failures in worlds 104--106 but
+do not explain it causally from six reused backgrounds. State that two fitted
+rates from two MR05 summaries are exactly identified and MR06 is the first
+out-of-fit test. This strengthens the negative quantitative interpretation;
+it does not authorize new worlds or a physical-store claim.
+
+## 2026-12-15 · standalone V2 authority and fail-closed release metadata
+
+Include the exact deposited V2 manuscript source and deposited licence map as
+isolated audit inputs in the V3 review package. Their hashes must match the
+public V2 archive; the official Zenodo record remains the authority. Keep PR35
+commit `298b670d` separate as C1c code provenance. Permit only the known V2,
+V1 and concept DOI strings in candidate metadata; record no V3 DOI and no
+deposit authorization. Do not describe later bundled code as covered by
+“applicable repository terms”: the PR43 tree has no root licence. Publication
+of the source archive remains blocked until Tommy establishes component reuse
+terms or selects a package boundary with explicit terms. This is a release
+qualification issue, not a scientific negative result.
+
+## 2026-12-15 · deterministic archive is a release gate
+
+Use stable, DOI-independent filenames for the V3 manuscript and source/data
+archive. Require unique lexically ordered relative ZIP paths, fixed member
+timestamps, exhaustive SHA-256 coverage, exact deposited-V2 provenance, no
+cache/build debris and less than 250 MB uncompressed. The archive builder must
+work both in the development tree and after fresh extraction by falling back
+to the final root PDF. Preserve the initial extracted-suite failure that found
+the missing fallback; accept the corrected candidate only after 165 tests and
+all 251 payload hashes pass from a new extraction. This gate concerns release
+integrity and does not alter any scientific claim or authorize deposit.
+
+## 2026-12-15 · independent X5 continuity findings
+
+Accept Claude's independent continuity report at commit `e90910c4` after direct
+comparison with the exact V2 source: 115/115 distinct historical numbers and
+the central caveats are present, while five of eight canonical historical
+commits, `V2_PROVENANCE_REGISTRY.json`,
+`V2_NUMERICAL_RECONCILIATION.csv`, three explicit out-of-scope mechanisms and
+part of the controller disclosure were omitted. Restore those traceability and
+scope details and protect them with the local continuity gate. Do not resolve
+the separate author-responsibility finding by text generation: the author review
+statement stays pending until Tommy actually reviews and accepts responsibility.
+

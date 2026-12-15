@@ -2,6 +2,28 @@
 
 | RUN ID | Date | Agent / role | Scope | Experiment ID | Start HEAD | End HEAD | Status | Journal path |
 |---|---|---|---|---|---|---|---|---|
+| SCHED-20261215-1655-007 | 2026-12-15 | integrator | final exact archive authentication and Claude closure | MEMORY-RESTORATION-V3-AUDIT | 31ed83ce | this checkpoint | CLOSED_AUTHOR_REVIEW_CANDIDATE_WITH_BLOCKERS, no observation | [journal](agent_journals/2026-12-15/1558_integrator_SCHED-20261215-1655-007.md) |
+| SCHED-20261215-0811-006 | 2026-12-15 | integrator | deterministic archive, extracted regression and X5 continuity review | MEMORY-RESTORATION-V3-AUDIT | de3c469 | 4336be65 + checkpoint | COMPLETE_AFTER_CAUGHT_REGRESSION, no simulation | [journal](agent_journals/2026-12-15/0811_integrator_SCHED-20261215-0811-006.md) |
+| SCHED-20261215-0707-005 | 2026-12-15 | integrator | standalone V2 continuity, metadata and licence audit | MEMORY-RESTORATION-V3-AUDIT | 04ce25e | 1c6e0d65 + checkpoint | COMPLETE_WITH_DECLARED_BLOCKERS, no simulation | [journal](agent_journals/2026-12-15/0707_integrator_SCHED-20261215-0707-005.md) |
+| SCHED-20261215-0611-004 | 2026-12-15 | integrator | independent MR05--06 arbitration and exact replays | MEMORY-RESTORATION-V3-AUDIT | 135c767 | a9400b02 + checkpoint | COMPLETE, reused data only | [journal](agent_journals/2026-12-15/0611_integrator_SCHED-20261215-0611-004.md) |
+| SCHED-20261215-0509-003 | 2026-12-15 | integrator | V3 claim-to-source and figure audit | MEMORY-RESTORATION-V3-AUDIT | 2c8ae24 | 635320ee + checkpoint | COMPLETE, no simulation | [journal](agent_journals/2026-12-15/0509_integrator_SCHED-20261215-0509-003.md) |
+| SCHED-20261215-0404-002 | 2026-12-15 | integrator | deposited V2 continuity and V3 archive | MEMORY-RESTORATION-V3-AUDIT | 9e49c3a | fdff61ae + checkpoint | COMPLETE, no simulation | [journal](agent_journals/2026-12-15/0404_integrator_SCHED-20261215-0404-002.md) |
+| SCHED-20261215-0310-001 | 2026-12-15 | integrator | held-out schedules, V3 and archive | MEMORY-RESTORATION-06 | a354e43 | faa55977 + checkpoint | COMPLETE_NEGATIVE_AT_1PCT, 6 reused | [journal](agent_journals/2026-12-15/0310_integrator_SCHED-20261215-0310-001.md) |
+| MR05-20261215 | 2026-12-15 | integrator | matched tails and V3 | MEMORY-RESTORATION-05 | 614da96 | journal commit | COMPLETE, 6 reused | [journal](agent_journals/2026-12-15/0258_integrator_MR05-20261215.md) |
+| MR05-READ | 2026-12-15 | reader | crossed schedules | MEMORY-RESTORATION-05 | 614da96 | 8efe61d | COMPLETE | [journal](agent_journals/2026-12-15/0259_reader_MR05-READ.md) |
+| MR04-20261215 | 2026-12-15 | integrator | paired interaction, portable replay, V3 | MEMORY-RESTORATION-04 | 6452c51 | journal commit | COMPLETE, 4 reused | [journal](agent_journals/2026-12-15/0231_integrator_MR04-20261215.md) |
+| MR04-READ | 2026-12-15 | reader | endpoint cross-check | MEMORY-RESTORATION-04 | 556d8ad | 1e2de0d | COMPLETE | [journal](agent_journals/2026-12-15/0242_reader_MR04-READ.md) |
+| MR03-READ | 2026-12-15 | reader | decimal reconstruction | MEMORY-RESTORATION-03 | 6452c51 | 556d8ad | COMPLETE | [journal](agent_journals/2026-12-15/0233_reader_MR03-READ.md) |
+| MR03-20261215 | 2026-12-15 | integrator | matched fields, replay and V3 | MEMORY-RESTORATION-03 | 860c8cf | MR03 journal commit | COMPLETE, 2 reused and 4 new | [journal](agent_journals/2026-12-15/0204_integrator_MR03-20261215.md) |
+| MR03-PHYS | 2026-12-15 | physics | independent c budget | MEMORY-RESTORATION-03 | 860c8cf | 88c8fb1 | COMPLETE, 6 tests | [journal](agent_journals/2026-12-15/0205_physics_MR03-PHYS.md) |
+| MR03-REF | 2026-12-15 | provenance | V2 and source check | MEMORY-RESTORATION-03 | 860c8cf | 88c8fb1 | COMPLETE | [journal](agent_journals/2026-12-15/0205_provenance_MR03-REF.md) |
+| MR02-20261215 | 2026-12-15 | integrator | nutrient intervention and replay | MEMORY-RESTORATION-02 | 775c304 | PR43 MR02 journal commit | COMPLETE, 2 reused pairs | [journal](agent_journals/2026-12-15/0149_integrator_MR02-20261215.md) |
+| MR02-ORACLE | 2026-12-15 | oracle | independent first update | MEMORY-RESTORATION-02 | 775c304 | f7adbd5 | COMPLETE, 7 tests | [journal](agent_journals/2026-12-15/0149_oracle_MR02-ORACLE.md) |
+| MR01-20261215 | 2026-12-15 | integrator | paired schedule assay and replay | MEMORY-RESTORATION-01 | c3b61d1 | PR43 MR01 journal commit | COMPLETE, 2 reused starts | [journal](agent_journals/2026-12-15/0116_integrator_MR01-20261215.md) |
+| MR01-PHYS | 2026-12-15 | physics reviewer | cross and readout critique | MEMORY-RESTORATION-01 | c3b61d1 | bef8d47 | COMPLETE, static | [journal](agent_journals/2026-12-15/0117_physics_MR01-PHYS.md) |
+| MR00-20261215 | 2026-12-15 | integrator | passive ledger, controls, pilot and replay | MEMORY-RESTORATION-00 | 298b670 | PR43 journal commit | COMPLETE, 2/2 | [journal](agent_journals/2026-12-15/0053_integrator_MR00-20261215.md) |
+| MR00-CKPT-20261215 | 2026-12-15 | checkpoint reviewer | C1c serialization | MEMORY-RESTORATION-00 | 298b670 | 5c2b514 | COMPLETE, DEV | [journal](agent_journals/2026-12-15/0055_checkpoint_MR00-CKPT-20261215.md) |
+| MR00-PHYS | 2026-12-15 | physics reviewer | isolated analytical controls | MEMORY-RESTORATION-00 | 298b670 | 5c2b514 | COMPLETE, DEV | [journal](agent_journals/2026-12-15/0055_physics_MR00-PHYS.md) |
 | RUN-20260710-0343-001 | 2026-07-10 | primary / integrator | repository, scheduler, vertical slice, baseline | BASELINE-COREV0-20260710-001 | UNBORN | IN_PROGRESS | PARTIAL | `docs/agent_journals/2026-07-10/0343_main-agent_run-001.md` |
 | RUN-20260710-0343-HIST | 2026-07-10 | historical audit | read-only branch/commit/tests/artefacts | HIST-EXP01-9992e6c | UNBORN | UNBORN | COMPLETED | `docs/agent_journals/2026-07-10/0344_historical-audit_RUN-20260710-0343-HIST.md` |
 | RUN-20260710-0343-PROT | 2026-07-10 | protocol audit | false-positive/negative and acceptance gates | NONE | UNBORN | UNBORN | COMPLETED | `docs/agent_journals/2026-07-10/0347_protocol-audit_RUN-20260710-0343-PROT.md` |
@@ -39,3 +61,4 @@
 | EDL-ASTRA-FLAGSHIP-AUDIT-01 | 2026-09-05 | independent existing-data audit | FDFLT01 53/192 and B core verified; OMLDCT03 inconclusive; CCRA missing | FLAGSHIP_NOT_YET_JUSTIFIED | audit/edl-flagship-01/README.md |
 
 | EDL-ASTRA-FLAGSHIP-PAPER-01 | 2026-09-05 | primary + four internal review roles + September auditor | complete bounded B paper, existing-data reconstruction, source recovery/erratum | NO_NEW_WORLDS | bcf352e9 -> delivery commits on PR35 | FLAGSHIP_CLAIM_NOT_SUPPORTED_BUT_B_DELIVERED | paper/causal-persistence-ownership-01/README.md; docs/agent_journals/2026-09-05/flagship-paper-01.md |
+

@@ -1,0 +1,166 @@
+{
+  "arms": [
+    "base",
+    "N",
+    "c",
+    "Nc",
+    "rho",
+    "uv",
+    "null"
+  ],
+  "benchmark": {
+    "data_bytes": 494827,
+    "plan_sha256": "7e3b1641fe215af1436e304d4dc3609eb239fbb0382f784f5a01577f73534de5",
+    "seconds": 5.017599232000066
+  },
+  "bindings": {
+    "mr00": {
+      "73125101": "7728c6e62bfb5edc6caaebfc06aa63bac1343d8819a2bf9f84c2616c848f5efc",
+      "73125102": "f560f754e364cd2998ebc3b249d4c5aae7bbe9a092e429aa0800714dab64ea8f"
+    },
+    "mr01": {
+      "73125101-off.json.gz": "0e289951a298edbe6aa8e77b39b9c907db8854fe23f16d3ae875ec1ead97ecdc",
+      "73125101-on.json.gz": "ab5e244c118e0105d3c39d0c74c822dd82d21b838be7130dc3db801518739045",
+      "73125101.json": "adcb6078e050d8a007b3666f04f8bfa34bfe4439b3c246e0f00fef57eb7b310a",
+      "73125102-off.json.gz": "2dd70b5367463f507019c4ce33a02eaa44898c4c8211d81a8777114d5891896d",
+      "73125102-on.json.gz": "aaf426a69cb7af08c817d159f14df1f1b6224beae260e110d93359fc1ef3d68d",
+      "73125102.json": "3653e892e3a9f02e17e29e88bf9f90700d2f7ed25bef926c404f30dd9855c0ba"
+    },
+    "mr02": {
+      "73125101-off.json.gz": "45a03bc2de14f2df3b65efc0634f5307d5676c24ec4419303583f86ba215ff66",
+      "73125101-on.json.gz": "b5b2db449dc9bfee5908c9272cc59d81e3c17f99a5aabf10b8704cd546c2ecc8",
+      "73125101.json": "c08ceb3e49ac709fddaf0f2f3bf09c8581c136fb96396136d4b81a0dd9136dbd",
+      "73125102-off.json.gz": "7dbdcc5614b43fa2d3a56590ba31751d92d4871ed40c796fa83bd7ef14766fca",
+      "73125102-on.json.gz": "9cb6f4012d98986aaf1b14581a3c54899aa139e95d4c63dcebc629edda676cef",
+      "73125102.json": "3eaccad577e863f9216291c69a44e06b58b85eff85a33ff212c16750a0e53ad0"
+    }
+  },
+  "cadence": 1,
+  "checks": "abs(error) <= 1e-12 + 1e-10*abs(reference). Byte comparisons of native and observed, null states from step one, prior MR02 controls on reused pairs. Keep any loss of nine-site support and withdraw interpretation for that world. Stop on first technical failure, nonpositive density at fork (<=1e-12) or cap. Keep pending IDs. No rerolls or replacements.",
+  "code": {
+    "mr00": {
+      "__init__.py": "a7c5e7e08f88740f96500815449bf5027e2029783ccabfa45bd1401c1a6cccbd",
+      "audit.py": "826e48e5336ead2986c7e4d0eb8ba856c413b29a4c25bde3a12f3a4d6802c69c",
+      "checkpoint.py": "21b25eea39be2ae57afa42a2624b100e68cade9057a94ed3f61bf3487180a0ae",
+      "comparison.py": "ac3e887089a46b7da35fd0ac4deca8f47d0c70cd33bc630049c94b62d01640ec",
+      "ledger.py": "e3c7578c9f95c845d51ff3fd80c498aec9f6f458eac6b90b3f0619b26b08b362",
+      "pilot.py": "11a8201c715339dd672b141191c9133f24a0c66e0a3cfae89b4866ffbf4f79ce",
+      "source.py": "1aefbffc0526ef36f500ba64a2e0656c34cc300f02868464e0597e90f496e420",
+      "test_checkpoint.py": "cc2c4b9d67a3f10622b39e39c97bda932edf04fbae52a6576edd8e26e9ea0a6f",
+      "test_comparison.py": "7fe89d94906842198f47fccbc90d78a939964f88502a7dc8100374da33466355",
+      "test_physics.py": "5efe3c2e6eb9bbcddef88febac7e99a2af91dcb68b76ec6c1b1c9916d7216bf9",
+      "test_pilot.py": "4f62813fa71ebe30bef0c27649e1aec8d1043aa9628296c1de91fac5fd20168f"
+    },
+    "mr01": {
+      "__init__.py": "8a5efcddc1532b97e5853f6c51bac07fa6a6ea0d8e7be1c771b8a913a990db69",
+      "audit.py": "b623a2ca50da253042f2e7fb1b68a0cfd7ee5f02a8ae5e335df7581719e390b3",
+      "design.py": "2130a876b3025d28c354ceb85b8642583a0ffa32acd8f50f72284cedb9862ead",
+      "pilot.py": "9823ba6c58c7a363d4404a562ec6f7208cde92f4dec377223846d0e96be0cac3",
+      "test_design.py": "a0a6f798d18ed14ed0a1d996d6cfb486cb681dd4c4c899ea2a197f3f646481b1"
+    },
+    "mr02": {
+      "__init__.py": "666fdb9414a89aac982d3db13b0114e62018d4c33f92795eb9c6f3da13a5232a",
+      "audit.py": "0116f1bd35e5eb8b8246e8be3e9098e5d3491d47d05e6f4d6f2472727a8b36be",
+      "intervention.py": "f22cd8183abb5128723ad8bcc5011f1f43c25122b9779e839630b0fd50697973",
+      "oracle.py": "5a16751647b16de2134d587fcf7487de5a0c90a9ef3bfe82198bbaf493b77f52",
+      "pilot.py": "32ab936449dbb1834055262c379eef87845b61cea1466b93e953c986645b1f3d",
+      "test_intervention.py": "8f4800f7708efdefb9dd0aae6211119d91bcba38bcd75137c7dadaf00a85dddd",
+      "test_oracle.py": "3eb68a22aa2ac41af4e6851f37d9c6b1952c7f5e537ff60b266c4061b5ac39f9"
+    },
+    "mr03": {
+      "__init__.py": "67eb674376d3853770fbc18944c4c73c8a037fde2adc19233a1fdb074249f312",
+      "audit.py": "92110e2a5860191a8f39ef5b35bc8bc5046ba5cc41964300e5e7380e96d2d322",
+      "design.py": "e38a7589621af7824a23f19a363b9212ee11b58c23318981924e2ece55f01ff0",
+      "physical.py": "7b34d2b850cf2007b87f501768a236f0c170a393a4fe67a12cf71d7eeaecdc22",
+      "pilot.py": "8ba6e06eb359cd4d654d3ee447870613ed154719914f71b3e5e09c11a6419fd5",
+      "test_design.py": "899b410285eeff6b68f5b28633f054730cf1dd30fb2d8e07007bc2d013a275ee",
+      "test_physical.py": "b608d18475f83c900c49ae2b91d6eafef1b2e1efab110c81e1a94c34bf5a53f8",
+      "test_run.py": "6c1da1f09ba9a351fd16f0f14a3ba01945ecda43aab34a87db8d7cffc6994273"
+    },
+    "secant": "b4fb8e37b8a5863c51eb54b7498f3c7363bce4bad75994c01cd069a7b33849b7"
+  },
+  "development": "79 targeted tests including 20 new. DEV 73125001 only and synthetic fixtures. DEV +1 Nc contrast near numerical zero, +2 and +3 negative with writing active, rho-only similar. This informed predictions. No target Nc runs seen.",
+  "drive": "Generate four fresh starts by seed_world, 800 unforced MEM_INTACT steps each. Reuse earlier MR00 starts for the first two. MR01 nine-site patch at density maximum fixed at 800, 16 left then 16 right vs reverse, dose .03 per site, four symmetric .015 per side then eight free updates. At 844 clear both Mf globally. No subsequent drive, clamps or physics changes. Same eta_w=.015 or zero within every pair.",
+  "environment": {
+    "capsule": "6b68184185d6225a1cfbae7d175fcf06609e17d0d81ebd38b4af8475513a2884",
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "memory": {
+      "D_m": 0.01,
+      "eta_d1": 0.35,
+      "eta_d2": 0.006,
+      "eta_t": 0.01,
+      "eta_w": 0.015,
+      "k_exp": 1.0,
+      "k_up": 1.0,
+      "lam_minus": 0.15,
+      "lam_plus": 0.25,
+      "n_comp": 2
+    },
+    "numpy": "2.3.5",
+    "physics": {
+      "D_N": 0.5,
+      "D_c": 0.68,
+      "D_int": 0.008,
+      "D_rho": 0.07778,
+      "F": 0.02421,
+      "K": 0.5,
+      "N0": 1.0,
+      "a": 2.0,
+      "beta": 0.1,
+      "c_sat": 1.0,
+      "chi0": 9.5,
+      "delta": 0.06909,
+      "dt": 0.1,
+      "g0": 0.06154,
+      "k": 0.02588,
+      "rho_max": 1.0,
+      "s": 0.2,
+      "size": 64,
+      "tau": 0.2
+    },
+    "python": "3.12.16",
+    "source": "06fd9524f5c7ffb329ee850a10bd9959f2f0bde5",
+    "tracer": {
+      "n_spatial": 4,
+      "n_temporal": 8,
+      "tau_feed": 200
+    }
+  },
+  "estimate": "Single DEV 3-step series 5.02 s, 494827 bytes. Conservative linear extrapolation 6 x 16/3 gives 161 s and 15.9 MB per run. DEV audit verified 84 transitions. Audit is a separate exact replay only.",
+  "experiment": "MEMORY-RESTORATION-03 / paired-01",
+  "interventions": "One-shot per-site paired means of neither field (base), N only (N), c only (c), or both (Nc). After Nc, rho retains each density with common density-weighted U/rho and V/rho. uv has common density and half-difference donor transfer of U,V at donor concentrations. It attenuates the internal gap by min(rho)/mean(rho). null uses pair means of rho,U,V. Common density uses mean cohort partition. Incoming previous uptake never edited. Keep all per-cell pair sums. Separate sham recomputes proposed external fields and writes originals. Compare every full NPZ and ledger digest to base. Deduplicate after equality.",
+  "max_bytes": 32000000,
+  "max_seconds": 240,
+  "new": [
+    73125103,
+    73125104,
+    73125105,
+    73125106
+  ],
+  "parent_commit": "860c8cf017e8a599c3127c675214342e6c5ab450",
+  "predictions": [
+    "At +1 with Nc, no direct N or c writing gap. Mean uptake can still differ. The two channels coincide per site. For matched c, delta c(+1)=0.02 times entering delta rho. Predict full first-step memory and uptake independently.",
+    "At +1 with Nc expect an absolute numerical tie in the signed patch contrast (1e-12). By +16 with writing on, expect negative Nc contrast in both channels, with smaller magnitude than N only. Preserve all signs, ties and departures. Expect 0 < N < base at +16. Check c only against base without a directional claim.",
+    "At +16, expect rho-only contrast with same sign as Nc and larger magnitude than uv-only in each world/channel. Compare rho minus Nc and uv separately, without treating nonlinear interventions as additive. Null coincides exactly from +1. Writing off keeps both Mf zero everywhere."
+  ],
+  "question": "After global erasure and one-shot cancellation of both external field differences, does the signed paired memory contrast reappear, and do density differences alone suffice under a conservative composition control?",
+  "readout": "Primary signed delta = (right column mean minus left column mean in LR) minus same in RL in each channel. At +1,+2,+16 report all arms. At +16 report N/base and Nc/N, signed and absolute ratios, incremental Nc minus N and four-arm interaction Nc minus N minus c plus base. No ratios at comparator magnitude <=1e-12 or any support loss. Track RMS of paired fields, spatial patterns, each operation and first-step inputs. No ratios interpreted as memory fractions. Secant writer contributions are accounting only.",
+  "scope": "Two previously viewed pairs (MR02 base and N paths known). Four new starts fixed before any new run. Keep both strata separate. No probability estimates, independent decoder, threshold search or population claim. 6 original worlds total since MR00. Historical studies and Route E excluded.",
+  "seeds": [
+    73125101,
+    73125102,
+    73125103,
+    73125104,
+    73125105,
+    73125106
+  ],
+  "seen": [
+    73125101,
+    73125102
+  ],
+  "source_commit": "88c8fb1d01b12a78469d7f2cd70cdd8062b0d5e6",
+  "status_at_freeze": "EXPLORATORY_NOT_RUN",
+  "steps": 16,
+  "storage": "Store complete t800 checkpoints and every step's patches, contrasts, field RMS, signed contributions, SHA-256 of NPZ states with residuals and of full ledgers. Reconstruct from checkpoints during replay. No separate NPZ archive required."
+}

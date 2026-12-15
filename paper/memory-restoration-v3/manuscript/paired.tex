@@ -1,0 +1,351 @@
+\section{What returns after global erasure?}
+\label{sec:paired}
+
+The turnover assay asks whether an existing representation affects subsequent
+uptake. A different question arises if one observes a spatial contrast after
+that representation has been erased. Which differences between histories are
+sufficient to write the contrast again? We examine this question in a separate
+exploratory series on the C1c implementation. The cohort, dose schedule,
+measurement region and outcome all differ from the turnover assay. Its original
+decision remains unchanged.
+
+\subsection{Two histories at a fixed site}
+
+In two initial worlds we first erased the memory of a small region.
+The error relative to an intact clone could fall when the intact signal
+decayed or when neighbouring values spread into the region. We therefore
+changed the readout from a distance to an intact clone to a signed difference
+between two explicitly assigned histories. Global erasure also removes the
+exterior reservoir in both channels.
+
+At step 800 of a $64\times64$ periodic world, we fixed a $3\times3$ square
+centred on the highest density. Two copies received the same total imposed dose.
+In LR, we added 0.03 units of nutrient per site and step to the three sites of
+the left column for 16 steps, then to the right column for 16. RL received
+the reverse sequence. Both then received 0.015 per site on both outer columns
+for four steps, followed by eight unforced steps. Imposed dose does not fix
+consumption. This comparison confounds order with spatial recency.
+The readout uses exactly the two stimulated columns, so its alignment with
+the input was chosen by design.
+
+At step 844 we set both extensive memory fields to zero on the entire grid.
+For each channel, let $S(m)$ be the mean concentration on the right column
+minus the mean on the left. The outcome at lag $h$ is
+\[
+  D_h=S(m^{LR}_{844+h})-S(m^{RL}_{844+h}).
+\]
+Its sign refers to this coordinate convention. The centre column contributes to
+the stored spatial pattern and support check, with zero weight in $S$. The
+same nine sites are required to stay occupied. The window does not follow a
+moving body. We ran 16 free updates after each intervention, recording every
+step with ordinary writing and separately with writing disabled in both copies.
+
+\subsection{A return in one channel and a reversal in the other}
+
+In worlds 101 and 102 (seed suffixes), the fast contrast just before
+erasure was 1825.31 and 1836.13 in millionths of concentration. With
+writing on, the corresponding values 16 steps after global erasure were
+773.75 and 773.48, or 42.39\% and 42.13\% of the starting contrast.
+The slow contrast changed from $-957.54$ and $-929.61$ to $+1049.27$
+and $+1049.03$. A large absolute amplitude can thus accompany a reversal.
+When we matched only the nutrient maps at erasure, the absolute contrast
+at $+16$ fell by 99.58--99.62\% across the two worlds and two channels
+relative to contemporaneous erasure alone. This comparison uses a
+different denominator from the pre-erasure ratios above.
+
+\subsection{Removing field differences once}
+
+At the fork we either left both external fields unchanged, or gave both
+histories the same paired mean at each lattice site for $N$, $c$, or both.
+These four conditions are denoted $B$, $N$, $c$ and $Nc$. The paired sum is
+conserved for each field at each site. A common map can still vary over space.
+The two histories evolve independently after that operation. Unlike the
+nutrient reset in the earlier feeding assay, the intervention preserves the
+spatial pattern shared by the pair. It changes both histories, so the resulting
+effect is specific to this joint intervention.
+
+Three constructed comparisons start from $Nc$. In the density comparison
+we retain each density but give both copies the common local concentrations
+$(U_L+U_R)/(\rho_L+\rho_R)$ and $(V_L+V_R)/(\rho_L+\rho_R)$, using $L,R$
+as shorthand for LR and RL. Multiplication by each original density
+preserves the paired extensive totals. In the composition comparison we
+equalize density by moving half the gap at the denser copy's composition.
+This conserves the paired amounts while attenuating each local concentration
+difference by $\min(\rho_L,\rho_R)/\bar\rho$. The full physical null averages
+both densities and both extensive internal fields. For equal densities we
+average the passive cohort partitions as well. Previous uptake is overwritten
+by the next update. These constructions test sufficiency in specified
+backgrounds. They do not partition a nonlinear response into additive causes.
+
+\subsection{Checking the first update against the equations}
+
+Let $g$ denote the current amount consumed during a step and $N_{\rm in}$
+the nutrient field before consumption. Both writing gains are one.
+The writing rule uses $N_{\rm in}-g$ and the uptake deviation $g-\bar g$.
+The two local occurrences of $g$ cancel. After global erasure, the
+concentration on a living site after the first update therefore satisfies
+\[
+  m_1'=m_2'=0.0015\tanh(N_{\rm in}-c_{\rm in}-\bar g).
+\]
+The mean is over the post-growth, post-removal living set. Even for common $N$
+and $c$, a difference in this mean can interact with spatial differences in the
+slope of $\tanh$. A small signed contrast need not be identically zero.
+
+Let $\Delta$ mean LR minus RL, site by site. With $c$ matched and equal
+channels in each copy at the first update, the attraction field obeys
+\[
+  \Delta c_{+1}=\Delta t\,s\,\Delta\rho_0=0.02\,\Delta\rho_0 .
+\]
+This follows because production uses the entering density, the memory
+difference inside its feedback is zero, and the two copies have identical
+initial diffusion and decay terms. For $N$ matched, consumption also creates
+$\Delta N_{+1}=-(1-\Delta t F)\Delta g-\Delta t D_N\nabla^2\Delta g$.
+Consequently a one-time match allows the physical differences to reappear.
+These identities alone do not predict the sign at step 16.
+
+\subsection{Six paired backgrounds and a failed prediction}
+
+Seeds 73125101 and 73125102 had been seen in the preceding experiments.
+We fixed four further seeds, 73125103--73125106, before evaluating any of
+the new joint interventions. A separate development trajectory
+(73125001) informed the directional prediction. The frozen manifest specified
+a numerical tie at $+1$ ($|D|\leq10^{-12}$) and a negative $D$ at $+16$
+under $Nc$. We observed the tie in every world and channel. At $+2$ all
+contrasts were negative, ranging from $-0.01557$ to $-0.01212$ in millionths
+of concentration. \textbf{The prediction at $+16$ failed in every world.}
+The contrasts became positive. Descriptively, the first positive values after
+the negative phase occurred between steps 10 and 14 across the two channels.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{\textbf{Signed contrast at step 16 with writing enabled.} All entries
+are in millionths of concentration. Each pair of rows belongs to one world.
+The horizontal division separates reused from new starts. $\rho$ retains
+density differences with matched internal concentrations. $uv$ retains
+attenuated internal differences at common density. The physical null is
+exactly zero throughout.}
+\label{tab:mr03}
+\makeatletter\let\inputrows\@@input\makeatother
+\begin{tabular}{rlrrrrrr}
+\toprule
+Seed suffix & Channel & $B$ & $N$ & $c$ & $Nc$ & $\rho$ & $uv$\\
+\midrule
+\inputrows values.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+Among the four new starts, matching $N$ alone left 0.260--0.421\% of the
+concurrent erasure-only contrast at step 16. Matching both fields left
+0.0131--0.0501\% of that same comparator. Relative to $N$ alone, the
+jointly matched contrast was 4.83--11.91\%. Across the two reused starts
+these three ranges were 0.385--0.417\%, 0.0297--0.0526\%, and
+7.70--12.72\%, respectively. These are ranges of paired ratios over the
+two channels, not estimates of a retained fraction of information.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.98\linewidth]{../../../results/memory-restoration-03/paired-01/contrast.png}
+\caption{\textbf{The direction changes with lag.} Each curve describes one
+pair of histories. The vertical scale changes by row. All panels use the same
+fixed spatial contrast. At step 16 the density comparison closely reproduces
+the small residual in the bottom row (Table~\ref{tab:mr03}).}
+\label{fig:mr03}
+\end{figure}
+
+\subsection{Why a small contrast can reverse}
+
+For each of the four new starts, retaining density differences while matching
+both internal concentrations reproduced the $Nc$ endpoint to within 0.90\%
+relative error in each channel. When densities were matched and only attenuated
+internal differences remained, the largest absolute endpoint was below
+0.00188 millionths of concentration. Its sign varied.
+A post hoc check of the attenuation factor in the composition comparison
+gave a minimum of 0.99988 across the 54 measured sites at the fork
+(six worlds, nine sites each). Almost all of the original internal difference
+was therefore preserved locally. This bound applies only in the window.
+The density comparison retained the grid-wide density-difference map.
+That map was sufficient under this construction. We cannot localize the
+source to the measured square or uniquely explain the amplitude across worlds.
+
+A post hoc inspection of the signed concentration balance illustrates the
+change of sign. For the fast channel of the first new world (103), at $+2$
+the cumulative writing difference was $-0.0068$ and transport contributed
+$-0.0088$ in millionths. At $+16$, cumulative writing was $+0.7869$,
+transport $-0.4241$, forgetting $+0.0045$ and the combined smoothing terms
+$+0.0206$, leaving $+0.3878$ before rounding. A positive contribution from
+forgetting can occur when the preceding contrast is negative. The accounting
+describes the realized trajectories and does not isolate a causal pathway by
+itself.
+
+\subsection{Integrity checks and scope of the field comparisons}
+
+The experiment used a short development benchmark to set a 240-second
+and 32 MB ceiling. The observed run took 76.74 seconds. No seed was
+replaced. The six worlds completed without loss of support. Both memory fields stayed
+exactly zero everywhere when writing was disabled. A sham that computed the
+paired means and wrote the original values reproduced the control states and
+ledgers. The two reused $B$ and $N$ paths matched the preceding experiment at
+every step. A separate scalar implementation predicted first-step uptake and
+memory. We checked concentration and extensive balances separately at every
+site against $10^{-12}+10^{-10}|\mathrm{reference}|$. The maximum absolute
+concentration residual was $5.21\times10^{-18}$ or less. All 2,688 non-sham
+transitions were replayed and compared using state and operation digests. A separate decimal reader reconstructed the
+contrast columns in all 408 time-series rows and all 72 numerical entries
+in Table~\ref{tab:mr03} from the archived local concentrations. This is a
+check of the same data. The three diagnostics used to decompose writing
+can vary slightly with vector instructions. A separate portability check
+applies the stated numerical tolerance to those diagnostics only, keeping
+state and ledger hashes exact. Recompression may change a file digest
+without changing the enclosed measurements.
+
+The four new backgrounds are the sampling units for the fresh comparison.
+Channels, arms, times and histories are dependent within each world.
+A paired contrast cannot identify an unknown history in a new world.
+The engineered drive rewrites a small contrast from residual physical
+differences. Autonomous repair and exclusive ownership remain open.
+
+\subsection{Can fresh writing cancel a surviving trace?}
+
+A post hoc observation in worlds 101 and 102 suggested a test on the other
+four backgrounds. Their erased trajectories were already known. We fixed
+the prediction before computing their intact trajectories. For this comparison
+we left the physical fields unchanged at the fork. Let $A$ denote intact
+memory with writing on, $T$ intact memory with writing off, $W$ global
+erasure with writing on, and $Z$ global erasure with writing off. Each
+symbol denotes the same signed contrast $D$ in its own evolving pair.
+We predicted that at $+16$, in both channels of every world,
+\[
+ I=A-T-W+Z,\qquad
+ q=\frac{|I|}{\min(|T|,|W|)}\leq 0.01 .
+\]
+Loss of support or a denominator at or below $10^{-12}$ precluded a pass.
+Dividing by the smaller component makes the comparison informative even
+when the intact contrast is close to zero.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{../../../results/memory-restoration-04/paired-01/rewrite.png}
+\caption{\textbf{The same operation has opposite consequences across channels.}
+Each line represents a paired background (103--106). Some lines overlap.
+In the fast channel the two contributions have the same sign. In the slow
+channel new writing opposes a persisting negative trace. The erased control
+without writing is zero throughout.}
+\label{fig:rewrite}
+\end{figure}
+
+All four worlds retained support. Across their eight dependent endpoints,
+$q$ ranged from 0.0787\% to 0.1399\%. As a spatial check we replaced each
+contrast by its nine-site vector of LR minus RL concentrations and each
+absolute value by a root mean square. This secondary ratio ranged from
+0.0782\% to 0.1405\%. The small interaction therefore also holds across the
+patch at this scale. Each erased trajectory matched its earlier record.
+We replayed 512 transitions and 256 sham controls.
+
+The slow channel in world 103 illustrates the cancellation
+(Figure~\ref{fig:rewrite}). In millionths, $T=-1029.03$, $W=1049.11$,
+$Z=0$ and $I=-0.81$, leaving $A=19.27$. Across worlds 103--106, the
+erased fast contrast reached 40.28--42.68\% of its pre-erasure value.
+The slow contrast reversed sign in all four. The fast response after
+erasure alone varied little across these backgrounds, consistent with a
+strong common drive. We tested one schedule.
+
+The near-additivity applies to this readout over this short interval. The
+trajectories can diverge physically. Memory affects consumption as well as
+attractant production, so a small net interaction cannot bound the individual
+feedback paths. These four reused worlds add no independent sampling units.
+
+\subsection{Does the first pair of pulses still matter?}
+
+The original comparison confounded early order with the last side
+stimulated. We reused all six worlds and changed only the schedule.
+Each letter now stands for eight steps of unilateral input. We crossed
+the order of the first two blocks with the order of the last two, then
+applied the same four bilateral and eight unforced steps as before.
+Each sequence delivers the same total at every stimulated site.
+We erased both memory maps at step 844, leaving all physical fields
+unchanged. Let $a,b,c,d$ denote $S$ at $+16$ with writing enabled under
+LRLR, LRRL, RLLR and RLRL, respectively. Define
+\[
+ E_1=a-c,\quad E_2=b-d,\quad E=(E_1+E_2)/2,\quad
+ L=((a-b)+(c-d))/2 .
+\]
+Each early comparison shares the last 28 input steps before erasure.
+$L$ averages the effect of exchanging the late blocks while holding the
+early blocks fixed. We predicted $E_1,E_2>10^{-12}$ and $E<L$.
+
+All six worlds met this prediction in both channels. In millionths of
+concentration, $E$ ranged from 97.86 to 100.94 in the fast channel and
+131.32 to 135.41 in the slow channel. The paired ratio $E/L$ was
+30.79--30.91\% and 30.25--30.37\%, respectively. The last stimulated
+side alone cannot account for this contrast. Earlier exposure can still
+matter through ordinary recency weighting. The ratio compares two
+interventions and has no interpretation as a fraction of information.
+
+\paragraph{A quantitative recency check.}
+Consider an additive response to signed blocks with weights proportional
+to $(r^3,r^2,r,1)$, $0<r<1$, from earliest to latest. Then $E/L=r^2$.
+The known contrast $B$ between LLRR and RRLL from the original schedule
+must satisfy $B/L=(1+r)^2$. We fixed a 1\% relative tolerance for
+this approximation before running the four new schedules. This was
+a consistency check against a known reference. The predicted
+$L(1+\sqrt{E/L})^2$ exceeded $B$ by 2.411--2.475\% across the 12
+dependent comparisons. All missed the criterion. All 24 histories
+retained support and the 1,536 transitions and 768 sham controls replayed.
+
+\paragraph{Why this failure does not establish sequence recognition.}
+As a post hoc counterexample, allow two geometric responses, each
+contributing half of $L$. Set $v=E/L$ and $u=(B/L-1-v)/2$.
+The two rates per eight-step block $u\pm\sqrt{v-u^2}$ were admissible
+for every comparison (approximately 0.35 and 0.70). A forward calculation
+with these fitted rates reproduces the three summaries $E,L,B$ by
+construction. It predicts $E_1-E_2=0$, whereas the absolute observed
+difference was 0.0145--0.1072 millionths. The example neither explains
+the full data nor identifies two physical stores. Testing its predictions
+on a different schedule would be more informative than fitting further
+rates to these summaries.
+
+\subsection{An out-of-fit test of the two-rate construction}
+
+We next fixed the two rates separately for every world and channel and made
+predictions before computing three balanced six-block schedules. LLRRLR and
+LRLRLR share their final three unilateral blocks; LRLRLR and RLLRLR share
+their final four. All three then received the same four bilateral and eight
+unforced steps. Global erasure occurred at step 860. No physical field was
+matched at the fork. This test reuses the same six backgrounds and parameter
+set, so it tests extrapolation across schedules rather than worlds.
+
+Let $r_1,r_2$ be the two rates fitted above and retain the observed MR05 late
+contrast $L$. The constructed model predicts
+\[
+ P_{\mathrm{middle}}=\frac{L}{2}(r_1^3+r_2^3),\qquad
+ P_{\mathrm{early}}=\frac{L}{2}(r_1^4+r_2^4).
+\]
+With two fitted rates determined from two MR05 summaries, this construction is
+exactly identified there; MR06 is its first out-of-fit test. We define signed
+error as $(\mathrm{observed}-P)/P$.
+We froze two requirements for every world, channel and comparison: the
+observed contrast must be positive and its relative error from $P$ no greater
+than 1\%. There was no pooled rescue rule.
+
+All 24 contrasts were positive. The accuracy requirement passed in 14 of 24
+cases and therefore failed overall. The middle comparison ranged from 62.71
+to 85.05 millionths of concentration, with relative errors from 0.0053\% to
+1.3005\%. The earlier comparison ranged from 42.03 to 56.70 millionths, with
+errors from 0.6307\% to 2.3860\%. The sign and approximate scale transferred,
+whereas the specified precision did not. All six worlds retained support.
+More specifically, all 12 earlier-comparison signed errors were positive,
+spanning $+0.6307\%$ to $+2.3860\%$: within this construction, the oldest
+blocks contributed more than predicted. Middle-comparison signed errors
+ranged from $-0.3412\%$ to $+1.3005\%$. Nine of the ten accuracy failures occurred in worlds 104--106, whereas
+worlds 101--103 passed 11 of 12 comparisons. This concentration is
+descriptive; six reused backgrounds cannot identify its cause.
+We replayed 1,152 non-sham transitions and 576 sham controls, and an
+independent decimal reader reconstructed all 24 endpoints from the stored
+nine-site patterns.
+
+This negative quantitative result rules out only this fitted equal-share,
+two-geometric-response summary at the stated precision and schedules. It
+does not establish sequence recognition, identify two physical stores, or
+show autonomous restoration. The tests remain aligned with the stimulated
+columns and reuse backgrounds that informed earlier stages.

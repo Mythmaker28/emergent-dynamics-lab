@@ -1,5 +1,122 @@
 # Project State
 
+## 2026-12-15 · V3 review candidate handed to author; bounded passes closed
+
+[Final French handoff](../paper/memory-restoration-v3/FINAL_HANDOFF_FR.md) · [Evidence](../paper/memory-restoration-v3/FINAL_DELIVERY.json) · [Journal](agent_journals/2026-12-15/1558_integrator_SCHED-20261215-1655-007.md). At passage 7/10 the exact archive recovered from private storage matches 251/251 Git blobs and internal hashes; 165 tests and four audits pass after fresh extraction. Claude's final closure at `907dc39effd43251292e181c1e47cb247ad702ce` agrees with a rerun of his X5 reader (8/8 commits, 115/115 numbers); the older JSON is stale. No scientific payload changed. Author review/explicit responsibility and code/data reuse terms remain deposit blockers. No V4 or new simulation; final next action belongs to Tommy.
+
+
+## 2026-12-15 · V3 archive is deterministic and self-auditing
+
+[Archive audit](../paper/memory-restoration-v3/ARCHIVE_AUDIT.json) · [Release](../paper/memory-restoration-v3/RELEASE.md) · [Journal](agent_journals/2026-12-15/0811_integrator_SCHED-20261215-0811-006.md).
+The source/data ZIP now uses stable internal upload names and is checked for
+safe paths, unique sorted members, fixed timestamps, exhaustive hashes, exact
+V2 provenance and the 250 MB cap. A fresh extraction exposed one real fallback
+bug in the package builder; it was fixed and covered by a regression test.
+Claude's independent continuity reader at commit `e90910c4` found all 115 V2
+numbers and the central caveats, but identified five missing historical commit
+citations, two missing V2 registries, an abbreviated scope boundary and an
+incomplete disclosure. Those points are corrected and protected by 20
+continuity anchors; there is no numerical disagreement. Archive 10 has 252
+members, 10,228,880 bytes and SHA-256 `e30b5d8c...`.
+All 251 payload hashes, four audit gates and 165 tests pass after extraction.
+No simulation, world, parameter, physics or scientific result changed.
+
+## 2026-12-15 · V3 continuity and delivery package made standalone
+
+[Provenance](../paper/memory-restoration-v3/provenance/v2-deposited/README.md) · [Release audit](../paper/memory-restoration-v3/RELEASE_AUDIT.json) · [Candidate metadata](../paper/memory-restoration-v3/ZENODO_METADATA.json) · [Journal](agent_journals/2026-12-15/0707_integrator_SCHED-20261215-0707-005.md).
+The exact deposited V2 manuscript source and licence map are now packaged as
+isolated continuity inputs. The V2--V3 audit runs without a second download.
+The metadata gate permits only the known V2, V1 and concept DOIs and records no
+V3 DOI or upload authorization. Integrity passes with two explicit blockers:
+author approval and unresolved reuse terms for later bundled code because no
+root repository licence exists. Review archive 09 passes 249 hashes and 161
+tests after extraction. No simulation, world, parameter or physics change.
+
+## 2026-12-15 · independent MR05--06 arbitration integrated
+
+[MR06](../results/memory-restoration-06/paired-01/README.md) · [Claim audit](../paper/memory-restoration-v3/CLAIM_AUDIT.json) · [Journal](agent_journals/2026-12-15/0611_integrator_SCHED-20261215-0611-004.md).
+Claude's raw-pattern review at commit `f172a886` independently confirms MR05
+and MR06. A separate recalculation from the committed CSVs confirms that all
+12 earlier-comparison signed errors are positive (+0.6307% to +2.3860%),
+whereas middle errors span -0.3412% to +1.3005%. Nine of ten frozen accuracy
+failures occur in worlds 104--106; no cause is inferred from six reused
+backgrounds. The manuscript and 29-claim gate now preserve this structure.
+MR05 and MR06 exact replays pass. No new simulation, world or physics.
+
+## 2026-12-15 · V3 claim-to-source and figure gate complete
+
+[Claim audit](../paper/memory-restoration-v3/CLAIM_AUDIT.json) · [Release](../paper/memory-restoration-v3/RELEASE.md) · [Journal](agent_journals/2026-12-15/0509_integrator_SCHED-20261215-0509-003.md).
+A standard-library reader independent of the MR modules recalculated 24 new-paper claims from the committed MR01--06 CSV files; all manuscript anchors pass. Seven included PNGs have valid headers, dimensions and recorded SHA-256 digests. The 28-page PDF and 241-file review archive 07 pass 155 tests after fresh extraction. No simulation, world, parameter or physics change.
+
+## 2026-12-15 · deposited V2 reconciled with V3 draft
+
+[Audit](../paper/memory-restoration-v3/V2_TO_V3_AUDIT.json) · [Release](../paper/memory-restoration-v3/RELEASE.md) · [Journal](agent_journals/2026-12-15/0404_integrator_SCHED-20261215-0404-002.md).
+The official Zenodo V2 tar MD5 `8a547eb5` and all internal hashes passed. Ten historical claim boundaries and six numerical groups now pass against the exact deposited TeX. Five regressions from the August antecedent were corrected. Review archive 06 has 238 files and 153 passing tests. No simulation or physics change.
+
+## 2026-12-15 · MR06 complete · held-out two-rate prediction rejected at 1%
+
+[Results](../results/memory-restoration-06/paired-01/README.md) · [Handoff](../paper/memory-restoration-v3/README.md) · [Journal](agent_journals/2026-12-15/0310_integrator_SCHED-20261215-0310-001.md).
+Source 475b3510, freeze 45cc6f3c, observations a300402b. All 24 held-out contrasts had the predicted positive sign, but only 14/24 met the frozen 1% relative-error limit. 149 tests and the extracted 235-file review archive passed. No new world or physics. Next integrate Claude's independent review and complete the V2 textual reconciliation.
+
+## 2026-12-15 · MR05 complete · V3 section 7.9
+
+[Results](../results/memory-restoration-05/paired-01/README.md) · [Handoff](../paper/memory-restoration-v3/README.md) · [Journal](agent_journals/2026-12-15/0258_integrator_MR05-20261215.md).
+Source 8efe61da, freeze 85c06465, observations 46d0f309. Common-ending criterion passed, geometric approximation failed. Next test an out-of-sample schedule prediction without refitting. No new worlds.
+
+## 2026-12-15 · MR04 completed · English V3 under review
+
+[MR04](../results/memory-restoration-04/paired-01/README.md) · [Handoff](../paper/memory-restoration-v3/README.md) · [Journal](agent_journals/2026-12-15/0231_integrator_MR04-20261215.md).
+Source 1e2de0d, freeze 7bce226, observations d9bbd7a, paper 6732e39 plus X3b clarification.
+Four reused backgrounds, eight dependent comparisons. Net interaction at lag 16 was 0.0787–0.1399% of the smaller component. MR03 raw-pattern check complete. Next, separate recency from order in a constructed control. No historical campaign reopened.
+
+## 2026-12-15 · MR03 paired lot closed · V3 in author review
+
+[MR03 results](../results/memory-restoration-03/paired-01/README.md) · [V3 handoff](../paper/memory-restoration-v3/README.md)
+· [journal](agent_journals/2026-12-15/0204_integrator_MR03-20261215.md).
+Source 88c8fb1, freeze df20ebc, observations 03e0eb7, report 0f50212, draft 50471d2.
+Two reused and four new starts. Matching both external fields leaves 0.013–0.050% of the
+erasure-only contrast on fresh starts at +16. The predicted negative sign failed.
+Next action is an independent reconstruction using the archived patches.
+Historical campaigns remain closed. No submission or publication authorized.
+
+## 2026-12-15 · MEMORY-RESTORATION-02 · paired lot closed on PR43
+
+Global memory erasure and one-time per-site nutrient averaging between LR and RL.
+At +16, 0.385–0.417% of the matched erasure-only contrast remains with writing on.
+The first residual is predicted from attractant and mean uptake. N differences arise again
+after differential consumption. Both channels remain zero with writing off.
+Two reused MR01 pairs, no new starts, no historical reruns.
+[Results and commands](../results/memory-restoration-02/paired-01/README.md) · [manifest](../research/mr02/manifest.json)
+· [journal](agent_journals/2026-12-15/0149_integrator_MR02-20261215.md).
+Source f7adbd5, freeze 5749546, observations 2f79939.
+Next design action is a matched N plus attractant equalization compared with N alone.
+No causal claim about attractant from accounting alone.
+
+## 2026-12-15 · MEMORY-RESTORATION-01 · paired lot closed on PR43
+
+Two already seen MR00 starts, opposite spatial pulse schedules, local/global erasure and synthetic crossed controls.
+Fast-channel discrimination within pairs survives total Mf erasure under normal writing.
+With writing off, the slow channel retains a signed contrast after local damage only.
+Post hoc signed accounting assigns about 99.6% of the direct writer contrast to N.
+A controlled causal intervention on N remains untested. No new seeds or campaigns.
+[Results and commands](../results/memory-restoration-01/paired-01/README.md) · [manifest](../research/mr01/manifest.json)
+· [journal](agent_journals/2026-12-15/0116_integrator_MR01-20261215.md).
+Source bef8d47, freeze b8c9c83, observations 4ea1885.
+Next design action is a one-time paired nutrient equalization control with a sham.
+
+## 2026-12-15 · MEMORY-RESTORATION-00 · exploratory lot closed on PR43
+
+Two unforced C1c worlds, two writing regimes per world, paired intact/sham/local damage.
+The observed fast-channel error falls by about 71% in both regimes. Most projected
+narrowing without writing is reference drift. With writing, new input dominates the
+damaged-site projection. Slow-channel signed projection varies by seed. These are
+fixed sites, with no assigned history, functional or autonomous repair test.
+[Results](../results/memory-restoration-00/pilot-01/README.md) · [commands](../research/mr00/README.md)
+· [frozen manifest](../research/mr00/manifest.json) · [journal](agent_journals/2026-12-15/0053_integrator_MR00-20261215.md).
+Source dce4c8d, freeze 5847fb1, observations 783f46d, interpretation 7d3c76d.
+Next design action only: specify a paired-history discrimination control before any further lot.
+Earlier delivery records below remain historical. No Route E or 03G authorization change.
+
 ## CURRENT DELIVERY ON THIS REVIEW BRANCH — 2026-09-05
 
 EDL-ASTRA-FLAGSHIP-PAPER-01 delivers the complete bounded B article under `paper/causal-persistence-ownership-01/`. Scientific disposition: **FLAGSHIP_CLAIM_NOT_SUPPORTED_BUT_B_DELIVERED**. Fifty recorded primary worlds,21 admissible; causal erasure effect verified, local predictive-exclusion conjunction unmet. No absence-of-ownership, unique maintenance, life or heredity claim. Four internal reviews and clean-copy reconstruction are complete; this is not external peer review. No new worlds, no main merge, no submission or DOI. PR35 is the review vehicle. The historical research state below is not a new execution authorization. Next action: Tommy reads the article and decides whether to seek specialized-journal submission.
@@ -304,3 +421,4 @@ detection — qualifies prospectively.
 
 ## Isolated branch update — EDL-ASTRA-FLAGSHIP-AUDIT-01, 2026-09-05
 This branch records an existing-data audit, not a new experimental route. FDFLT01 53/192 and persistence candidate B core results independently verified; OMLDCT03 outside frozen accrual and inconclusive. FLAGSHIP_NOT_YET_JUSTIFIED. CCRA01/Sept-4 findings await exact bundle. No new worlds authorized. See audit/edl-flagship-01/ASTRA_INDEPENDENT_AUDIT_FR.md. Earlier state text is historical, not a renewed execution instruction.
+

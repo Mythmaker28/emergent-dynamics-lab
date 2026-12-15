@@ -1,0 +1,111 @@
+{
+  "cadence_steps": 1,
+  "cells": "Pre-fork row-major argmax rho, toroidal 3x3 with equal fixed weights. Indices sorted row-major. Erase both extensive memory channels there at t=800. Sham multiplies by one. No other changes.",
+  "code": {
+    "__init__.py": "a7c5e7e08f88740f96500815449bf5027e2029783ccabfa45bd1401c1a6cccbd",
+    "audit.py": "826e48e5336ead2986c7e4d0eb8ba856c413b29a4c25bde3a12f3a4d6802c69c",
+    "checkpoint.py": "21b25eea39be2ae57afa42a2624b100e68cade9057a94ed3f61bf3487180a0ae",
+    "comparison.py": "ac3e887089a46b7da35fd0ac4deca8f47d0c70cd33bc630049c94b62d01640ec",
+    "ledger.py": "e3c7578c9f95c845d51ff3fd80c498aec9f6f458eac6b90b3f0619b26b08b362",
+    "pilot.py": "11a8201c715339dd672b141191c9133f24a0c66e0a3cfae89b4866ffbf4f79ce",
+    "source.py": "1aefbffc0526ef36f500ba64a2e0656c34cc300f02868464e0597e90f496e420",
+    "test_checkpoint.py": "cc2c4b9d67a3f10622b39e39c97bda932edf04fbae52a6576edd8e26e9ea0a6f",
+    "test_comparison.py": "7fe89d94906842198f47fccbc90d78a939964f88502a7dc8100374da33466355",
+    "test_physics.py": "5efe3c2e6eb9bbcddef88febac7e99a2af91dcb68b76ec6c1b1c9916d7216bf9",
+    "test_pilot.py": "4f62813fa71ebe30bef0c27649e1aec8d1043aa9628296c1de91fac5fd20168f"
+  },
+  "comparisons": "Within writing off (eta_w=0) and separately on (eta_w=0.015), compare injured to intact. Require exact native continuation and sham identity at every step including matching sham ledgers. Archive sham as alias of ref.",
+  "design": "53ebb83ac48d4bfa4be37d0f2c6de85703d28b1d",
+  "development": {
+    "already_seen": "constructed limits, unforced warmup and 4-step paired readout on DEV only. No pilot seed used. Historical 03G primary 54001-54050 and reserve 54051-54096 disjoint. Mock cap test listed 73125002 pending, no steps.",
+    "estimate": "2 x (1.925 + 4 x (1.506 + 1.152)) ~25.1 seconds and 2 x 4 x 44.95 MB ~360 MB total, prior to readback. 120 s, 500 MB per execution, with 12 MB storage guard.",
+    "incident": "First DEV archive pack rejected duplicate uptake keys. Prefix ledger fields and recheck all archived arrays before pilot.",
+    "seed": 73125001,
+    "tests": "python -m pytest -q research/mr00 -> 37 passed; bench and audit -> 16 recorded transitions verified across 20 files, including step 0 states.",
+    "timing": {
+      "73125001_off_s": 1.505908854000154,
+      "73125001_on_s": 1.152358445000118,
+      "73125001_warmup_s": 1.9249704899998505,
+      "elapsed_s": 4.58527420900009,
+      "plan_sha256": "4010363ce94e4f79a0b3475e89fbe34b4cde0ed6ecdb405bd5453e24feb5ffaa",
+      "raw_bytes": 44948030
+    }
+  },
+  "eligibility": "Two original worlds, no screening, replacement or pooling. A second initial condition checks sensitivity of descriptive signs. Each world contributes one paired site, two channels, two regimes. No frequency inference.",
+  "endpoints": [
+    "At +16 per channel: projection of concentration on pre-damage vector divided by its squared norm. Along that axis the initial gap is 1, narrowing equals damaged projection plus 1 minus intact projection. Signed terms via projection of cumulative changes on each path. Also report de-meaned projection for pattern contrast.",
+    "Signed dc_transport, dc_copy, dc_removal include denominator effects. Sum template and diffuse as smoothing. Compare signed contribution magnitudes, retain signs and cancellations. Direct writing is not a causal decomposition of branch feedback.",
+    "Secondary every step: regional and domain MSE, signed bias, centered error, RMS, SD, mass, occupancy, patterns, extensive fluxes and cellwise records. Track all losses. No historical or functional recovery inference."
+  ],
+  "environment": {
+    "capsule": "6b68184185d6225a1cfbae7d175fcf06609e17d0d81ebd38b4af8475513a2884",
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "memory": {
+      "D_m": 0.01,
+      "eta_d1": 0.35,
+      "eta_d2": 0.006,
+      "eta_t": 0.01,
+      "eta_w": 0.015,
+      "k_exp": 1.0,
+      "k_up": 1.0,
+      "lam_minus": 0.15,
+      "lam_plus": 0.25,
+      "n_comp": 2
+    },
+    "numpy": "2.3.5",
+    "physics": {
+      "D_N": 0.5,
+      "D_c": 0.68,
+      "D_int": 0.008,
+      "D_rho": 0.07778,
+      "F": 0.02421,
+      "K": 0.5,
+      "N0": 1.0,
+      "a": 2.0,
+      "beta": 0.1,
+      "c_sat": 1.0,
+      "chi0": 9.5,
+      "delta": 0.06909,
+      "dt": 0.1,
+      "g0": 0.06154,
+      "k": 0.02588,
+      "rho_max": 1.0,
+      "s": 0.2,
+      "size": 64,
+      "tau": 0.2
+    },
+    "python": "3.12.16",
+    "source": "06fd9524f5c7ffb329ee850a10bd9959f2f0bde5",
+    "tracer": {
+      "n_spatial": 4,
+      "n_temporal": 8,
+      "tau_feed": 200
+    }
+  },
+  "experiment": "MEMORY-RESTORATION-00/pilot-01",
+  "horizon": 16,
+  "max_bytes": 500000000,
+  "namespace": "results/memory-restoration-00/pilot-01",
+  "pr35": "298b670d961e4915753e2cfcba0b96738af63284",
+  "question": "After local erasure in coupled unforced C1c, how much of the narrowing along the initial spatial pattern at +16 comes from the damaged field versus drift of the intact reference, and how do transport, smoothing and direct writing contribute in each writing regime?",
+  "seconds": 120,
+  "seeds": [
+    73125101,
+    73125102
+  ],
+  "software": {
+    "matplotlib": "3.10.8",
+    "pytest": "8.4.2",
+    "scipy": "1.17.0"
+  },
+  "source_commit": "dce4c8d55c35570a4570a446af82948dc7f7c225",
+  "source_subtree": "8351c50ab3de902f89d6a6e013095c0aac3fdef1",
+  "start": "causal_confirm.seed_world(seed), C1c MEM_INTACT through t=800. No external forcing, target histories, reset, turnover selection or tracking. Save one full NPZ per seed. No continuation RNG.",
+  "status_at_freeze": "EXPLORATORY_NOT_RUN",
+  "stop": "Stop lot on first failed technical check, time or storage limit. Preserve pending, completed and failed inventory. Never replace, extend, tune or interpret an unclosed balance.",
+  "storage": "Separate outputs per seed, JSON summaries, compressed JSON frame pairs and gzip checkpoints, SHA-256 per full domain NPZ in supplementary MR00-cellwise.zip. Budget per execution, including archive. A deterministic verification replay is not a new world.",
+  "support": "All frames retained. Any cell in the region at rho <= 1e-4 in either branch, vanishing reference (max abs <= 1e-12) or spatial SD <= 1e-12 makes channel account uninterpretable for restoration. Other amplitudes reported continuously without a repair threshold.",
+  "tolerance": "cellwise abs(error) <= 1e-12 + 1e-10*abs(reference). Byte equality for clones and unobserved controls.",
+  "warmup": 800
+}

@@ -1,0 +1,103 @@
+{
+  "arms": "For each history and writing mode (0 or 0.015 after fork): intact, exact sham, local erase, global erase, constructed cross. Cross: local zero, exterior donor concentrations on opposite recipient densities once, all non-Mf fields unchanged. Check same donor, floors, domain, delta_Mf and passive accounts. Synthetic sensitivity probe only. No conservation, on-manifold or exclusive mediation claim.",
+  "attribution": "Rows are LR/RL background, columns LR/RL exterior donor. Native diagonal AA,BB and constructed AB,BA. D=((AA-AB)+(BA-BB))/2, B=((AA-BA)+(AB-BB))/2. Report both simple donor contrasts, interaction, D+B=AA-BB. D is a constructed marginal contrast. Global erase with writing ON shows re-expression enabled by other state. Local minus global includes feedback.",
+  "checks": "Frozen cellwise |error| <= 1e-12 + 1e-10*abs(reference), exact state and sham equality, no global-off memory, signed ledger, side-swap/identical histories and synthetic counterexamples. python -m pytest -q research/mr00 research/mr01 passed 44. DEV audit verified 32 transitions in 48 NPZ.",
+  "code": {
+    "mr00": {
+      "__init__.py": "a7c5e7e08f88740f96500815449bf5027e2029783ccabfa45bd1401c1a6cccbd",
+      "audit.py": "826e48e5336ead2986c7e4d0eb8ba856c413b29a4c25bde3a12f3a4d6802c69c",
+      "checkpoint.py": "21b25eea39be2ae57afa42a2624b100e68cade9057a94ed3f61bf3487180a0ae",
+      "comparison.py": "ac3e887089a46b7da35fd0ac4deca8f47d0c70cd33bc630049c94b62d01640ec",
+      "ledger.py": "e3c7578c9f95c845d51ff3fd80c498aec9f6f458eac6b90b3f0619b26b08b362",
+      "pilot.py": "11a8201c715339dd672b141191c9133f24a0c66e0a3cfae89b4866ffbf4f79ce",
+      "source.py": "1aefbffc0526ef36f500ba64a2e0656c34cc300f02868464e0597e90f496e420",
+      "test_checkpoint.py": "cc2c4b9d67a3f10622b39e39c97bda932edf04fbae52a6576edd8e26e9ea0a6f",
+      "test_comparison.py": "7fe89d94906842198f47fccbc90d78a939964f88502a7dc8100374da33466355",
+      "test_physics.py": "5efe3c2e6eb9bbcddef88febac7e99a2af91dcb68b76ec6c1b1c9916d7216bf9",
+      "test_pilot.py": "4f62813fa71ebe30bef0c27649e1aec8d1043aa9628296c1de91fac5fd20168f"
+    },
+    "mr01": {
+      "__init__.py": "8a5efcddc1532b97e5853f6c51bac07fa6a6ea0d8e7be1c771b8a913a990db69",
+      "audit.py": "b623a2ca50da253042f2e7fb1b68a0cfd7ee5f02a8ae5e335df7581719e390b3",
+      "design.py": "2130a876b3025d28c354ceb85b8642583a0ffa32acd8f50f72284cedb9862ead",
+      "pilot.py": "9823ba6c58c7a363d4404a562ec6f7208cde92f4dec377223846d0e96be0cac3",
+      "test_design.py": "a0a6f798d18ed14ed0a1d996d6cfb486cb681dd4c4c899ea2a197f3f646481b1"
+    }
+  },
+  "criteria": "Per world/channel/mode. Any regional support loss at rho<=1e-4 keeps case in inventory but disallows interpretation. Absolute paired contrast <=1e-12 is a numerical tie. Absent pre or final intact contrast, or sign inversion of intact, precludes same-sign restoration language. Report signed margins even if reversed. Both donor contrasts must agree in sign beyond ties for background-consistent sign. A sign alone is not reliable classification. No cutoff on magnitude beyond numerical tie.",
+  "environment": {
+    "capsule": "6b68184185d6225a1cfbae7d175fcf06609e17d0d81ebd38b4af8475513a2884",
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "memory": {
+      "D_m": 0.01,
+      "eta_d1": 0.35,
+      "eta_d2": 0.006,
+      "eta_t": 0.01,
+      "eta_w": 0.015,
+      "k_exp": 1.0,
+      "k_up": 1.0,
+      "lam_minus": 0.15,
+      "lam_plus": 0.25,
+      "n_comp": 2
+    },
+    "numpy": "2.3.5",
+    "physics": {
+      "D_N": 0.5,
+      "D_c": 0.68,
+      "D_int": 0.008,
+      "D_rho": 0.07778,
+      "F": 0.02421,
+      "K": 0.5,
+      "N0": 1.0,
+      "a": 2.0,
+      "beta": 0.1,
+      "c_sat": 1.0,
+      "chi0": 9.5,
+      "delta": 0.06909,
+      "dt": 0.1,
+      "g0": 0.06154,
+      "k": 0.02588,
+      "rho_max": 1.0,
+      "s": 0.2,
+      "size": 64,
+      "tau": 0.2
+    },
+    "python": "3.12.16",
+    "source": "06fd9524f5c7ffb329ee850a10bd9959f2f0bde5",
+    "tracer": {
+      "n_spatial": 4,
+      "n_temporal": 8,
+      "tau_feed": 200
+    }
+  },
+  "estimate": "One DEV seed including warm-up and 2 recorded steps: 3.52 s and 26.49 MB. Conservative 2 x 8 x benchmark ~57 s / 424 MB. Production reuses checkpoints. Time and storage guards per execution.",
+  "experiment": "MEMORY-RESTORATION-01 / paired-01",
+  "histories": "From the same state, add 0.03 N per step per cell on the three left cells for 16 steps then three right cells for 16 (LR), or reverse (RL). Common bilateral 0.015 for 4 steps, then 8 undriven steps. All with C1c writing. Imposed integrated dose 3.24 per schedule, 0.54 per side cell. Order and recent spatial exposure are inseparable. No forced boundary.",
+  "horizon": 16,
+  "max_bytes": 475000000,
+  "max_seconds": 120,
+  "mr01_tree": "8f47a6d2683e73d25c91c908ad12a52d79d49c96",
+  "parent": "c3b61d1397965045604e48ea6866a8aef54f6abf",
+  "prior": "Two previously viewed MR00 starts at step 800. No fresh world, no inference to other seeds. Paired trajectories unobserved before this freeze. DEV 73125001 only including synthetic fixtures.",
+  "question": "At +16, can the local right-minus-left concentration contrast distinguish two equal-dose pulse schedules after erasure, and does it follow the retained exterior memory or the non-memory state?",
+  "readout": "Without access to label, read the mean of three right values minus mean of three left values from each memory channel. Persist raw observations before paired joins. Report LR minus RL separately at pre-erase and +16, including signs, ties and reversals. In model concentration units. No fitting, significance test or population inference.",
+  "roots": {
+    "73125101": "7728c6e62bfb5edc6caaebfc06aa63bac1343d8819a2bf9f84c2616c848f5efc",
+    "73125102": "f560f754e364cd2998ebc3b249d4c5aae7bbe9a092e429aa0800714dab64ea8f"
+  },
+  "seeds": [
+    73125101,
+    73125102
+  ],
+  "site": "Same fixed MR00 3x3 offsets around the initial density maximum, toroidal. No tracking. Fork after step 844. Every step through 860. Log both memory channels, all losses and incidents.",
+  "source_commit": "bef8d47ee16ae2606379e879ff6f6f16fcfc1ffd",
+  "status_at_freeze": "EXPLORATORY_NOT_RUN",
+  "stop": "First technical failure or cap stops inventory. Never replace, retry a failed world, extend or interpret unclosed records. A reproducibility replay of the exact inventory is not a new experiment.",
+  "storage": "results/memory-restoration-01/paired-01, paired JSON summaries and gzipped full local series. Separate reproducible ZIP with all states and cell residuals, plus per-step digests for complete ledger. Dedupe sham only after exact match.",
+  "timing_dev": {
+    "plan_sha256": "a429433e0881140f3ce00cc94acdaff53c1161adc125c7e58b805259d0f82b10",
+    "raw_bytes": 26494689,
+    "seconds": 3.5206876580000426
+  }
+}
