@@ -1,0 +1,80 @@
+# X2 + X3 · Recalcul indépendant de MR03 et relecture contradictoire du brouillon V3
+
+Contrôleur : Claude, 15/12/2026, 02:35–02:45 heure de Paris. Objet : tête de la PR 43 `6452c51`
+(rapport MR03 `0f50212`, brouillon V3 `50471d2`). **Rapport écrit et poussé avant toute action** (règle du checker).
+Aucun fichier de l'intégrateur modifié.
+
+## X2 · Recalcul indépendant depuis les motifs bruts — VERDICT : CONFIRMÉ
+
+Script : [`x2_mr03.py`](x2_mr03.py). Sortie : [`x2/mr03.json`](x2/mr03.json). Le script n'importe rien de `research/mr0*`.
+Il relit les motifs 3 × 3 de `results/memory-restoration-03/paired-01/7312510{1..6}-{on,off}.json.gz`, identifie les colonnes
+par les coordonnées du monde, puis calcule la lecture gelée « moyenne colonne droite − moyenne colonne gauche » et le contraste LR − RL.
+Le CSV de l'intégrateur n'est lu qu'**après** ce calcul, pour comparaison.
+
+| Affirmation (README MR03 / section 7 / résumé) | Recalcul indépendant | Verdict |
+|---|---|---|
+| 408 lignes du CSV, 7 bras | 0 écart hors `1e-12 + 1e-10·|réf|` | ✔ |
+| `score` stocké = lecture gelée | écart max 1,1 × 10⁻¹⁸ | ✔ |
+| Nouveaux mondes : N/B = 0,260–0,421 % | 0,2597–0,4209 % | ✔ |
+| Nouveaux mondes : Nc/B = 0,0131–0,0501 % (résumé : 0,013–0,050 %) | 0,01310–0,05013 % | ✔ |
+| Nouveaux mondes : Nc/N = 4,83–11,91 % | 4,832–11,910 % | ✔ |
+| Mondes revus : 0,385–0,417 % ; 0,0297–0,0526 % ; 7,70–12,72 % | 0,3847–0,4166 ; 0,02972–0,05262 ; 7,699–12,720 % | ✔ |
+| `rho` reproduit Nc à < 0,90 % près (nouveaux mondes) | 0,048–0,895 % (0,044–0,895 % sur les six) | ✔ |
+| `uv` : \|contraste\| à +16 < 0,00188 millionième | max 0,001873 | ✔ |
+| Égalité à +1 sous Nc (≤ 10⁻¹²) ; « au plus 4,45 × 10⁻¹⁴ » | max 4,44 × 10⁻¹⁴ | ✔ |
+| +2 : tous négatifs, −0,01558 à −0,01212 millionième | 12/12 négatifs, −0,015571 à −0,012122 | ✔ |
+| +16 : tous positifs (prédiction gelée « négatif » échouée) | 12/12 positifs | ✔ échec confirmé |
+| 0 < N < B à +16 ; \|Nc\| < \|N\| ; `rho` de même signe que Nc et > `uv` | vrai dans 12/12 cas | ✔ prédictions tenues |
+| Premier passage positif après la phase négative entre +10 et +14 | 10–14 | ✔ |
+| `null` nul dès +1 ; écriture coupée : tous les bras nuls | vrai, égalité exacte à 0,0 | ✔ |
+| Support de 9 sites conservé | vrai partout | ✔ |
+| Tableau 2 (`values.tex`), colonnes B, N, c, Nc, ρ, uv | identique aux arrondis près | ✔ |
+
+Associé à X1 (rejeu bit à bit des états), **les nombres de MR03 et de la section 7 sont vérifiés par deux chemins indépendants**.
+Portée : même moteur et mêmes graines. Ce n'est pas une réplication sur un autre modèle.
+
+## X3 · Relecture contradictoire du brouillon V3
+
+Classement : **M** = majeur (à traiter avant dépôt), **m** = mineur, **N** = note. Aucun chiffre faux n'a été trouvé.
+
+**M1 · Le résultat le plus informatif de la série manque au papier.** MR01 montre qu'après effacement des **deux** mémoires
+sur toute la grille, le canal rapide réexprime à +16 un contraste de même signe atteignant 42,39 % et 42,13 % de l'écart initial
+(2 mondes). MR02 montre que l'égalisation ponctuelle de N en supprime 99,58–99,62 %. C'est le message central pour un lecteur
+d'ALife ou d'inférence causale : **effacer le champ mémoire n'efface pas l'histoire, qui reste codée de façon redondante dans
+le champ nutritif**. Les interventions d'effacement de cette architecture sont donc confondues par ce canal. Or `paired.tex`
+et le résumé ne donnent que le résidu de MR03 (0,013–0,050 %), exprimé relativement à un comparateur, B, dont le lecteur
+ignore qu'il est lui-même massif. Recommandation : ouvrir le paragraphe du résumé et la section 7 par la chaîne
+« B réexprime ~42 % → N en explique ~99,6 % → c et la densité expliquent le reste », puis MR03.
+Deux voies sont possibles : (a) citer MR01/MR02 avec leurs 2 mondes explicitement ; (b) mesurer aussi le contraste avant
+effacement (t = 843) des 4 nouveaux mondes par rejeu déterministe, ce qui n'ajoute **aucun nouveau monde**, et rapporter B/avant
+sur 6 mondes. La voie (b) doit être gelée avant lecture, comme d'habitude.
+
+**M2 · « The mechanism has a direct check » sur-affirme.** L'identité Δc₊₁ = 0,02 Δρ₀ vérifie l'ordre de mise à jour au premier
+pas. Elle ne vérifie pas le mécanisme qui produit le signe et l'amplitude à +16, que le texte qualifie lui-même d'ouvert
+(« These identities alone do not predict the sign at step 16 »). Proposition : « A first-step identity checks the
+implementation: … ».
+
+**m1 · Faible hétérogénéité entre mondes.** À +16, B varie de 748,4 à 773,8 millionièmes (canal rapide) et de 1 015 à 1 049
+(canal lent) sur les six mondes, soit environ 3 % d'étendue : le forçage imposé domine. « Six paired backgrounds » apporte
+donc peu de diversité. Le texte ne généralise pas, mais une phrase devrait le dire et donner cette étendue.
+
+**m2 · Reproductibilité depuis Git (défaut D1 de X1).** La section *Data and code availability* ou RELEASE.md doit signaler
+qu'un `git clone` sous Linux réécrit 19 sources de la capsule en CRLF (`source_model/.gitattributes`). Les tests MR échouent
+alors à la collecte. Le paquet ZIP n'est pas touché s'il est construit depuis un arbre LF. Donner le contournement.
+
+**m3 · « reproduced byte for byte ».** C'est vrai du contenu, pas des `.gz` d'une machine à l'autre (zlib vs zlib-ng, défaut D3),
+ni des diagnostics `writer/*` sur processeur AVX-512 (défaut D2, dans le critère gelé). Préciser « content-identical ».
+
+**N1 · Choix éditorial pour Tommy.** La V3 garde le titre « persistence/ownership » et ajoute une question différente en
+section 7. **Verdict du contrôleur : garder la série MR dans la V3**, nettement séparée, plutôt que d'en faire un preprint
+autonome. Avec 6 mondes exploratoires, un article séparé serait mince. Ajoutée au test prospectif, elle répond à
+l'objection naturelle (« l'effet de l'effacement mesure-t-il la mémoire ou un autre porteur ? ») et renforce le titre. Ce bénéfice
+n'existe que si M1 est traité : sans les chiffres MR01/MR02, la section 7 paraît anecdotique.
+
+**N2.** Les prédictions de MR03 ont été orientées par la trajectoire DEV 73125001 jusqu'à +3 seulement. C'est déclaré. L'échec à +16
+est donc un échec d'extrapolation de signe, pas d'un modèle mécanistique. Le texte est correct sur ce point.
+
+## Ce que ce contrôle ne couvre pas
+
+Les sections historiques (03G, 03M, post-V1) n'ont pas été recalculées. Les références, la compilation LaTeX et le contenu
+du ZIP ne sont pas vérifiés. Aucune comparaison ligne à ligne avec le texte Zenodo V2 n'a été faite ; RELEASE.md la signale comme manquante.
