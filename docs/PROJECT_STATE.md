@@ -1,5 +1,18 @@
 # Project State
 
+## 2026-12-15 · MEMORY-RESTORATION-00 · exploratory lot closed on PR43
+
+Two unforced C1c worlds, two writing regimes per world, paired intact/sham/local damage.
+The observed fast-channel error falls by about 71% in both regimes. Most projected
+narrowing without writing is reference drift. With writing, new input dominates the
+damaged-site projection. Slow-channel signed projection varies by seed. These are
+fixed sites, with no assigned history, functional or autonomous repair test.
+[Results](../results/memory-restoration-00/pilot-01/README.md) · [commands](../research/mr00/README.md)
+· [frozen manifest](../research/mr00/manifest.json) · [journal](agent_journals/2026-12-15/0053_integrator_MR00-20261215.md).
+Source dce4c8d, freeze 5847fb1, observations 783f46d, interpretation 7d3c76d.
+Next design action only: specify a paired-history discrimination control before any further lot.
+Earlier delivery records below remain historical. No Route E or 03G authorization change.
+
 ## CURRENT DELIVERY ON THIS REVIEW BRANCH — 2026-09-05
 
 EDL-ASTRA-FLAGSHIP-PAPER-01 delivers the complete bounded B article under `paper/causal-persistence-ownership-01/`. Scientific disposition: **FLAGSHIP_CLAIM_NOT_SUPPORTED_BUT_B_DELIVERED**. Fifty recorded primary worlds,21 admissible; causal erasure effect verified, local predictive-exclusion conjunction unmet. No absence-of-ownership, unique maintenance, life or heredity claim. Four internal reviews and clean-copy reconstruction are complete; this is not external peer review. No new worlds, no main merge, no submission or DOI. PR35 is the review vehicle. The historical research state below is not a new execution authorization. Next action: Tommy reads the article and decides whether to seek specialized-journal submission.

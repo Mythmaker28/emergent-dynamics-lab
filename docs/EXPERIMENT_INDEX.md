@@ -2,6 +2,7 @@
 
 | Experiment ID | Status | Substrate/mechanism | Runs | Artefacts | Interpretation |
 |---|---|---|---:|---|---|
+| MEMORY-RESTORATION-00 | QUALIFIED_FOR_THIS_LOT · PILOT_01_COMPLETE | C1c memory, fixed 3×3 erasure | 2/2 new original worlds, 0 incidents | [freeze](../research/mr00/manifest.json), [results](../results/memory-restoration-00/pilot-01/README.md) | Similar fast-channel error reductions hide different mechanisms. No historical-reconstruction claim. |
 | HIST-EXP01-9992e6c | AUDITED_NOT_RERUN | Historical Particle Life CORE | 8 archived | local Git object `9992e6c`; historical CSV/results | Code/tests/artefacts independently audited; historical simulation not independently rerun |
 | BASELINE-COREV0-20260710-001 | SUPERSEDED_FOR_INTERPRETATION | Pre-repair Particle Dynamics CORE V0 | 36 | `results/BASELINE-COREV0-20260710-001/` | Technical exploratory artefact; original all-green/candidate disposition invalidated by independent numerical/tracker audits |
 | HOLDOUT-COREV0-20260710-001 | SUPERSEDED_NOT_RUN | Frozen pre-repair laws 1,3,6,10 | 0 | `docs/experiments/HOLDOUT_COREV0_01_PROTOCOL.md` | Stopped before execution; retained only as historical preregistration |

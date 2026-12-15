@@ -2,6 +2,9 @@
 
 | RUN ID | Date | Agent / role | Scope | Experiment ID | Start HEAD | End HEAD | Status | Journal path |
 |---|---|---|---|---|---|---|---|---|
+| MR00-20261215 | 2026-12-15 | integrator | passive ledger, controls, pilot and replay | MEMORY-RESTORATION-00 | 298b670 | PR43 journal commit | COMPLETE, 2/2 | [journal](agent_journals/2026-12-15/0053_integrator_MR00-20261215.md) |
+| MR00-CKPT-20261215 | 2026-12-15 | checkpoint reviewer | C1c serialization | MEMORY-RESTORATION-00 | 298b670 | 5c2b514 | COMPLETE, DEV | [journal](agent_journals/2026-12-15/0055_checkpoint_MR00-CKPT-20261215.md) |
+| MR00-PHYS | 2026-12-15 | physics reviewer | isolated analytical controls | MEMORY-RESTORATION-00 | 298b670 | 5c2b514 | COMPLETE, DEV | [journal](agent_journals/2026-12-15/0055_physics_MR00-PHYS.md) |
 | RUN-20260710-0343-001 | 2026-07-10 | primary / integrator | repository, scheduler, vertical slice, baseline | BASELINE-COREV0-20260710-001 | UNBORN | IN_PROGRESS | PARTIAL | `docs/agent_journals/2026-07-10/0343_main-agent_run-001.md` |
 | RUN-20260710-0343-HIST | 2026-07-10 | historical audit | read-only branch/commit/tests/artefacts | HIST-EXP01-9992e6c | UNBORN | UNBORN | COMPLETED | `docs/agent_journals/2026-07-10/0344_historical-audit_RUN-20260710-0343-HIST.md` |
 | RUN-20260710-0343-PROT | 2026-07-10 | protocol audit | false-positive/negative and acceptance gates | NONE | UNBORN | UNBORN | COMPLETED | `docs/agent_journals/2026-07-10/0347_protocol-audit_RUN-20260710-0343-PROT.md` |

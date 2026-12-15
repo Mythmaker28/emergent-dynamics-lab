@@ -2448,3 +2448,14 @@ WRITE B as a scoped methods-paper nucleus; HOLD synthesis C pending source audit
 ## EDL-ASTRA-FLAGSHIP-PAPER-01 — 2026-09-05: deliver bounded B
 
 The supplied September bundle is hash-verified and its eight commits/28 findings adjudicated. CCRA01 is a retrospective ordinal reanalysis, not an identified common mechanism or a source of extra B worlds. Deliver B as a complete computational assay case study; do not pool incompatible FDFLT/TBRT/CCRA architectures. Preserve the positive conditional erasure effect and the unmet local-access criterion, with uncertainty/RNG/material/mask limitations explicit. No new simulation campaign was executed. Four internal reviewer roles close reproducible objections against the final claim set; novelty remains specialized (indicative13/20). Correct the integrator's prior cost error from36 at760 to38 at789 by charging only actual forks. Publication/merge remains unauthorized. Exact next action: Tommy reviews the manuscript and decides whether to pursue a specialist submission.
+
+## MR00 · 2026-12-15 · retain separate accounts of both moving fields
+
+The owner commissioned an isolated development and exploratory pilot on PR35's verified C1c source.
+Admit this observer for the tested deterministic boundary and two-world lot only. Close the frozen
+inventory at 2/2. Keep the intact reference trajectory, signed projected changes on both branches,
+centered contrast, support and absolute field arrays alongside MSE. In these data nearly equal
+MSE reductions conceal markedly different projected amplitudes and causes of convergence.
+Do not classify historical restoration from this assay. Any such test requires a prospective
+paired-history design. [Evidence](../results/memory-restoration-00/pilot-01/README.md).
+No change to the original paper, previous STOPs or campaign permissions.
