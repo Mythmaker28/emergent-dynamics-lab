@@ -13,6 +13,7 @@ PAPER = ROOT / "paper/causal-persistence-ownership-01"
 def files():
     yield HERE / "RELEASE.md"
     yield HERE / "V2_TO_V3_AUDIT.json"
+    yield HERE / "CLAIM_AUDIT.json"
     yield HERE / "references.bib"
     for p in sorted((HERE/"figures").glob("*.png")):
         yield p
@@ -21,6 +22,8 @@ def files():
     yield HERE / "package.py"
     yield ROOT / "research/audit_v2_v3.py"
     yield ROOT / "research/test_audit_v2_v3.py"
+    yield ROOT / "research/audit_v3_claims.py"
+    yield ROOT / "research/test_audit_v3_claims.py"
     yield ROOT / "research/portable_mr03.json"
     yield ROOT / "docs/experiments/MEMORY_RESTORATION_00_PROTOCOL.md"
     yield PAPER / "INPUT_MANIFEST.json"

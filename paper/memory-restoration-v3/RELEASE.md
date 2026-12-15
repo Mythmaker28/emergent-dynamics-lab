@@ -35,7 +35,8 @@ Use CPython 3.12.16 on Linux x86-64, NumPy 2.3.5, SciPy 1.17.0, Matplotlib 3.10.
 
 ```bash
 sha256sum -c SHA256SUMS
-python -m pytest -q research/mr00 research/mr01 research/test_write_sources_mr01.py research/mr02 research/mr03 research/test_verify_mr03_patterns.py research/test_portable_mr03.py research/mr04 research/test_verify_mr04.py research/test_report_mr04.py research/mr05 research/test_verify_mr05.py research/test_report_mr05.py research/mr06 research/test_verify_mr06.py research/test_report_mr06.py research/test_audit_v2_v3.py
+python -m pytest -q research/mr00 research/mr01 research/test_write_sources_mr01.py research/mr02 research/mr03 research/test_verify_mr03_patterns.py research/test_portable_mr03.py research/mr04 research/test_verify_mr04.py research/test_report_mr04.py research/mr05 research/test_verify_mr05.py research/test_report_mr05.py research/mr06 research/test_verify_mr06.py research/test_report_mr06.py research/test_audit_v2_v3.py research/test_audit_v3_claims.py
+python -m research.audit_v3_claims
 python -I -S research/verify_mr03_patterns.py
 python -m research.portable_mr03 replay mr02
 python -m research.portable_mr03 replay mr03
@@ -68,3 +69,5 @@ The independent decimal check uses the raw nine-site patterns for 408 CSV rows a
 The MR04 reader independently recomputes eight endpoints. Its report checks all 136 rows and rebuilds Figure 7. MR05 and MR06 have independent decimal readers and exact transition replays. The last commands regenerate Figure 6, Table 2 and the paper with a full local TeX Live installation. PDF binary equality across TeX installations is not expected. MR00–MR02 reports include commands to rebuild older archives separately.
 
 `V2_TO_V3_AUDIT.json` records the successful continuity check against the deposited V2 source. The audit restored the exact selection-independence qualification, the conditional nature of the operator-to-availability mapping, the sufficiency wording, the environmental-trail precedent and its reference. It does not assert that every V2 sentence is unchanged. The V3 abstract, new section, scope, limitations, conclusion, availability and disclosure text are intentionally edited. The official V2 package remains the authority for Version 2.
+
+`CLAIM_AUDIT.json` is a second, narrower release gate for the new material. Its standalone standard-library reader imports none of `research.mr0*`, derives 24 printed values and pass counts from the committed CSV files, requires their rounded manuscript anchors, and validates every included PNG header, dimensions and SHA-256 digest. The adversarial test removes a manuscript value and must make the audit fail.

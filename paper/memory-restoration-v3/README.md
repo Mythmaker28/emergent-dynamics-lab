@@ -2,11 +2,23 @@
 
 **Relecture anglaise en cours, 28 pages.** La section 7 distingue les canaux et les dénominateurs. [MR04](../../results/memory-restoration-04/paired-01/README.md) montre comment un petit contraste intact peut masquer deux contributions opposées. La mise en ligne reste à la charge de l'auteur. Aucun DOI V3 n'a été attribué. Aucun changement de la version publiée.
 
-[Manuscrit](manuscript/main.tex) · [Nouvelle section 7](manuscript/paired.tex) · [Audit V2–V3](V2_TO_V3_AUDIT.json) · [Résultats MR03](../../results/memory-restoration-03/paired-01/README.md) · [Métadonnées, changements et reproduction](RELEASE.md) · [Sources de la V2 publiée](https://doi.org/10.5281/zenodo.21948773)
+[Manuscrit](manuscript/main.tex) · [Nouvelle section 7](manuscript/paired.tex) · [Audit V2–V3](V2_TO_V3_AUDIT.json) · [Audit affirmations–sources](CLAIM_AUDIT.json) · [Résultats MR03](../../results/memory-restoration-03/paired-01/README.md) · [Métadonnées, changements et reproduction](RELEASE.md) · [Sources de la V2 publiée](https://doi.org/10.5281/zenodo.21948773)
 
 La nouvelle section étudie le retour d'un contraste entre deux histoires après effacement global. L'avantage local reste indéterminé dans l'étude antérieure. Le test supplémentaire sur six fonds physiques, dont quatre nouveaux, ne modifie aucun verdict historique. La prédiction d'un contraste négatif à +16 échoue dans les six mondes. Le contrôle de densité reproduit le faible résidu dans les conditions étudiées.
 
-## Dernier point de reprise · continuité V2–V3, 05:15 Paris
+## Dernier point de reprise · audit affirmations–sources, 05:40 Paris
+
+`research/audit_v3_claims.py` recalcule désormais 24 affirmations de la V3
+depuis les CSV engagés de MR01--MR06 sans importer les modules MR. Il vérifie
+aussi les sept PNG effectivement inclus. Le fichier `CLAIM_AUDIT.json` passe ;
+un test adversarial prouve qu'un nombre modifié dans le manuscrit est détecté.
+L'ancien `fig3_committed_spatial_states.png` reste dans le paquet pour la
+continuité V2 mais n'est pas cité, conformément à la limite sur l'absence
+d'état spatial primaire 03G engagé. Prochaine action exacte : intégrer le
+prochain rapport indépendant de Claude, puis rejouer la barrière complète
+d'extraction avant la candidate finale.
+
+## Point précédent · continuité V2–V3, 05:15 Paris
 
 **2/10 passages planifiés consommés.** L'archive officielle de la V2 déposée a été téléchargée depuis Zenodo. Son MD5 `8a547eb521cfa470590eaf484523bf75` correspond au registre et toutes ses empreintes internes passent. Le source TeX déposé porte le SHA-256 `1ef9e8be51eac3908ad2025bafa7cda466441c443c3d5ddb2c52f487cc5ff148`.
 
