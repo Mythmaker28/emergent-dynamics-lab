@@ -2459,3 +2459,13 @@ MSE reductions conceal markedly different projected amplitudes and causes of con
 Do not classify historical restoration from this assay. Any such test requires a prospective
 paired-history design. [Evidence](../results/memory-restoration-00/pilot-01/README.md).
 No change to the original paper, previous STOPs or campaign permissions.
+
+## MR01 · 2026-12-15 · distinguish residual non-memory state from exterior Mf
+
+Close paired-01 on the two reused starts. Global erasure with writing enabled re-expresses
+a fast-channel contrast close to the locally erased contrast. With writing disabled,
+the slow-channel local contrast follows retained exterior traces under both synthetic backgrounds.
+Reserve mechanistic attribution of N for a prospective intervention. A first accounting of its
+direct contribution is explicitly post hoc. Preserve sign reversals and the reader's between-world
+overlap. No inference of history-independent decoding, autonomous repair or campaign reactivation.
+[Evidence](../results/memory-restoration-01/paired-01/README.md).

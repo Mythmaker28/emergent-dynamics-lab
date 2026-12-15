@@ -1,5 +1,17 @@
 # Project State
 
+## 2026-12-15 · MEMORY-RESTORATION-01 · paired lot closed on PR43
+
+Two already seen MR00 starts, opposite spatial pulse schedules, local/global erasure and synthetic crossed controls.
+Fast-channel discrimination within pairs survives total Mf erasure under normal writing.
+With writing off, the slow channel retains a signed contrast after local damage only.
+Post hoc signed accounting assigns about 99.6% of the direct writer contrast to N.
+A controlled causal intervention on N remains untested. No new seeds or campaigns.
+[Results and commands](../results/memory-restoration-01/paired-01/README.md) · [manifest](../research/mr01/manifest.json)
+· [journal](agent_journals/2026-12-15/0116_integrator_MR01-20261215.md).
+Source bef8d47, freeze b8c9c83, observations 4ea1885.
+Next design action is a one-time paired nutrient equalization control with a sham.
+
 ## 2026-12-15 · MEMORY-RESTORATION-00 · exploratory lot closed on PR43
 
 Two unforced C1c worlds, two writing regimes per world, paired intact/sham/local damage.

@@ -2,6 +2,8 @@
 
 | RUN ID | Date | Agent / role | Scope | Experiment ID | Start HEAD | End HEAD | Status | Journal path |
 |---|---|---|---|---|---|---|---|---|
+| MR01-20261215 | 2026-12-15 | integrator | paired schedule assay and replay | MEMORY-RESTORATION-01 | c3b61d1 | PR43 MR01 journal commit | COMPLETE, 2 reused starts | [journal](agent_journals/2026-12-15/0116_integrator_MR01-20261215.md) |
+| MR01-PHYS | 2026-12-15 | physics reviewer | cross and readout critique | MEMORY-RESTORATION-01 | c3b61d1 | bef8d47 | COMPLETE, static | [journal](agent_journals/2026-12-15/0117_physics_MR01-PHYS.md) |
 | MR00-20261215 | 2026-12-15 | integrator | passive ledger, controls, pilot and replay | MEMORY-RESTORATION-00 | 298b670 | PR43 journal commit | COMPLETE, 2/2 | [journal](agent_journals/2026-12-15/0053_integrator_MR00-20261215.md) |
 | MR00-CKPT-20261215 | 2026-12-15 | checkpoint reviewer | C1c serialization | MEMORY-RESTORATION-00 | 298b670 | 5c2b514 | COMPLETE, DEV | [journal](agent_journals/2026-12-15/0055_checkpoint_MR00-CKPT-20261215.md) |
 | MR00-PHYS | 2026-12-15 | physics reviewer | isolated analytical controls | MEMORY-RESTORATION-00 | 298b670 | 5c2b514 | COMPLETE, DEV | [journal](agent_journals/2026-12-15/0055_physics_MR00-PHYS.md) |
