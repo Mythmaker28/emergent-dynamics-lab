@@ -2500,3 +2500,7 @@ Keep the failed 1% single-rate approximation and separate the post hoc two-rate 
 
 Reject the fitted equal-share two-geometric-response summary at its frozen 1% precision. Retain the successful sign prediction in all 24 dependent cases and the failed precision in 10/24 cases. This is schedule extrapolation on six reused backgrounds, not validation on new worlds. It does not establish sequence recognition, two physical stores or autonomous restoration. Preserve all cases and exact replays. [Evidence](../results/memory-restoration-06/paired-01/README.md).
 
+## 2026-12-15 · deposited V2 continuity
+
+Use the exact Zenodo V2 archive, not the differing August antecedent, as the textual authority for historical claims in V3. Preserve the explicit selection-independence failure, the sufficiency boundary, the analyst-assigned and conditional availability mapping, the environmental-trail precedent and all historical numerical groups. Permit changes only where V3 clearly marks its new exploratory section, scope, limitations, availability and disclosure. [Audit](../paper/memory-restoration-v3/V2_TO_V3_AUDIT.json).
+

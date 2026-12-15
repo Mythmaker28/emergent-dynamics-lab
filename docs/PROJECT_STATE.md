@@ -1,5 +1,10 @@
 # Project State
 
+## 2026-12-15 · deposited V2 reconciled with V3 draft
+
+[Audit](../paper/memory-restoration-v3/V2_TO_V3_AUDIT.json) · [Release](../paper/memory-restoration-v3/RELEASE.md) · [Journal](agent_journals/2026-12-15/0404_integrator_SCHED-20261215-0404-002.md).
+The official Zenodo V2 tar MD5 `8a547eb5` and all internal hashes passed. Ten historical claim boundaries and six numerical groups now pass against the exact deposited TeX. Five regressions from the August antecedent were corrected. Review archive 06 has 238 files and 153 passing tests. No simulation or physics change.
+
 ## 2026-12-15 · MR06 complete · held-out two-rate prediction rejected at 1%
 
 [Results](../results/memory-restoration-06/paired-01/README.md) · [Handoff](../paper/memory-restoration-v3/README.md) · [Journal](agent_journals/2026-12-15/0310_integrator_SCHED-20261215-0310-001.md).

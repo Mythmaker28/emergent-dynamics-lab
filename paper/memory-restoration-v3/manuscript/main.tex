@@ -30,8 +30,11 @@
 
 \hypersetup{pdftitle={Causal Persistence Through Material Turnover Without Evidence of Local Ownership},pdfauthor={Tommy Lepesteur}}
 \title{\bfseries Causal Persistence Through Material Turnover\\ Without Evidence of Local Ownership\\[0.35em]
-\large A Prospective Test of Engineered Memory in Simulated Droplets\\[0.5em]
-\normalsize\normalfont\itshape Version 3 adds an exploratory study of rewriting after global erasure.}
+\large A Prospective Test of Engineered Memory in Simulated Droplets\\[0.45em]
+\normalsize\normalfont\itshape ``Without evidence of local ownership'' means that the preregistered criterion for\\
+exclusive target-local attribution was not met. It does not mean that local structure is absent:\\
+the target-local representation is predictive and its erasure is causal.\\[0.3em]
+Version 3 adds an exploratory study of rewriting after global erasure.}
 \author{Tommy Lepesteur\\[0.2em]
 \normalsize Independent Researcher, Rennes, France\\
 \normalsize ORCID \href{https://orcid.org/0009-0009-0577-9563}{0009-0009-0577-9563}}
@@ -159,7 +162,13 @@ in that setting: optogenetically induced protein condensates retain a spatial
 record of a transient stimulus for hours despite continuous monomer exchange with
 the dilute phase\cite{dine2018}, and recent theory treats explicitly
 history-dependent reaction feedback in chemically active droplets as a control
-parameter of their dynamics\cite{kovach2026}. The contribution here is therefore
+parameter of their dynamics\cite{kovach2026}. One of those systems makes the
+attribution problem concrete rather than abstract: self-solidifying active
+droplets show memory-induced chirality in which the history is carried by
+persistent chemical trails the droplet leaves \emph{in its
+environment}\cite{feng2023}. History-dependent behaviour there is real and is
+not localised to the droplet, which is exactly why demonstrating such behaviour
+does not by itself license attributing the memory to the individual. The contribution here is therefore
 \emph{not} a first demonstration of memory-like persistence in a droplet, and we
 do not claim one. It is a prospective attribution test, which those studies do
 not attempt: whether an engineered state that remains predictive and causally
@@ -467,12 +476,17 @@ snapshot was $0.2146$, against a per-target threshold of $0.25$, and the deep
 snapshot was reached between steps 709 and 927.
 
 We flag one property of this design honestly. The 17 pre-history exclusions are
-outcome-independent, but the 12 turnover-phase censorings occur after histories
-have been written. The censoring rule is blind to every scientific field, and
-the turnover phase applies no differential treatment across targets, so the risk
-of outcome-dependent selection is low; but the estimand is nonetheless
-conditional on the 21 worlds in which three targets survived neutral turnover
-intact, and we report it as such rather than as a population quantity.
+outcome-independent. The 12 turnover-phase censorings are not: they occur after
+history assignment. The censoring rule is operationally blind to labels,
+features, effects, gates and outcomes, and the turnover phase applies no
+differential treatment across targets. But the memory-writing dynamics remain
+active through that phase, so an assigned history may influence subsequent state
+and hence geometry, and a rule that is blind to labels can still select
+informatively through that path. \emph{Selection independence is therefore not
+established.} The estimand is conditional on the 21 worlds in which three targets
+survived neutral turnover intact, and we report it as such rather than as a
+population quantity. No worst-case selection bound was preregistered or
+computed.
 
 \begin{figure}[t]
 \centering
@@ -691,9 +705,14 @@ is available ($a_E$),
 Identifying the four coefficients --- and therefore separating local-only,
 environment-only, redundant-OR and synergistic-AND
 ownership\cite{vanderweele2007} --- requires the intervention design to reach
-all four cells with positive support, giving rank 4. This mapping of operators to binary availability is an analyst assignment. The question is the
+all four cells with positive support, giving rank 4. The question is the
 familiar one of whether the available inputs make the internal structure
-distinguishable at all\cite{hermann1977,pearl1995}. Under this assignment the original operator registry reaches only the intact joint cell
+distinguishable from the available inputs\cite{hermann1977,pearl1995}.
+
+\emph{The mapping from the registered operators onto the availability cells is an
+analytical assignment recorded in the operator registry. It was not mechanically
+derived from the operator implementations, and everything below is conditional on
+it.} With that stated, the committed operator registry reaches only the intact joint cell
 $(a_L, a_E) = (1,1)$; under a charitable reading that treats the global
 coefficient ablations as a clean joint-off cell, it additionally reaches
 $(0,0)$. The design rank is therefore 1, or at best 2, against the required 4. In
@@ -818,7 +837,8 @@ We therefore do not claim that causal persistence and ownership are
 apart. We claim that in this experiment causal persistence \emph{co-occurred
 with} a failure to meet the preregistered exclusive-attribution criterion. The
 methodological content is a sufficiency result: demonstrating that an engineered
-state survives turnover and remains causally active is not, by itself, evidence
+state survives turnover and remains causally active is not, by itself,
+sufficient evidence
 that the state is individually owned. That is a useful standard to impose on
 claims about minimal memory, and it is imposed here on our own system first.
 
@@ -828,10 +848,13 @@ worlds, and its binding comparison $L - B$ has a positive mean with a lower boun
 $0.023$ below zero. Whether more worlds would resolve it is untested; nothing
 here rules out a power explanation. Second, and about a different object:
 Section~\ref{sec:identifiability} shows that the \emph{causal} ownership
-taxonomy could not be resolved by any amount of data collected with the current
-operators, because the required orthogonal access counterfactuals do not exist
-in the operator set --- a violation of positivity for the off-diagonal
-availability cells. Predictive superiority over frozen scopes and causal
+taxonomy is not resolvable by collecting more worlds under the current operator
+set, because the required orthogonal access counterfactuals do not exist in it
+--- a violation of positivity for the off-diagonal availability cells. That
+statement holds under the stated analyst-assigned operator-to-availability
+mapping; increasing sample size cannot repair missing support, but a different
+mapping, or a mechanically derived one, could change which cells count as
+reached. Predictive superiority over frozen scopes and causal
 allocation between access channels are different quantities, and the second
 statement does not explain the first. Of the two, the identifiability result is
 the more useful thing generation~1 produced for whatever comes next, because it
@@ -926,9 +949,14 @@ remain outside both assays.
   \item \textbf{No committed spatial state for the primary experiment.} No
     morphological panel of a 03G or CONFIRM-02 world can be produced without
     re-executing the engine.
-  \item \textbf{Under-instrumented attribution.} By the static identifiability
-    argument, the current operator set cannot separate the four ownership models
-    regardless of sample size.
+  \item \textbf{Under-instrumented attribution.} Under the stated
+    analyst-assigned mapping of the registered operators onto local and
+    environmental availability, the current operator set lacks the off-diagonal
+    support required to distinguish the four specified causal-ownership models;
+    increasing sample size cannot repair that missing support. The mapping itself
+    is recorded analytically in the operator registry and was not mechanically
+    derived from the operator implementations, so the argument is conditional on
+    it.
   \item \textbf{Mechanism of the downstream null unrecoverable.} The persisted
     raw stores of the downstream reader family are, by that lineage's own
     terminal audit, insufficient to determine why the null occurred.
@@ -954,10 +982,22 @@ execution, those two positive properties did not establish that the information
 is held exclusively by the target-local representation, and the frozen decision
 tree selected the corresponding predeclared outcome.
 
-Two limitations remain distinct. The historical comparison did not
-establish an exclusive local advantage. Under the analyst-assigned mapping,
-the registered operators also lack the off-diagonal support needed to identify
-the four ownership models. More samples alone cannot supply that support.
+The right historical conclusion is a boundary, not a verdict. Persistence and
+causal efficacy are not sufficient evidence for individual memory under the
+operational conjunction used here; the retained state is compatible with passive
+inheritance; exclusive ownership remains unresolved. Two distinct limitations
+bear on that, and they should not be merged. The predictive-attribution gate did
+not separate the target-local representation from two correlated alternatives on
+21 worlds, and whether more worlds would resolve that is untested. Separately,
+the rank analysis concerns which causal-ownership models the registered
+intervention set can distinguish; under the stated analyst-assigned availability
+mapping it lacks the off-diagonal support required to distinguish the four
+specified models, and increasing sample size cannot repair that missing support.
+The second does not explain the first. Any future claim of individuality in a
+system of this kind should be required to survive not only turnover and
+intervention, but explicit competition with named alternative informational
+owners --- and should first demonstrate that its instrument can tell those
+alternatives apart.
 
 The new interventions change how one can interpret a return of memory
 contrast. Density differences can regenerate differences in the attractant,
@@ -985,8 +1025,10 @@ time series. The code at \code{88c8fb1d} and design at \code{df20ebc2}
 preceded the MR03 runs. Observations were committed at \code{03e0eb7d}. The prior baselines are described in the
 MR00--MR02 reports. The four-background interaction check used code
 \code{1e2de0d7}, design \code{7bce2267} and observations \code{d9bbd7ac}.
-The final schedule comparison used code \code{8efe61da} and a design
-frozen at \code{85c06465} before the four new sequences were run.
+The common-ending comparison used code \code{8efe61da}, design
+\code{85c06465} and observations \code{46d0f309}. The subsequent
+held-out schedule comparison used code \code{475b3510}, design
+\code{45cc6f3c} and observations \code{a300402b}.
 For a Git checkout, the supplied preparation tool verifies the canonical
 line endings of the frozen inputs in a separate directory. The V3 changelog lists the source material used for
 this revision and the limits of the version comparison.
@@ -1001,7 +1043,12 @@ this revision and the limits of the version comparison.
 only computer simulations, with no human participants, animals, clinical data or
 personally identifiable information.
 
-\paragraph{Author contributions and use of generative AI.}
+\paragraph{Author contributions.} T.L.: conceptualization, methodology,
+software, validation, formal analysis, investigation, data curation,
+visualization, writing --- original draft, writing --- review and editing,
+project administration.
+
+\paragraph{Use of generative AI.}
 Tommy Lepesteur conceived the project and directed the research questions.
 Earlier versions describe the use of ChatGPT/Codex and Claude in development,
 analysis and editing. For this revision, ChatGPT/Codex implemented the

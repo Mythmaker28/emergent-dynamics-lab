@@ -22,12 +22,12 @@ Version 3 adds a separate exploratory experiment on rewriting after global memor
 ## Changes and provenance
 
 - Preserve the historical outcome and analysis population. Section 7, Figures 6 and 7 and Table 2 are new. The abstract, scope, limitations, conclusion and disclosures distinguish the new measurements from the earlier work. The original paper's supplement and numerical reconciliation files remain available from the Version 2 record. Historical simulation campaigns were not run again.
-- The historical text, bibliography and five main figures were adapted from Tommy Lepesteur's August author source package, folder `paper/persistence-without-ownership-v2`. Local tar MD5 `69db2f451b1329744429de81357cecc8` differs from the Zenodo V2 tar MD5 `8a547eb521cfa470590eaf484523bf75`. The available August source is a working antecedent. The record's first page specifies an analyst-assigned mapping of intervention operators. That qualification has been made explicit in this version. A complete line-by-line reconciliation with the archived V2 text is pending. The separate September PR35 manuscript serves as a code provenance reference.
+- The deposited Version 2 package was downloaded from Zenodo record `21948773`. Its tar MD5 is `8a547eb521cfa470590eaf484523bf75`, matching the value displayed by Zenodo. All internal `SHA256SUMS` entries passed. The deposited manuscript source SHA-256 is `1ef9e8be51eac3908ad2025bafa7cda466441c443c3d5ddb2c52f487cc5ff148`. A machine-readable continuity audit checks ten claim-boundary passages, six numerical groups and two known wording regressions against that exact source. This replaced the earlier comparison to an August working antecedent. The separate September PR35 manuscript remains the code-provenance reference for C1c.
 - MR03 uses the source, frozen manifest, and observations at Git commits `88c8fb1d01b12a78469d7f2cd70cdd8062b0d5e6`, `df20ebc2e0e5b68a6f5c28fb1d6f99ab429b832d` and `03e0eb7db7a75f0d5babb07d9ddfb2d9d1be5abd`. All paired world outcomes, including the failed prediction, are included.
 - MR04 follows a suggestion by Claude after inspecting MR01. Against four previously seen MR03 backgrounds we froze the comparison of previously unseen intact paths at `7bce226779563e25920aeea4121a81f451ec62a9` after implementing `1e2de0d783a2192c04b1f2b368074a0d632693c4`. Observations are at `d9bbd7ac05e247b1420d5a3158a5cf3d776fc3dd`. The two channels per world are dependent.
 - MR05 compares early and late inputs on six reused backgrounds. Code `8efe61da`, freeze `85c06465`, observations `46d0f309`. Across 24 new histories the early effect survived a common 28-step ending. A geometric approximation missed its 1% criterion. The two-rate counterexample was constructed afterwards.
 - MR06 tests that two-rate construction without refitting on the same six backgrounds. Code `475b3510`, freeze `45cc6f3c`, observations `a300402b`. All 24 held-out contrasts had the predicted positive sign, but only 14 met the frozen 1% relative-error limit. Complete failures and controls are retained.
-- Historical text and figures are attributed to Tommy Lepesteur under CC BY 4.0 as in the earlier release. Code is distributed under the applicable repository terms. Confirm disclosures, licensing of new material, exact title, identifiers and source reconciliation before deposit. Use the existing concept's **New version** action. Do not assign the earlier DOI to the new files.
+- Historical text and figures are attributed to Tommy Lepesteur under CC BY 4.0 as in the earlier release. Code is distributed under the applicable repository terms. Confirm disclosures, licensing of new material, exact title and identifiers before deposit. Source continuity has been audited against the deposited V2 package. Use the existing concept's **New version** action. Do not assign the earlier DOI to the new files.
 
 ## Reproduce the new experiment from the extracted package
 
@@ -35,7 +35,7 @@ Use CPython 3.12.16 on Linux x86-64, NumPy 2.3.5, SciPy 1.17.0, Matplotlib 3.10.
 
 ```bash
 sha256sum -c SHA256SUMS
-python -m pytest -q research/mr00 research/mr01 research/test_write_sources_mr01.py research/mr02 research/mr03 research/test_verify_mr03_patterns.py research/test_portable_mr03.py research/mr04 research/test_verify_mr04.py research/test_report_mr04.py research/mr05 research/test_verify_mr05.py research/test_report_mr05.py research/mr06 research/test_verify_mr06.py research/test_report_mr06.py
+python -m pytest -q research/mr00 research/mr01 research/test_write_sources_mr01.py research/mr02 research/mr03 research/test_verify_mr03_patterns.py research/test_portable_mr03.py research/mr04 research/test_verify_mr04.py research/test_report_mr04.py research/mr05 research/test_verify_mr05.py research/test_report_mr05.py research/mr06 research/test_verify_mr06.py research/test_report_mr06.py research/test_audit_v2_v3.py
 python -I -S research/verify_mr03_patterns.py
 python -m research.portable_mr03 replay mr02
 python -m research.portable_mr03 replay mr03
@@ -49,6 +49,8 @@ python -m research.mr05.order replay
 python -I -S research/verify_mr06.py
 python -m research.report_mr06
 python -m research.mr06.holdout replay
+# After extracting the official V2 tar from DOI 10.5281/zenodo.21948773:
+python -m research.audit_v2_v3 --v2 /path/to/PERSISTENCE_WITHOUT_EVIDENCE_OF_LOCAL_OWNERSHIP_V2.tex --v3 paper/memory-restoration-v3/manuscript/main.tex
 cd paper/memory-restoration-v3/manuscript
 python table.py
 pdflatex -no-shell-escape -halt-on-error main.tex
@@ -64,3 +66,5 @@ The portable checks regenerate each trajectory in MR02 and MR03. All measured co
 The independent decimal check uses the raw nine-site patterns for 408 CSV rows and 72 printed contrasts. The lower endpoint at step two rounds to −0.01557 millionths in this revision. The tests include altered fields, missing operations, changes in compression and corrupted checksums.
 
 The MR04 reader independently recomputes eight endpoints. Its report checks all 136 rows and rebuilds Figure 7. MR05 and MR06 have independent decimal readers and exact transition replays. The last commands regenerate Figure 6, Table 2 and the paper with a full local TeX Live installation. PDF binary equality across TeX installations is not expected. MR00–MR02 reports include commands to rebuild older archives separately.
+
+`V2_TO_V3_AUDIT.json` records the successful continuity check against the deposited V2 source. The audit restored the exact selection-independence qualification, the conditional nature of the operator-to-availability mapping, the sufficiency wording, the environmental-trail precedent and its reference. It does not assert that every V2 sentence is unchanged. The V3 abstract, new section, scope, limitations, conclusion, availability and disclosure text are intentionally edited. The official V2 package remains the authority for Version 2.
