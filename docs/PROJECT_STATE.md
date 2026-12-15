@@ -1,5 +1,10 @@
 # Project State
 
+## 2026-12-15 · V3 claim-to-source and figure gate complete
+
+[Claim audit](../paper/memory-restoration-v3/CLAIM_AUDIT.json) · [Release](../paper/memory-restoration-v3/RELEASE.md) · [Journal](agent_journals/2026-12-15/0509_integrator_SCHED-20261215-0509-003.md).
+A standard-library reader independent of the MR modules recalculated 24 new-paper claims from the committed MR01--06 CSV files; all manuscript anchors pass. Seven included PNGs have valid headers, dimensions and recorded SHA-256 digests. The 28-page PDF and 241-file review archive 07 pass 155 tests after fresh extraction. No simulation, world, parameter or physics change.
+
 ## 2026-12-15 · deposited V2 reconciled with V3 draft
 
 [Audit](../paper/memory-restoration-v3/V2_TO_V3_AUDIT.json) · [Release](../paper/memory-restoration-v3/RELEASE.md) · [Journal](agent_journals/2026-12-15/0404_integrator_SCHED-20261215-0404-002.md).

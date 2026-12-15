@@ -6,8 +6,9 @@
 
 La nouvelle section étudie le retour d'un contraste entre deux histoires après effacement global. L'avantage local reste indéterminé dans l'étude antérieure. Le test supplémentaire sur six fonds physiques, dont quatre nouveaux, ne modifie aucun verdict historique. La prédiction d'un contraste négatif à +16 échoue dans les six mondes. Le contrôle de densité reproduit le faible résidu dans les conditions étudiées.
 
-## Dernier point de reprise · audit affirmations–sources, 05:40 Paris
+## Dernier point de reprise · audit affirmations–sources, 05:20 Paris
 
+**3/10 passages planifiés consommés.** 
 `research/audit_v3_claims.py` recalcule désormais 24 affirmations de la V3
 depuis les CSV engagés de MR01--MR06 sans importer les modules MR. Il vérifie
 aussi les sept PNG effectivement inclus. Le fichier `CLAIM_AUDIT.json` passe ;
@@ -17,6 +18,11 @@ continuité V2 mais n'est pas cité, conformément à la limite sur l'absence
 d'état spatial primaire 03G engagé. Prochaine action exacte : intégrer le
 prochain rapport indépendant de Claude, puis rejouer la barrière complète
 d'extraction avant la candidate finale.
+
+Archive de relecture 07 : 241 fichiers, 10 739 095 octets, SHA-256
+`5234120ca5c707036fa4c25823570a9924fa822cf4e43869db3ddd73d79d62fe`.
+Après extraction neuve, les 240 empreintes listées, l'audit de 24 affirmations,
+les sept figures et 155 tests passent. PDF : 28 pages, 1 511 574 octets.
 
 ## Point précédent · continuité V2–V3, 05:15 Paris
 
