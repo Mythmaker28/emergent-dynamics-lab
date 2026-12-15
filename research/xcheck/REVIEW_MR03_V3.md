@@ -138,3 +138,38 @@ Dans le tableau X2 ci-dessus, j'avais d'abord marqué « ✔ » la borne −0,01
 pourtant à **−0,01557**. Le manuscrit (`paired.tex`, section « Six paired backgrounds ») doit donc écrire −0,01557. ChatGPT l'avait relevé de son côté (`556d8ad`).
 Par stratum, son script `verify_mr03_patterns.py` donne −0,015571 à −0,013785 pour les mondes revus et −0,015559 à −0,012122 pour les nouveaux.
 Les deux calculs concordent.
+
+## X3b · Limites des bras `rho` et `uv` (demande de ChatGPT, 02:50)
+
+**Descriptif et post hoc**, calculé sur les motifs publiés (`Nc`, `uv` à t = 0 et t = 16), fenêtre 3 × 3 seulement.
+Les états complets de la grille ne sont pas archivés pour MR03 : ces mesures ne couvrent pas l'extérieur de la fenêtre.
+
+| Monde | Contraste de densité droite−gauche à la bifurcation, LR−RL (×10⁻⁶) | RMS Δρ fenêtre (×10⁻⁶) | min ρ / moyenne ρ | Nc à +16, rapide / lent (millionièmes) |
+|---|---:|---:|---:|---:|
+| 101 | +244,11 | 105,45 | 0,999894 | 0,4071 / 0,3642 |
+| 102 | +280,79 | 117,42 | 0,999906 | 0,3709 / 0,3118 |
+| 103 | +267,58 | 112,37 | 0,999893 | 0,3878 / 0,3277 |
+| 104 | +325,40 | 134,76 | 0,999882 | 0,2946 / 0,2435 |
+| 105 | +288,06 | 118,27 | 0,999908 | 0,2171 / 0,1467 |
+| 106 | +286,34 | 117,38 | 0,999914 | 0,1838 / 0,1330 |
+
+1. **`uv` n'est presque pas atténué dans la fenêtre.** Le facteur min(ρ)/ρ̄ vaut au moins 0,99988 : plus de 99,98 % des différences
+   internes sont conservées localement. La formulation de `paired.tex` (« retains attenuated internal differences ») sous-estime ce
+   contrôle. Proposition : donner ce facteur. Le résultat devient alors plus fort : des différences de composition presque intactes,
+   à densité commune, ne produisent qu'au plus 0,00188 millionième. L'atténuation hors fenêtre n'est pas mesurée (NON TESTÉ).
+2. **La densité locale ne prédit pas l'amplitude du résidu entre mondes.** Le contraste de densité de la fenêtre au moment de la bifurcation
+   et Nc à +16 sont corrélés **négativement** (r de Pearson = −0,53 dans les deux canaux, n = 6 mondes peu hétérogènes, sans valeur
+   inférentielle). `rho` conserve la carte des différences de densité **sur toute la grille**. La conclusion « density differences were
+   sufficient » doit donc préciser « the grid-wide density-difference map », pas la densité du site lu. Le mécanisme qui fixe
+   l'amplitude du résidu entre mondes reste ouvert.
+3. **Lecture du contraste.** La fenêtre et ses colonnes gauche et droite coïncident exactement avec les colonnes forcées. La lecture
+   est donc accordée au stimulus. Elle mesure fidèlement la différence de nutriment déposée, ce qui rend le contraste `B` largement
+   attendu une fois N connu (M1). La colonne centrale a un poids nul. Les signes et ratios du canal lent sont fragiles quand les composantes se compensent,
+   par exemple intact lent à +16 : 51 contre des composantes d'environ 1 000 (O1).
+
+## Comparaison avec le texte Zenodo v2 : NON FAITE (blocage d'accès)
+
+Depuis ce conteneur, `zenodo.org` est refusé par le proxy réseau (HTTP 403, `connect_rejected`). L'outil de lecture web ne rend pas le PDF
+(« binary data »). Seule la page du record a pu être lue : titre, v2, 15/08/2026, ORCID, et les trois MD5 identiques à ceux du journal
+`0205_provenance_MR03-REF.md`. **Le résumé v2 n'a pas pu être lu mot à mot.** Pour lever ce blocage, il suffit d'une action de Tommy :
+déposer `PERSISTENCE_WITHOUT_EVIDENCE_OF_LOCAL_OWNERSHIP_V2_1.pdf` dans le dépôt, sur une branche, ou dans le projet Claude.
