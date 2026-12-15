@@ -1,0 +1,46 @@
+# Version 3.0 · author review candidate
+
+**Tommy Lepesteur**, Independent Researcher, Rennes, France. ORCID [0009-0009-0577-9563](https://orcid.org/0009-0009-0577-9563). Prepared 15 December 2026. No publication or DOI registration performed.
+
+## Suggested Zenodo metadata
+
+**Title**
+Causal Persistence Through Material Turnover Without Evidence of Local Ownership: A Prospective Test of Engineered Memory in Simulated Droplets
+
+**Version** 3.0 · **Resource** Preprint · **Language** English
+
+**Previous version** [Version 2](https://doi.org/10.5281/zenodo.21948773) · [Concept record](https://doi.org/10.5281/zenodo.21403457)
+
+**Description**
+
+An engineered memory can remain predictive and causally active through material turnover. In the historical prospective experiment, 21 of 50 simulated worlds met the validity criteria. The local representation did not establish the specified exclusive advantage over competing summaries. That question remains open.
+
+Version 3 adds a separate exploratory experiment on rewriting after global memory erasure. In two previously examined and four new worlds, we imposed opposite equal-dose spatial sequences. We erased the two memory fields, matched nutrient and attractant maps once between histories, and allowed the model to evolve. Among the four new worlds the signed spatial contrast at step 16 was 0.013–0.050% of the erasure-only comparator. The contrast was negative at step two and positive at step sixteen, contrary to our endpoint prediction. A constructed comparison retaining density differences with matched internal concentrations nearly reproduced the small response. This supports a route from residual physical structure to fresh writing under the specified rules. Autonomous repair, exclusive ownership and generalization to other histories remain open.
+
+**Keywords** artificial life, causal inference, material turnover, reaction–transport systems, simulated memory, paired interventions, reproducibility
+
+## Changes and provenance
+
+- Preserve the historical outcome and analysis population. Section 7, Figure 6 and Table 2 are new. The abstract, scope, limitations, conclusion and disclosures distinguish the new measurements from the earlier work. The original paper's supplement and numerical reconciliation files remain available from the Version 2 record. Historical simulation campaigns were not run again.
+- The historical text, bibliography and five main figures were adapted from Tommy Lepesteur's August author source package, folder `paper/persistence-without-ownership-v2`. Local tar MD5 `69db2f451b1329744429de81357cecc8` differs from the Zenodo V2 tar MD5 `8a547eb521cfa470590eaf484523bf75`. The available August source is a working antecedent. The record's first page specifies an analyst-assigned mapping of intervention operators. That qualification has been made explicit in this version. A complete line-by-line reconciliation with the archived V2 text is pending. The separate September PR35 manuscript serves as a code provenance reference.
+- MR03 uses the source, frozen manifest, and observations at Git commits `88c8fb1d01b12a78469d7f2cd70cdd8062b0d5e6`, `df20ebc2e0e5b68a6f5c28fb1d6f99ab429b832d` and `03e0eb7db7a75f0d5babb07d9ddfb2d9d1be5abd`. All paired world outcomes, including the failed prediction, are included.
+- Historical text and figures are attributed to Tommy Lepesteur under CC BY 4.0 as in the earlier release. Code is distributed under the applicable repository terms. Confirm disclosures, licensing of new material, exact title, identifiers and source reconciliation before deposit. Use the existing concept's **New version** action. Do not assign the earlier DOI to the new files.
+
+## Reproduce the new experiment from the extracted package
+
+Use CPython 3.12.16 on Linux x86-64, NumPy 2.3.5, SciPy 1.17.0, Matplotlib 3.10.8 and pytest 8.4.2. Run from the package root in an environment without debugger tracing. No full simulator checkout is needed. The manifest pins the numerical environment and code hashes. A full history of the repository and older intermediate archives are outside the package.
+
+```bash
+sha256sum -c SHA256SUMS
+python -m pytest -q research/mr00 research/mr01 research/test_write_sources_mr01.py research/mr02 research/mr03
+python -m research.mr03.audit results/memory-restoration-03/paired-01
+python -m research.report_mr03
+cd paper/memory-restoration-v3/manuscript
+python table.py
+pdflatex -no-shell-escape -halt-on-error main.tex
+bibtex main
+pdflatex -no-shell-escape -halt-on-error main.tex
+pdflatex -no-shell-escape -halt-on-error main.tex
+```
+
+The audit reconstructs all initial pairs and checks recorded values and digests. The last commands regenerate Figure 6, Table 2 and the paper with a full local TeX Live installation. PDF binary equality across TeX installations is not expected. MR00–MR02 reports include commands to rebuild older archives separately.
