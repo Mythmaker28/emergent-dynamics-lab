@@ -5,14 +5,15 @@ Routine Sweeper of `ai-credit-sweeper` (slot T_MINUS_12H); documentation-only ch
 
 run ID: `AUTO-20261226-0912-READMEBASH`
 
-start/end: 2026-12-26 09:12Z / 2026-12-26 09:27Z (journal finalized; the commit, the push,
+start/end: 2026-12-26 09:12Z / 2026-12-26 09:29Z (journal finalized; the commit, the push,
 the pull request, the lock release and the backlog closure follow, in that order)
 
 starting Git state: `main` at `3e0e13b71c976d6dcf9602310084c908b8885541`, clean; work branch
 `auto/readme-bash-repro` created from it
 
-ending Git state: `auto/readme-bash-repro` = `3e0e13b` + `f7c4359` (README) + the commit that
-adds this journal and the `docs/RUN_INDEX.md` row; `main` still at `3e0e13b`
+ending Git state: `auto/readme-bash-repro` = `3e0e13b` + `f7c4359` (README) + `b149a93` (this
+journal and the `docs/RUN_INDEX.md` row) + the commit that adds OBSERVED 7 to this journal;
+`main` still at `3e0e13b`
 
 assigned scope: the `ai-credit-sweeper` auto-backlog task, verbatim: "Ajouter au README, sous
 le bloc PowerShell (README.md:24-30), un bloc bash équivalent et la commande de reproduction
@@ -76,7 +77,9 @@ of this journal.
 5. Pushed `f7c4359` and ran the block again in a fresh clone from GitHub (OBSERVED 5).
 6. Checked the textual merge with the open pull requests that touch `README.md` or
    `docs/RUN_INDEX.md` (OBSERVED 6).
-7. Wrote this journal and the `docs/RUN_INDEX.md` row.
+7. Wrote this journal and the `docs/RUN_INDEX.md` row, committed as `b149a93` and pushed.
+8. Checked the textual merge of `b149a93` with open pull requests #40, #41, #42 and #43, and
+   of `main` with each of them (OBSERVED 7); recorded the result in this journal.
 
 Files changed: `README.md`, `docs/RUN_INDEX.md`, this journal.
 
@@ -116,6 +119,16 @@ Merge check:
 git fetch origin auto/sweeper-hygiene-20261030 auto/primary-repro-ci
 git merge-tree --write-tree <this branch> origin/auto/sweeper-hygiene-20261030
 git merge-tree --write-tree <this branch> origin/auto/primary-repro-ci
+```
+
+For OBSERVED 7, with `<base>` = `b149a93`, then `3e0e13b` (`main`):
+
+```bash
+git fetch origin research/memory-restoration-design-20261215 research/memory-restoration-00-20261215
+for b in auto/sweeper-hygiene-20261030 auto/primary-repro-ci \
+         research/memory-restoration-design-20261215 research/memory-restoration-00-20261215; do
+  git merge-tree --write-tree --name-only <base> origin/$b; echo "exit=$?"
+done
 ```
 
 ## OBSERVED
@@ -158,6 +171,15 @@ git merge-tree --write-tree <this branch> origin/auto/primary-repro-ci
    `pip install -e '.[dev]' 'scipy==1.15.3'` and without the reproduction; merged with this
    branch, `README.md` would hold both shell blocks. #40, #41, #42 and #43 each add a
    `docs/RUN_INDEX.md` row. #39 (`auto/declare-scipy`) changes `pyproject.toml` only.
+7. `git merge-tree --write-tree` of `b149a93` (`f7c4359` + this journal and the
+   `docs/RUN_INDEX.md` row) with the heads of #40 (`39629b8`), #41 (`dfd5fdc`) and #42
+   (`research/memory-restoration-design-20261215`, draft, `53ebb83`): exit 1 for each, with
+   one conflict, in `docs/RUN_INDEX.md`. Each of the three has `3e0e13b` as its merge base with
+   `main` and merges with `main` without conflict (exit 0). #43
+   (`research/memory-restoration-00-20261215`, draft, `1fbccda`) has `e17f431` as its merge
+   base with `main` and already conflicts with `main` (exit 1), in `docs/DECISION_LOG.md`,
+   `docs/EXPERIMENT_INDEX.md`, `docs/PROJECT_STATE.md` and `docs/RUN_INDEX.md`; merged with
+   `b149a93`, it conflicts in the same four files and no other.
 
 ## INFERRED
 
@@ -218,7 +240,9 @@ git merge-tree --write-tree <this branch> origin/auto/primary-repro-ci
   reproduction line and paragraph; if this one is merged first, #40 should drop its block or
   fold its `'scipy==1.15.3'` into this one.
 - `docs/RUN_INDEX.md`: this pull request, #40, #41, #42 and #43 each add a row at the top of
-  the table, so each merge after the first conflicts there; keep every row, newest first.
+  the table. Merged with #40, #41 or #42, this branch conflicts there and nowhere else
+  (OBSERVED 7); keep every row, newest first. #43 already conflicts with `main` in the four
+  `docs/` files of OBSERVED 7, this pull request aside.
 - pip resolved numpy 2.4.6 or 2.5.5 and matplotlib 3.11.2 on 2026-12-26; later releases could
   change the reproduced values, and `--check` would report it.
 - macOS was not run.
