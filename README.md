@@ -29,5 +29,18 @@ py -m venv .venv
 .\.venv\Scripts\python.exe -m edlab.cli nulls
 ```
 
+Bash, with Python 3.11 or later (`pyproject.toml`); the last line is the primary reproduction of [release/README_RELEASE.md](release/README_RELEASE.md):
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -e '.[dev]'
+.venv/bin/python -m pytest -q
+.venv/bin/python -m edlab.cli validate-forces
+.venv/bin/python -m edlab.cli nulls
+REPRO_OUT="$(mktemp -d)" .venv/bin/python -m reproduction.primary --check
+```
+
+The reproduction ends with `PRIMARY REPRODUCTION: OK (conclusions reproduced).`; `--check` also compares its values with `reproduction/EXPECTED.json` and prints `--check: OK` when they are within tolerance. `REPRO_OUT` sends its outputs to a new temporary directory; without it, the command writes them over the committed files in `reproduction/outputs/`, and `git status --short` can then list them as modified. `pytest -q` reports known failures, listed with their causes in [docs/TEST_STATUS.md](docs/TEST_STATUS.md).
+
 Before autonomous work, read [AGENTS.md](AGENTS.md) and the durable state files it lists.
 
